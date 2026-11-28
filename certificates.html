@@ -31,11 +31,9 @@
 <body class="loading">
 <div class="page-transition" aria-hidden="true"></div>
 <div id="page-loader" aria-hidden="true">
-  <!-- 3-D canvas zone (top ~58 %) -->
-  <div class="loader__scene">
-    <canvas id="loader-canvas"></canvas>
-  </div>
-  <!-- Text / UI zone (bottom ~42 %) -->
+  <!-- Full-screen 3-D canvas (behind everything) -->
+  <canvas id="loader-canvas"></canvas>
+  <!-- Text / UI panel (absolute overlay at bottom) -->
   <div class="loader__panel">
     <div class="loader__name">
       <span class="loader__name-first">SHYAM</span>

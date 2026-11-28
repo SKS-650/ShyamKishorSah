@@ -1,11 +1,10 @@
 /**
- * SHYAM KISHOR SAH — 3D Loader  (layout-fixed version)
+ * SHYAM KISHOR SAH — 3D Intro Loader
  *
- * Layout contract
- * ───────────────
- *  #page-loader           full-screen, flex-column
- *    .loader__scene       top 58 vh  → canvas lives here (position:absolute inset:0)
- *    .loader__panel       bottom 42 vh → name + subtitle + bar + status
+ * Canvas = full-screen, position:absolute, behind everything.
+ * .loader__panel = absolute, bottom of screen, above canvas.
+ * Camera is tilted upward so the 3D scene fills the upper 65%
+ * and naturally clears the text panel at the bottom.
  */
 (function () {
   'use strict';
@@ -13,8 +12,7 @@
   const $ = id => document.getElementById(id);
   const qs = sel => document.querySelector(sel);
 
-  /* ── Status messages ─────────────────────────────────────────── */
-  const STATUS_MSGS = [
+  const STATUS = [
     'Initializing systems',
     'Loading AI modules',
     'Spinning up Full Stack env',
@@ -24,61 +22,49 @@
     'Almost there\u2026'
   ];
 
-  let progress = 0;
-  let targetProgress = 0;
-  let statusIdx = 0;
-  let statusTimer = null;
-  let rafId = null;
+  let progress = 0, target = 0, sIdx = 0, stTimer = null, barRaf = null;
 
-  function updateProgress(val) { targetProgress = Math.min(val, 100); }
+  const setTarget = v => { target = Math.min(v, 100); };
 
-  function cycleStatus() {
-    const el = qs('.loader__status-text');
-    if (!el) return;
-    statusIdx = (statusIdx + 1) % STATUS_MSGS.length;
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(5px)';
+  /* ── Hide loader ─────────────────────────────────────────── */
+  function hide() {
+    setTarget(100);
+    clearInterval(stTimer);
     setTimeout(() => {
-      el.textContent = STATUS_MSGS[statusIdx];
-      el.style.opacity = '1';
-      el.style.transform = 'translateY(0)';
-    }, 180);
-  }
-
-  /* ── Hide ────────────────────────────────────────────────────── */
-  function hideLoader() {
-    updateProgress(100);
-    clearInterval(statusTimer);
-    setTimeout(() => {
-      const loader = $('page-loader');
-      if (!loader || loader.classList.contains('hidden')) return;
-      loader.classList.add('hidden');
+      const el = $('page-loader');
+      if (!el || el.classList.contains('hidden')) return;
+      el.classList.add('hidden');
       document.body.classList.remove('loading');
-      if (rafId) cancelAnimationFrame(rafId);
+      if (window.__ldrRaf) cancelAnimationFrame(window.__ldrRaf);
+      if (barRaf) cancelAnimationFrame(barRaf);
     }, 500);
   }
 
-  /* ── Boot ────────────────────────────────────────────────────── */
+  /* ── Boot ────────────────────────────────────────────────── */
   function boot() {
-    const loader = $('page-loader');
-    if (!loader) return;
+    if (!$('page-loader')) return;
 
-    updateProgress(15);
-    setTimeout(() => updateProgress(45),  500);
-    setTimeout(() => updateProgress(72), 1100);
-    setTimeout(() => updateProgress(90), 1700);
+    setTarget(12);
+    setTimeout(() => setTarget(40),  400);
+    setTimeout(() => setTarget(68), 1000);
+    setTimeout(() => setTarget(88), 1700);
 
-    statusTimer = setInterval(cycleStatus, 520);
+    stTimer = setInterval(() => {
+      const el = qs('.loader__status-text');
+      if (!el) return;
+      sIdx = (sIdx + 1) % STATUS.length;
+      el.style.opacity = '0';
+      setTimeout(() => { el.textContent = STATUS[sIdx]; el.style.opacity = '1'; }, 160);
+    }, 480);
 
-    window.addEventListener('load', () => setTimeout(hideLoader, 2000));
-    setTimeout(hideLoader, 5000);
+    window.addEventListener('load', () => setTimeout(hide, 2000));
+    setTimeout(hide, 5500);
 
-    revealName();
-    animateBar();
+    revealLetters();
+    runBar();
 
-    if (typeof THREE !== 'undefined') {
-      buildScene();
-    } else {
+    if (typeof THREE !== 'undefined') buildScene();
+    else {
       const s = document.createElement('script');
       s.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
       s.onload = buildScene;
@@ -86,244 +72,257 @@
     }
   }
 
-  /* ── Progress bar rAF ────────────────────────────────────────── */
-  function animateBar() {
+  /* ── Progress bar ────────────────────────────────────────── */
+  function runBar() {
     const bar = qs('.loader__progress');
     const pct = qs('.loader__percent');
     function tick() {
-      progress += (targetProgress - progress) * 0.055;
+      progress += (target - progress) * 0.06;
       if (bar) bar.style.width = progress.toFixed(1) + '%';
       if (pct) pct.textContent = Math.floor(progress) + '%';
-      rafId = requestAnimationFrame(tick);
+      barRaf = requestAnimationFrame(tick);
     }
     tick();
   }
 
-  /* ── Letter reveal ───────────────────────────────────────────── */
-  function revealName() {
-    document.querySelectorAll(
-      '.loader__name-first, .loader__name-middle, .loader__name-last'
-    ).forEach((part, pi) => {
-      const text = part.textContent.trim();
-      part.innerHTML = '';
-      [...text].forEach((ch, ci) => {
-        const s = document.createElement('span');
-        s.textContent = ch;
-        s.className = 'loader__letter';
-        s.style.animationDelay = (pi * 160 + ci * 48) + 'ms';
-        part.appendChild(s);
+  /* ── Letter stagger ──────────────────────────────────────── */
+  function revealLetters() {
+    document.querySelectorAll('.loader__name-first,.loader__name-middle,.loader__name-last')
+      .forEach((el, pi) => {
+        const txt = el.textContent.trim();
+        el.innerHTML = '';
+        [...txt].forEach((ch, ci) => {
+          const s = document.createElement('span');
+          s.className = 'loader__letter';
+          s.textContent = ch;
+          s.style.animationDelay = (pi * 150 + ci * 45) + 'ms';
+          el.appendChild(s);
+        });
       });
-    });
   }
 
-  /* ══════════════════════════════════════════════════════════════
-     THREE.JS  —  renders into .loader__scene  (not full screen)
-     ══════════════════════════════════════════════════════════════ */
+  /* ══════════════════════════════════════════════════════════
+     THREE.JS — full-screen canvas, camera offset upward
+     so the 3D scene naturally lives above the text panel
+     ══════════════════════════════════════════════════════════ */
   function buildScene() {
     if (typeof THREE === 'undefined') return;
+    const canvas = $('loader-canvas');
+    if (!canvas) return;
 
-    const sceneEl = qs('.loader__scene');
-    const canvas  = $('loader-canvas');
-    if (!sceneEl || !canvas) return;
-
-    /* Size canvas to its container, not the full window */
-    function getSize() {
-      // offsetWidth/Height work even before first paint
-      const w = sceneEl.offsetWidth  || window.innerWidth;
-      const h = sceneEl.offsetHeight || Math.round(window.innerHeight * 0.58);
-      return { w, h };
-    }
-    let { w, h } = getSize();
+    let W = window.innerWidth, H = window.innerHeight;
 
     const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(W, H);
     renderer.setClearColor(0x000000, 0);
-    renderer.setSize(w, h);
+    renderer.shadowMap.enabled = false;
 
-    const scene  = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(55, w / h, 0.1, 400);
-    camera.position.set(0, 0, 16);
+    const scene = new THREE.Scene();
 
-    /* ── Lights ──────────────────────────────────────────────── */
-    scene.add(new THREE.AmbientLight(0x0a1628, 2.5));
-    const pl1 = new THREE.PointLight(0x6366f1, 10, 60);
-    pl1.position.set(4, 4, 6);
+    // Camera sits back far, shifted up so the scene center is in the upper 60%
+    const camera = new THREE.PerspectiveCamera(55, W / H, 0.1, 500);
+    camera.position.set(0, 2.5, 22);
+    camera.lookAt(0, 2.5, 0);
+
+    /* ── Lights ──────────────────────────────────────────── */
+    scene.add(new THREE.AmbientLight(0x0a1628, 3));
+
+    const pl1 = new THREE.PointLight(0x6366f1, 18, 80);
+    pl1.position.set(6, 8, 8);
     scene.add(pl1);
-    const pl2 = new THREE.PointLight(0x06b6d4, 8, 60);
-    pl2.position.set(-4, -3, 4);
+
+    const pl2 = new THREE.PointLight(0x06b6d4, 14, 80);
+    pl2.position.set(-6, -4, 6);
     scene.add(pl2);
-    const pl3 = new THREE.PointLight(0x8b5cf6, 6, 50);
-    pl3.position.set(0, 7, -4);
+
+    const pl3 = new THREE.PointLight(0xc084fc, 10, 60);
+    pl3.position.set(0, 12, -6);
     scene.add(pl3);
 
-    /* ── DNA Helix (compact — fits in top zone) ──────────────── */
-    const helixGroup = new THREE.Group();
-    // Shift the whole helix up slightly inside the scene pane
-    helixGroup.position.y = 0.5;
-    scene.add(helixGroup);
+    const pl4 = new THREE.PointLight(0xf0abfc, 8, 50);
+    pl4.position.set(-8, 0, 2);
+    scene.add(pl4);
 
-    const mat1 = new THREE.MeshStandardMaterial({
-      color: 0x6366f1, emissive: 0x4338ca, emissiveIntensity: 0.7,
-      roughness: 0.15, metalness: 0.85
-    });
-    const mat2 = new THREE.MeshStandardMaterial({
-      color: 0x06b6d4, emissive: 0x0891b2, emissiveIntensity: 0.7,
-      roughness: 0.15, metalness: 0.85
-    });
-    const crossMat = new THREE.MeshStandardMaterial({
-      color: 0xa78bfa, emissive: 0x7c3aed, emissiveIntensity: 0.5,
-      roughness: 0.3, metalness: 0.6, transparent: true, opacity: 0.9
-    });
+    /* ── DNA Double Helix ────────────────────────────────── */
+    const helix = new THREE.Group();
+    helix.position.y = 2.5;
+    scene.add(helix);
 
-    const sphGeo   = new THREE.SphereGeometry(0.19, 14, 14);
-    const crossGeo = new THREE.CylinderGeometry(0.05, 0.05, 1, 8);
+    const mA = new THREE.MeshStandardMaterial({ color: 0x818cf8, emissive: 0x4338ca, emissiveIntensity: 0.9, roughness: 0.1, metalness: 0.9 });
+    const mB = new THREE.MeshStandardMaterial({ color: 0x22d3ee, emissive: 0x0891b2, emissiveIntensity: 0.9, roughness: 0.1, metalness: 0.9 });
+    const mX = new THREE.MeshStandardMaterial({ color: 0xc084fc, emissive: 0x9333ea, emissiveIntensity: 0.6, roughness: 0.2, metalness: 0.8, transparent: true, opacity: 0.9 });
 
-    const STEPS = 24;
-    const HR    = 1.2;   // helix radius
-    const HP    = 0.42;  // pitch per step
+    const sg = new THREE.SphereGeometry(0.28, 16, 16);
+    const cg = new THREE.CylinderGeometry(0.055, 0.055, 1, 8);
 
+    const STEPS = 36, HR = 1.8, HP = 0.44;
     for (let i = 0; i < STEPS; i++) {
-      const ang = (i / STEPS) * Math.PI * 4;
-      const y   = (i - STEPS / 2) * HP;
+      const a = (i / STEPS) * Math.PI * 5;
+      const y = (i - STEPS / 2) * HP;
+      const x1 = Math.cos(a) * HR, z1 = Math.sin(a) * HR;
+      const x2 = Math.cos(a + Math.PI) * HR, z2 = Math.sin(a + Math.PI) * HR;
 
-      const x1 = Math.cos(ang) * HR, z1 = Math.sin(ang) * HR;
-      const x2 = Math.cos(ang + Math.PI) * HR, z2 = Math.sin(ang + Math.PI) * HR;
+      const s1 = new THREE.Mesh(sg, mA); s1.position.set(x1, y, z1); helix.add(s1);
+      const s2 = new THREE.Mesh(sg, mB); s2.position.set(x2, y, z2); helix.add(s2);
 
-      const s1 = new THREE.Mesh(sphGeo, mat1); s1.position.set(x1, y, z1); helixGroup.add(s1);
-      const s2 = new THREE.Mesh(sphGeo, mat2); s2.position.set(x2, y, z2); helixGroup.add(s2);
-
-      if (i % 4 === 0) {
-        const bar = new THREE.Mesh(crossGeo, crossMat);
-        bar.position.set((x1+x2)/2, y, (z1+z2)/2);
-        const dir = new THREE.Vector3(x2-x1, 0, z2-z1).normalize();
-        bar.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), dir);
-        bar.scale.set(1, Math.hypot(x2-x1, z2-z1), 1);
-        helixGroup.add(bar);
+      if (i % 3 === 0) {
+        const bar = new THREE.Mesh(cg, mX);
+        bar.position.set((x1 + x2) / 2, y, (z1 + z2) / 2);
+        bar.quaternion.setFromUnitVectors(
+          new THREE.Vector3(0, 1, 0),
+          new THREE.Vector3(x2 - x1, 0, z2 - z1).normalize()
+        );
+        bar.scale.set(1, Math.hypot(x2 - x1, z2 - z1), 1);
+        helix.add(bar);
       }
     }
 
-    /* ── Orbital rings (smaller radius, stay inside scene pane) ─ */
-    const mkTorus = (r, tube, col, emCol, opac) => {
+    /* ── 3 Orbital torus rings at different angles ───────── */
+    const mkTorus = (r, tube, col, em, op, rx, ry, rz) => {
       const m = new THREE.MeshStandardMaterial({
-        color: col, emissive: emCol, emissiveIntensity: 1.1,
-        roughness: 0.05, metalness: 0.95,
-        transparent: true, opacity: opac
+        color: col, emissive: em, emissiveIntensity: 1.4,
+        roughness: 0.05, metalness: 1, transparent: true, opacity: op
       });
-      return new THREE.Mesh(new THREE.TorusGeometry(r, tube, 16, 120), m);
+      const mesh = new THREE.Mesh(new THREE.TorusGeometry(r, tube, 20, 140), m);
+      mesh.rotation.set(rx, ry, rz);
+      scene.add(mesh);
+      return mesh;
     };
-    const torus1 = mkTorus(3.4, 0.045, 0x6366f1, 0x4338ca, 0.75);
-    scene.add(torus1);
-    const torus2 = mkTorus(4.0, 0.030, 0x06b6d4, 0x0891b2, 0.55);
-    torus2.rotation.x = Math.PI / 2.8;
-    torus2.rotation.z = Math.PI / 6;
-    scene.add(torus2);
 
-    /* ── Neural ring (smaller, contained) ───────────────────── */
-    const nodeGroup = new THREE.Group();
-    scene.add(nodeGroup);
-    const NODE_COUNT = 14;
-    const nodes = [];
-    const nodeMat = new THREE.MeshStandardMaterial({
-      color: 0x8b5cf6, emissive: 0x6d28d9, emissiveIntensity: 1.0,
-      roughness: 0.1, metalness: 0.9
-    });
-    const nodeSph = new THREE.SphereGeometry(0.1, 10, 10);
-    for (let i = 0; i < NODE_COUNT; i++) {
-      const ang = (i / NODE_COUNT) * Math.PI * 2;
-      const r   = 2.6 + Math.sin(i * 1.4) * 0.5;
-      const nd  = new THREE.Mesh(nodeSph, nodeMat.clone());
-      nd.position.set(Math.cos(ang)*r, Math.sin(i*0.6)*1.2, Math.sin(ang)*r);
-      nd.userData.baseY  = nd.position.y;
-      nd.userData.phase  = i * 0.45;
-      nodeGroup.add(nd);
+    const t1 = mkTorus(5.5, 0.055, 0x6366f1, 0x4338ca, 0.80,  Math.PI * 0.08, 0,              0);
+    const t2 = mkTorus(6.8, 0.040, 0x06b6d4, 0x0891b2, 0.60,  Math.PI * 0.5,  Math.PI * 0.15, Math.PI * 0.1);
+    const t3 = mkTorus(7.8, 0.030, 0xc084fc, 0x9333ea, 0.45, -Math.PI * 0.3,  Math.PI * 0.4,  Math.PI * 0.2);
+
+    /* ── Neural node ring ────────────────────────────────── */
+    const nodeGrp = new THREE.Group();
+    nodeGrp.position.y = 2.5;
+    scene.add(nodeGrp);
+
+    const NC = 20, nodes = [];
+    const nMat = new THREE.MeshStandardMaterial({ color: 0xc084fc, emissive: 0x7c3aed, emissiveIntensity: 1.2, roughness: 0.05, metalness: 1 });
+    const nGeo = new THREE.SphereGeometry(0.14, 12, 12);
+
+    for (let i = 0; i < NC; i++) {
+      const a = (i / NC) * Math.PI * 2;
+      const r = 3.8 + Math.sin(i * 1.3) * 0.9;
+      const nd = new THREE.Mesh(nGeo, nMat.clone());
+      nd.position.set(Math.cos(a) * r, Math.sin(i * 0.65) * 2.2, Math.sin(a) * r);
+      nd.userData.by = nd.position.y;
+      nd.userData.ph = i * 0.42;
+      nodeGrp.add(nd);
       nodes.push(nd);
     }
-    const edgeMat = new THREE.LineBasicMaterial({ color: 0x6366f1, transparent: true, opacity: 0.2 });
-    for (let i = 0; i < NODE_COUNT; i++) {
-      [[1],[4]].forEach(([d]) => {
-        const j = (i + d) % NODE_COUNT;
-        const geo = new THREE.BufferGeometry().setFromPoints([nodes[i].position, nodes[j].position]);
-        nodeGroup.add(new THREE.Line(geo, edgeMat));
-      });
-    }
 
-    /* ── Background particle cloud ───────────────────────────── */
-    const PC = 400;
+    const eMat = new THREE.LineBasicMaterial({ color: 0x818cf8, transparent: true, opacity: 0.22 });
+    nodes.forEach((nd, i) => {
+      [1, 5, 9].forEach(d => {
+        const j = (i + d) % NC;
+        const g = new THREE.BufferGeometry().setFromPoints([nd.position, nodes[j].position]);
+        nodeGrp.add(new THREE.Line(g, eMat));
+      });
+    });
+
+    /* ── Dense star-field particles ──────────────────────── */
+    const PC = 1200;
     const pp = new Float32Array(PC * 3);
     const pc = new Float32Array(PC * 3);
-    const pal = [[0.39,0.40,0.95],[0.02,0.71,0.83],[0.55,0.36,0.98]];
+    const pal = [[0.51, 0.51, 0.97], [0.13, 0.83, 0.93], [0.75, 0.52, 0.99], [1, 1, 1]];
+
     for (let i = 0; i < PC; i++) {
-      const r = 5.5 + Math.random() * 6;
+      // Fill entire sphere around camera frustum
+      const r = 8 + Math.random() * 14;
       const th = Math.random() * Math.PI * 2;
-      const ph = Math.acos(2*Math.random()-1);
-      pp[i*3]   = r * Math.sin(ph) * Math.cos(th);
-      pp[i*3+1] = r * Math.sin(ph) * Math.sin(th);
-      pp[i*3+2] = r * Math.cos(ph);
-      const cl  = pal[Math.floor(Math.random()*3)];
-      pc[i*3]=cl[0]; pc[i*3+1]=cl[1]; pc[i*3+2]=cl[2];
+      const ph = Math.acos(2 * Math.random() - 1);
+      pp[i * 3]     = r * Math.sin(ph) * Math.cos(th);
+      pp[i * 3 + 1] = r * Math.sin(ph) * Math.sin(th) + 2.5; // offset Y to match camera
+      pp[i * 3 + 2] = r * Math.cos(ph);
+      const c = pal[Math.floor(Math.random() * pal.length)];
+      pc[i * 3] = c[0]; pc[i * 3 + 1] = c[1]; pc[i * 3 + 2] = c[2];
     }
-    const pGeo = new THREE.BufferGeometry();
-    pGeo.setAttribute('position', new THREE.BufferAttribute(pp, 3));
-    pGeo.setAttribute('color',    new THREE.BufferAttribute(pc, 3));
-    const pMat = new THREE.PointsMaterial({ size:0.07, vertexColors:true, transparent:true, opacity:0.8, sizeAttenuation:true });
-    const pts  = new THREE.Points(pGeo, pMat);
+
+    const ptGeo = new THREE.BufferGeometry();
+    ptGeo.setAttribute('position', new THREE.BufferAttribute(pp, 3));
+    ptGeo.setAttribute('color',    new THREE.BufferAttribute(pc, 3));
+    const ptMat = new THREE.PointsMaterial({ size: 0.1, vertexColors: true, transparent: true, opacity: 0.9, sizeAttenuation: true });
+    const pts = new THREE.Points(ptGeo, ptMat);
     scene.add(pts);
 
-    /* ── Core sphere ─────────────────────────────────────────── */
+    /* ── Pulsing core sphere ─────────────────────────────── */
     const coreMat = new THREE.MeshStandardMaterial({
-      color: 0x6366f1, emissive: 0x4338ca, emissiveIntensity: 2.2,
-      roughness: 0, metalness: 1, transparent: true, opacity: 0.92
+      color: 0x818cf8, emissive: 0x6366f1, emissiveIntensity: 3,
+      roughness: 0, metalness: 1, transparent: true, opacity: 0.95
     });
-    const core = new THREE.Mesh(new THREE.SphereGeometry(0.5, 32, 32), coreMat);
+    const core = new THREE.Mesh(new THREE.SphereGeometry(0.7, 36, 36), coreMat);
+    core.position.y = 2.5;
     scene.add(core);
 
-    /* ── Resize handler ──────────────────────────────────────── */
+    /* ── Second inner torus knot for extra drama ─────────── */
+    const knotMat = new THREE.MeshStandardMaterial({
+      color: 0x06b6d4, emissive: 0x0891b2, emissiveIntensity: 0.8,
+      roughness: 0.1, metalness: 0.9, transparent: true, opacity: 0.55,
+      wireframe: false
+    });
+    const knot = new THREE.Mesh(new THREE.TorusKnotGeometry(2.6, 0.18, 120, 16, 2, 3), knotMat);
+    knot.position.y = 2.5;
+    scene.add(knot);
+
+    /* ── Resize ──────────────────────────────────────────── */
     window.addEventListener('resize', () => {
-      const { w: nw, h: nh } = getSize();
-      camera.aspect = nw / nh;
+      W = window.innerWidth; H = window.innerHeight;
+      camera.aspect = W / H;
       camera.updateProjectionMatrix();
-      renderer.setSize(nw, nh);
+      renderer.setSize(W, H);
     });
 
-    /* ── Animate ─────────────────────────────────────────────── */
+    /* ── Render loop ─────────────────────────────────────── */
     let t = 0;
     function animate() {
-      window.__loaderAnimId = requestAnimationFrame(animate);
-      t += 0.011;
+      window.__ldrRaf = requestAnimationFrame(animate);
+      t += 0.016; // ~60 fps target increment
 
-      helixGroup.rotation.y  = t * 0.65;
-      helixGroup.rotation.x  = Math.sin(t * 0.28) * 0.12;
+      // Helix: fast spin + slow tilt
+      helix.rotation.y = t * 1.4;
+      helix.rotation.x = Math.sin(t * 0.4) * 0.18;
 
-      torus1.rotation.x = t * 0.38;
-      torus1.rotation.z = t * 0.22;
-      torus2.rotation.y = t * 0.30;
-      torus2.rotation.z = t * 0.17;
+      // Torus rings: each axis independent, fast
+      t1.rotation.z = t * 0.9;
+      t1.rotation.x += 0.008;
+      t2.rotation.y = t * 0.7;
+      t2.rotation.x = t * 0.5;
+      t3.rotation.z = t * 0.6;
+      t3.rotation.y = t * 0.4;
 
+      // Torus knot: fast roll
+      knot.rotation.x = t * 0.8;
+      knot.rotation.z = t * 0.5;
+
+      // Neural nodes float
       nodes.forEach(nd => {
-        nd.position.y = nd.userData.baseY + Math.sin(t * 1.1 + nd.userData.phase) * 0.35;
+        nd.position.y = nd.userData.by + Math.sin(t * 1.8 + nd.userData.ph) * 0.5;
       });
-      nodeGroup.rotation.y = t * 0.13;
+      nodeGrp.rotation.y = t * 0.25;
 
-      pts.rotation.y = t * 0.07;
-      pts.rotation.x = t * 0.035;
-      pMat.opacity   = 0.55 + 0.25 * Math.sin(t * 1.4);
+      // Particles drift
+      pts.rotation.y = t * 0.12;
+      pts.rotation.x = t * 0.06;
+      ptMat.opacity = 0.7 + 0.3 * Math.sin(t * 2);
 
-      pl1.intensity = 7  + 4 * Math.sin(t * 2.0);
-      pl2.intensity = 6  + 3 * Math.sin(t * 1.6 + 1.0);
+      // Lights pulse
+      pl1.intensity = 14 + 8 * Math.sin(t * 2.5);
+      pl2.intensity = 11 + 6 * Math.sin(t * 2.0 + 1.2);
+      pl3.intensity =  8 + 4 * Math.sin(t * 1.6 + 2.4);
 
-      const sc = 1 + 0.16 * Math.sin(t * 2.4);
+      // Core breathe
+      const sc = 1 + 0.22 * Math.sin(t * 3);
       core.scale.setScalar(sc);
-      coreMat.emissiveIntensity = 1.6 + 1.1 * Math.sin(t * 2.4);
+      coreMat.emissiveIntensity = 2.5 + 1.8 * Math.sin(t * 3);
 
       renderer.render(scene, camera);
     }
     animate();
   }
 
-  /* ── Entry ───────────────────────────────────────────────────── */
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', boot);
-  } else {
-    boot();
-  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
 })();

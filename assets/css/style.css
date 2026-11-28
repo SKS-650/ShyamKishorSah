@@ -253,23 +253,20 @@ input, textarea, select {
 
 /* ══════════════════════════════════════════════════════════════
    3-D PAGE LOADER  –  SHYAM KISHOR SAH
-   Two hard zones: .loader__scene (3-D) on top, .loader__panel (text) below.
-   The canvas is CONTAINED inside .loader__scene — no bleed into text area.
+   Canvas = full-screen behind everything.
+   .loader__panel = absolute overlay pinned to bottom 38%.
+   Camera in JS is offset upward so the 3D scene fills top 65%.
    ══════════════════════════════════════════════════════════════ */
 
-/* ── Wrapper ──────────────────────────────────────────────── */
+/* ── Full-screen wrapper ──────────────────────────────────── */
 #page-loader {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: radial-gradient(ellipse at 50% 35%,
-    #0d1127 0%, #07090f 65%, #030408 100%);
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
+  background: #05070f;
   overflow: hidden;
-  transition: opacity 0.8s cubic-bezier(0.4,0,0.2,1),
-              visibility 0.8s cubic-bezier(0.4,0,0.2,1);
+  transition: opacity 0.9s cubic-bezier(0.4,0,0.2,1),
+              visibility 0.9s cubic-bezier(0.4,0,0.2,1);
 }
 #page-loader.hidden {
   opacity: 0;
@@ -277,75 +274,66 @@ input, textarea, select {
   pointer-events: none;
 }
 
-/* Scanline texture over everything */
+/* ── Three.js canvas: full-screen, z-index 0 ─────────────── */
+#loader-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 0;
+  display: block;
+}
+
+/* ── Bottom fade so panel text reads cleanly ─────────────── */
+#page-loader::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 42%;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(to bottom,
+    transparent 0%,
+    rgba(5,7,15,0.72) 40%,
+    rgba(5,7,15,0.96) 100%);
+}
+
+/* ── Scanline grain ───────────────────────────────────────── */
 #page-loader::before {
   content: '';
   position: absolute;
   inset: 0;
-  z-index: 0;
+  z-index: 2;
+  pointer-events: none;
   background: repeating-linear-gradient(
     0deg,
-    transparent 0px, transparent 3px,
-    rgba(255,255,255,0.013) 3px, rgba(255,255,255,0.013) 4px
+    transparent 0px, transparent 2px,
+    rgba(255,255,255,0.011) 2px, rgba(255,255,255,0.011) 3px
   );
-  pointer-events: none;
 }
 
-/* ── 3-D scene pane (top 58 %) ────────────────────────────── */
-.loader__scene {
-  position: relative;
-  flex: 0 0 58%;
-  width: 100%;
-  overflow: hidden;   /* hard clip — nothing escapes upward */
-  z-index: 1;
-}
-
-/* Canvas fills its parent exactly — NOT the full screen */
-#loader-canvas {
-  display: block;
-  width: 100% !important;
-  height: 100% !important;
-}
-
-/* Soft gradient at the bottom of the scene so it fades into the panel */
-.loader__scene::after {
-  content: '';
+/* ── Text panel: absolute, bottom-centre, above gradients ─── */
+.loader__panel {
   position: absolute;
   bottom: 0; left: 0; right: 0;
-  height: 40%;
-  background: linear-gradient(to bottom,
-    transparent 0%,
-    rgba(7,9,15,0.85) 70%,
-    rgba(7,9,15,1)   100%);
-  pointer-events: none;
-}
-
-/* ── Text / UI panel (bottom 42 %) ───────────────────────── */
-.loader__panel {
-  position: relative;
-  flex: 0 0 42%;
-  width: 100%;
+  z-index: 3;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 12px;
-  padding: 0 20px 20px;
-  z-index: 2;
-  /* top gradient so panel blends with scene fade */
-  background: linear-gradient(to bottom,
-    rgba(7,9,15,0) 0%,
-    rgba(7,9,15,0.6) 30%,
-    rgba(7,9,15,0.0) 100%);
+  justify-content: flex-end;
+  gap: 10px;
+  padding-bottom: clamp(32px, 5vh, 56px);
 }
+
+/* hide the old .loader__scene div if it exists */
+.loader__scene { display: none !important; }
 
 /* ── Name block ───────────────────────────────────────────── */
 .loader__name {
   display: flex;
   align-items: baseline;
-  gap: clamp(8px, 2vw, 20px);
-  flex-wrap: wrap;
-  justify-content: center;
+  gap: clamp(10px, 2.5vw, 24px);
+  flex-wrap: nowrap;
 }
 
 .loader__name-first,
@@ -359,27 +347,26 @@ input, textarea, select {
   display: inline-block;
   font-family: var(--font-heading, 'Space Grotesk', sans-serif);
   font-weight: 900;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.07em;
   opacity: 0;
-  transform: translateY(22px) scale(0.75);
-  animation: loaderLetterIn 0.5s cubic-bezier(0.34,1.56,0.64,1) forwards;
+  transform: translateY(26px) scale(0.7);
+  animation: loaderLetterIn 0.52s cubic-bezier(0.34,1.56,0.64,1) forwards;
 }
-
 .loader__name-first  .loader__letter {
-  font-size: clamp(1.9rem, 4.5vw, 3.2rem);
+  font-size: clamp(2.2rem, 5.5vw, 4rem);
   color: #818cf8;
-  text-shadow: 0 0 20px rgba(99,102,241,0.85), 0 0 40px rgba(99,102,241,0.3);
+  text-shadow: 0 0 24px rgba(129,140,248,0.95), 0 0 50px rgba(99,102,241,0.5);
 }
 .loader__name-middle .loader__letter {
-  font-size: clamp(0.95rem, 2.2vw, 1.5rem);
-  color: #a5b4fc;
+  font-size: clamp(1rem, 2.4vw, 1.7rem);
+  color: #c4b5fd;
+  text-shadow: 0 0 14px rgba(196,181,253,0.7);
 }
-.loader__name-last   .loader__letter {
-  font-size: clamp(1.9rem, 4.5vw, 3.2rem);
+.loader__name-last .loader__letter {
+  font-size: clamp(2.2rem, 5.5vw, 4rem);
   color: #22d3ee;
-  text-shadow: 0 0 20px rgba(6,182,212,0.85), 0 0 40px rgba(6,182,212,0.3);
+  text-shadow: 0 0 24px rgba(34,211,238,0.95), 0 0 50px rgba(6,182,212,0.5);
 }
-
 @keyframes loaderLetterIn {
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
@@ -387,27 +374,26 @@ input, textarea, select {
 /* ── Subtitle ─────────────────────────────────────────────── */
 .loader__title-line {
   opacity: 0;
-  animation: loaderFadeUp 0.6s 1.0s ease forwards;
+  animation: loaderFadeUp 0.65s 1.05s ease forwards;
 }
 .loader__title-text {
   display: block;
-  font-size: clamp(0.6rem, 1.3vw, 0.78rem);
+  font-size: clamp(0.62rem, 1.4vw, 0.82rem);
   font-weight: 500;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.26em;
   text-transform: uppercase;
-  background: linear-gradient(90deg, #6366f1, #06b6d4, #8b5cf6, #6366f1);
+  background: linear-gradient(90deg, #6366f1, #06b6d4, #c084fc, #6366f1);
   background-size: 300% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: loaderGradShift 2.4s linear infinite;
+  animation: loaderGradShift 2.6s linear infinite;
 }
 @keyframes loaderGradShift {
-  0%   { background-position: 0% 50%; }
-  100% { background-position: 300% 50%; }
+  to { background-position: 300% 50%; }
 }
 @keyframes loaderFadeUp {
-  from { opacity: 0; transform: translateY(10px); }
+  from { opacity: 0; transform: translateY(12px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
@@ -417,12 +403,12 @@ input, textarea, select {
   align-items: center;
   gap: 10px;
   opacity: 0;
-  animation: loaderFadeUp 0.5s 1.3s ease forwards;
+  animation: loaderFadeUp 0.5s 1.35s ease forwards;
 }
 .loader__bar {
-  width: clamp(160px, 30vw, 260px);
+  width: clamp(180px, 32vw, 300px);
   height: 2px;
-  background: rgba(255,255,255,0.07);
+  background: rgba(255,255,255,0.08);
   border-radius: 99px;
   position: relative;
   overflow: visible;
@@ -430,82 +416,76 @@ input, textarea, select {
 .loader__progress {
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, #6366f1, #06b6d4);
+  background: linear-gradient(90deg, #6366f1, #22d3ee);
   border-radius: 99px;
   position: relative;
-  transition: width 0.12s linear;
-  box-shadow: 0 0 8px rgba(99,102,241,0.9), 0 0 18px rgba(6,182,212,0.5);
+  transition: width 0.1s linear;
+  box-shadow: 0 0 10px rgba(99,102,241,1), 0 0 22px rgba(34,211,238,0.6);
 }
 .loader__progress::after {
   content: '';
   position: absolute;
   right: -3px; top: 50%;
   transform: translateY(-50%);
-  width: 6px; height: 6px;
+  width: 7px; height: 7px;
   border-radius: 50%;
   background: #fff;
-  box-shadow: 0 0 8px #818cf8, 0 0 16px #6366f1;
+  box-shadow: 0 0 10px #818cf8, 0 0 20px #6366f1;
 }
 .loader__percent {
-  font-size: 0.62rem;
-  font-weight: 600;
-  color: rgba(255,255,255,0.4);
-  letter-spacing: 0.05em;
-  min-width: 30px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.45);
+  letter-spacing: 0.04em;
+  min-width: 32px;
 }
 
-/* ── Status line ──────────────────────────────────────────── */
+/* ── Status ───────────────────────────────────────────────── */
 .loader__status {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   opacity: 0;
-  animation: loaderFadeUp 0.5s 1.5s ease forwards;
+  animation: loaderFadeUp 0.5s 1.6s ease forwards;
 }
 .loader__status-dot {
-  width: 5px; height: 5px;
+  width: 6px; height: 6px;
   border-radius: 50%;
   background: #6366f1;
-  box-shadow: 0 0 7px #6366f1;
-  animation: loaderDotPulse 1.2s ease-in-out infinite;
+  box-shadow: 0 0 8px #818cf8;
+  animation: loaderDotPulse 1.1s ease-in-out infinite;
 }
 @keyframes loaderDotPulse {
   0%, 100% { opacity: 1; transform: scale(1); }
-  50%       { opacity: 0.35; transform: scale(0.55); }
+  50%       { opacity: 0.3; transform: scale(0.5); }
 }
 .loader__status-text {
-  font-size: 0.6rem;
-  letter-spacing: 0.18em;
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.3);
-  transition: opacity 0.18s ease, transform 0.18s ease;
+  color: rgba(255,255,255,0.32);
+  transition: opacity 0.16s, transform 0.16s;
 }
 
-/* ── HUD corner brackets (absolute to #page-loader) ──────── */
+/* ── HUD corner brackets ──────────────────────────────────── */
 .loader__corner {
   position: absolute;
-  width: 20px; height: 20px;
-  z-index: 3;
+  width: 24px; height: 24px;
+  z-index: 4;
   opacity: 0;
-  animation: loaderFadeUp 0.5s 0.25s ease forwards;
+  animation: loaderFadeUp 0.5s 0.2s ease forwards;
 }
-.loader__corner--tl { top: 20px; left: 20px;    border-top:    1.5px solid rgba(99,102,241,0.55); border-left:  1.5px solid rgba(99,102,241,0.55); }
-.loader__corner--tr { top: 20px; right: 20px;   border-top:    1.5px solid rgba(6,182,212,0.55);  border-right: 1.5px solid rgba(6,182,212,0.55);  }
-.loader__corner--bl { bottom: 20px; left: 20px; border-bottom: 1.5px solid rgba(6,182,212,0.55);  border-left:  1.5px solid rgba(6,182,212,0.55);  }
-.loader__corner--br { bottom: 20px; right: 20px;border-bottom: 1.5px solid rgba(99,102,241,0.55); border-right: 1.5px solid rgba(99,102,241,0.55); }
+.loader__corner--tl { top: 22px; left: 22px;
+  border-top: 2px solid rgba(129,140,248,0.6); border-left: 2px solid rgba(129,140,248,0.6); }
+.loader__corner--tr { top: 22px; right: 22px;
+  border-top: 2px solid rgba(34,211,238,0.6); border-right: 2px solid rgba(34,211,238,0.6); }
+.loader__corner--bl { bottom: 22px; left: 22px;
+  border-bottom: 2px solid rgba(34,211,238,0.6); border-left: 2px solid rgba(34,211,238,0.6); }
+.loader__corner--br { bottom: 22px; right: 22px;
+  border-bottom: 2px solid rgba(129,140,248,0.6); border-right: 2px solid rgba(129,140,248,0.6); }
 
-/* ── Light-theme adjustments ──────────────────────────────── */
-[data-theme="light"] #page-loader {
-  background: radial-gradient(ellipse at 50% 35%, #1a1f3c 0%, #0d1127 100%);
-}
-[data-theme="light"] .loader__panel {
-  background: none;
-}
-[data-theme="light"] .loader__name-first  .loader__letter { color: #818cf8; }
-[data-theme="light"] .loader__name-middle .loader__letter { color: #a5b4fc; }
-[data-theme="light"] .loader__name-last   .loader__letter { color: #22d3ee; }
-[data-theme="light"] .loader__status-text,
-[data-theme="light"] .loader__percent { color: rgba(255,255,255,0.45); }
+/* ── Always dark (loader is always dark regardless of theme) ─ */
+[data-theme="light"] #page-loader { background: #05070f; }
 
 /* ── Navbar ──────────────────────────────────────────────── */
 .navbar {

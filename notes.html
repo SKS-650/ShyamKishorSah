@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Engineering Notes | Shyam Kishor Sah — Full Stack Developer &amp; AI/ML Enthusiast</title>
+  <meta name="description" content="Free engineering notes by Shyam Kishor Sah — BE Computer Engineering, NCIT Pokhara University. Covering algorithms, AI/ML, web development, OS, networking and more." />
+  <meta name="keywords" content="Engineering Notes, Computer Engineering, BE Notes, NCIT, AI ML Notes, Shyam Kishor Sah, Nepal" />
+  <meta name="author" content="Shyam Kishor Sah" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://yourportfolio.com/notes.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yourportfolio.com/notes.html" />
+  <meta property="og:title" content="Engineering Notes | Shyam Kishor Sah" />
+  <meta property="og:description" content="Free BE Computer Engineering notes — AI/ML, algorithms, web dev, OS, networking and more." />
+  <meta property="og:image" content="assets/images/profile/og-image.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Engineering Notes | Shyam Kishor Sah" />
+  <meta name="twitter:description" content="Free BE Computer Engineering notes from Nepal." />
+  <meta name="twitter:image" content="assets/images/profile/og-image.svg" />
+  <link rel="icon" href="assets/images/icons/favicon-img.jpg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/images/icons/apple-touch-icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+  <link rel="stylesheet" href="assets/css/variables.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+  <script>(function(){const t=localStorage.getItem('portfolio-theme');if(t==='light')document.documentElement.setAttribute('data-theme','light');})()</script>
+</head>
+<body class="loading">
+
+<div class="page-transition" aria-hidden="true"></div>
+<div id="page-loader" aria-hidden="true">
+  <!-- Full-screen 3-D canvas (behind everything) -->
+  <canvas id="loader-canvas"></canvas>
+  <!-- Text / UI panel (absolute overlay at bottom) -->
+  <div class="loader__panel">
+    <div class="loader__name">
+      <span class="loader__name-first">SHYAM</span>
+      <span class="loader__name-middle">KISHOR</span>
+      <span class="loader__name-last">SAH</span>
+    </div>
+    <div class="loader__title-line">
+      <span class="loader__title-text">Full Stack Developer &amp; AI/ML Engineer</span>
+    </div>
+    <div class="loader__bar-wrap">
+      <div class="loader__bar"><div class="loader__progress"></div></div>
+      <span class="loader__percent">0%</span>
+    </div>
+    <div class="loader__status">
+      <span class="loader__status-dot"></span>
+      <span class="loader__status-text">Initializing systems</span>
+    </div>
+  </div>
+  <div class="loader__corner loader__corner--tl"></div>
+  <div class="loader__corner loader__corner--tr"></div>
+  <div class="loader__corner loader__corner--bl"></div>
+  <div class="loader__corner loader__corner--br"></div>
+</div>
+
+<!-- Scroll Progress -->
+<div id="scroll-progress" aria-hidden="true"></div>
+<!-- Background -->
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+<canvas id="particles-canvas" aria-hidden="true"></canvas>
+<div class="bg-blobs" aria-hidden="true">
+  <div class="bg-blob bg-blob--1"></div>
+  <div class="bg-blob bg-blob--2"></div>
+  <div class="bg-blob bg-blob--3"></div>
+</div>
+<div class="light-rays" aria-hidden="true"></div>
+<div class="bg-noise" aria-hidden="true"></div>
+<div id="cursor" aria-hidden="true"></div>
+<div id="cursor-follower" aria-hidden="true"></div>
+
+<!-- NAVBAR -->
+<header class="navbar" role="banner">
+  <div class="navbar__inner">
+    <a href="index.html" class="navbar__logo" aria-label="Shyam — Home">
+      <div class="navbar__logo-mark"><img src="assets/images/icons/favicon-img.jpg" alt="Shyam" /></div>
+      <span class="navbar__logo-text">Shyam</span>
+    </a>
+    <nav class="navbar__nav" role="navigation" aria-label="Primary navigation">
+      <a href="index.html" class="navbar__link" data-transition>&#x1F3E0; Home</a>
+      <a href="index.html#about" class="navbar__link" data-transition>&#x1F464; About</a>
+      <a href="index.html#skills" class="navbar__link" data-transition>&#x1F9E0; Skills</a>
+      <a href="projects.html" class="navbar__link" data-transition>&#x1F680; Projects</a>
+      <a href="certificates.html" class="navbar__link" data-transition>&#x1F4DC; Certificates</a>
+      <a href="experience.html" class="navbar__link" data-transition>&#x1F4BC; Experience</a>
+      <a href="gallery.html" class="navbar__link" data-transition>&#x1F5BC;&#xFE0F; Gallery</a>
+      <a href="notes.html" class="navbar__link active" aria-current="page" data-transition>&#x1F4D3; Notes</a>
+      <a href="contact.html" class="navbar__link" data-transition>&#x1F4E7; Contact</a>
+    </nav>
+    <div class="navbar__actions">
+      <button class="btn btn--ghost btn--icon" data-theme-toggle aria-label="Switch to light mode" title="Toggle theme">
+        <i class="fa-solid fa-sun theme-icon--light" aria-hidden="true"></i>
+        <i class="fa-solid fa-moon theme-icon--dark hidden" aria-hidden="true"></i>
+      </button>
+      <a href="assets/resume/resume.png" target="_blank" rel="noopener noreferrer" download="Shyam-Kishor-Sah-Resume.png" class="btn btn--resume" aria-label="Download Resume">
+        <i class="fa-solid fa-download" aria-hidden="true"></i> Resume
+      </a>
+      <button class="navbar__hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <nav class="navbar__mobile" id="mobile-nav" aria-label="Mobile navigation">
+    <a href="index.html" class="navbar__link">&#x1F3E0; Home</a>
+    <a href="index.html#about" class="navbar__link">&#x1F464; About</a>
+    <a href="index.html#skills" class="navbar__link">&#x1F9E0; Skills</a>
+    <a href="projects.html" class="navbar__link">&#x1F680; Projects</a>
+    <a href="certificates.html" class="navbar__link">&#x1F4DC; Certificates</a>
+    <a href="experience.html" class="navbar__link">&#x1F4BC; Experience</a>
+    <a href="gallery.html" class="navbar__link">&#x1F5BC;&#xFE0F; Gallery</a>
+    <a href="notes.html" class="navbar__link active">&#x1F4D3; Notes</a>
+    <a href="contact.html" class="navbar__link">&#x1F4E7; Contact</a>
+    <a href="assets/resume/resume.png" target="_blank" rel="noopener" class="btn btn--primary btn--sm" style="margin-top:8px">
+      <i class="fa-solid fa-download"></i> Download Resume
+    </a>
+  </nav>
+</header>
+
+<main id="page-wrapper" role="main">
+
+  <!-- ══════════════════════════════════════════════════════
+       HERO
+  ══════════════════════════════════════════════════════ -->
+  <section class="notes-hero section" aria-label="Notes hero">
+    <div class="container">
+      <div class="notes-hero__inner">
+        <div class="notes-hero__badge" data-aos="fade-down">
+          <span class="tag tag--accent">
+            <i class="fa-solid fa-book-open fa-xs"></i>
+            &nbsp;Free Engineering Notes
+          </span>
+        </div>
+
+        <h1 class="notes-hero__title" data-aos="fade-up" data-aos-delay="80">
+          My&nbsp;
+          <span class="text-gradient">Engineering</span>
+          <br />Notes &amp; Resources
+        </h1>
+
+        <p class="notes-hero__subtitle" data-aos="fade-up" data-aos-delay="160">
+          A curated collection of handwritten &amp; digital notes from my
+          <strong>BE Computer Engineering</strong> journey at
+          <span style="color:var(--color-accent)">NCIT, Pokhara University</span>.
+          Covering AI/ML, algorithms, OS, networks, web development and more —
+          all free to access and download.
+        </p>
+
+        <div class="notes-hero__actions" data-aos="fade-up" data-aos-delay="240">
+          <a href="https://drive.google.com/drive/folders/1Jq6xomvAcvLMFmsgkmutO4Ye6jcjli2M?usp=drive_link"
+             target="_blank" rel="noopener noreferrer"
+             class="btn btn--primary btn--lg notes-hero__cta">
+            <i class="fa-brands fa-google-drive"></i>
+            Open Full Drive
+          </a>
+          <a href="#notes-grid" class="btn btn--outline btn--lg">
+            <i class="fa-solid fa-layer-group"></i>
+            Browse Topics
+          </a>
+        </div>
+
+        <!-- Stats row -->
+        <div class="notes-hero__stats" data-aos="fade-up" data-aos-delay="320">
+          <div class="notes-stat">
+            <span class="notes-stat__num">8+</span>
+            <span class="notes-stat__label">Subjects</span>
+          </div>
+          <div class="notes-stat__divider"></div>
+          <div class="notes-stat">
+            <span class="notes-stat__num">100%</span>
+            <span class="notes-stat__label">Free</span>
+          </div>
+          <div class="notes-stat__divider"></div>
+          <div class="notes-stat">
+            <span class="notes-stat__num">PDF</span>
+            <span class="notes-stat__label">Format</span>
+          </div>
+          <div class="notes-stat__divider"></div>
+          <div class="notes-stat">
+            <span class="notes-stat__num">&#x1F1F3;&#x1F1F5;</span>
+            <span class="notes-stat__label">Nepal</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- floating decoration cards -->
+      <div class="notes-hero__deco" aria-hidden="true">
+        <div class="notes-deco-card notes-deco-card--1">
+          <i class="fa-solid fa-brain"></i>
+          <span>AI / ML</span>
+        </div>
+        <div class="notes-deco-card notes-deco-card--2">
+          <i class="fa-solid fa-network-wired"></i>
+          <span>Networking</span>
+        </div>
+        <div class="notes-deco-card notes-deco-card--3">
+          <i class="fa-solid fa-microchip"></i>
+          <span>OS</span>
+        </div>
+        <div class="notes-deco-card notes-deco-card--4">
+          <i class="fa-solid fa-code"></i>
+          <span>Web Dev</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       NOTES GRID
+  ══════════════════════════════════════════════════════ -->
+  <section id="notes-grid" class="section" aria-label="Notes collection">
+    <div class="container">
+
+      <div class="section__header" data-aos="fade-up">
+        <span class="eyebrow"><i class="fa-solid fa-folder-open"></i> &nbsp;Browse by Subject</span>
+        <h2 class="section__title">All <span class="text-gradient">Notes</span></h2>
+        <p class="section__subtitle">
+          Click any card to open the notes directly in Google Drive. All files are viewable and downloadable.
+        </p>
+      </div>
+
+      <div class="notes-grid" data-aos="fade-up" data-aos-delay="100">
+
+        <!-- Card 1 — AI / ML -->
+        <a href="https://drive.google.com/drive/folders/1Jq6xomvAcvLMFmsgkmutO4Ye6jcjli2M?usp=drive_link"
+           target="_blank" rel="noopener noreferrer"
+           class="notes-card hover-lift" data-aos="fade-up" data-aos-delay="0">
+          <div class="notes-card__glow notes-card__glow--purple"></div>
+          <div class="notes-card__icon notes-card__icon--purple">
+            <i class="fa-solid fa-brain"></i>
+          </div>
+          <div class="notes-card__body">
+            <h3 class="notes-card__title">Artificial Intelligence &amp; Machine Learning</h3>
+            <p class="notes-card__desc">Neural networks, supervised &amp; unsupervised learning, deep learning, CNNs, NLP fundamentals and practical implementations.</p>
+            <div class="notes-card__tags">
+              <span class="tag tag--sm">AI</span>
+              <span class="tag tag--sm">ML</span>
+              <span class="tag tag--sm">Deep Learning</span>
+            </div>
+          </div>
+          <div class="notes-card__footer">
+            <span class="notes-card__drive"><i class="fa-brands fa-google-drive"></i> View on Drive</span>
+            <i class="fa-solid fa-arrow-up-right-from-square notes-card__arrow"></i>
+          </div>
+        </a>
+
+        <!-- Card 2 — Data Structures & Algorithms -->
+        <a href="https://drive.google.com/drive/folders/1Jq6xomvAcvLMFmsgkmutO4Ye6jcjli2M?usp=drive_link"
+           target="_blank" rel="noopener noreferrer"
+           class="notes-card hover-lift" data-aos="fade-up" data-aos-delay="60">
+          <div class="notes-card__glow notes-card__glow--blue"></div>
+          <div class="notes-card__icon notes-card__icon--blue">
+            <i class="fa-solid fa-diagram-project"></i>
+          </div>
+          <div class="notes-card__body">
+            <h3 class="notes-card__title">Data Structures &amp; Algorithms</h3>
+            <p class="notes-card__desc">Arrays, linked lists, trees, graphs, sorting &amp; searching algorithms, dynamic programming, time &amp; space complexity.</p>
+            <div class="notes-card__tags">
+              <span class="tag tag--sm">DSA</span>
+              <span class="tag tag--sm">Algorithms</span>
+              <span class="tag tag--sm">Complexity</span>
+            </div>
+          </div>
+          <div class="notes-card__footer">
+            <span class="notes-card__drive"><i class="fa-brands fa-google-drive"></i> View on Drive</span>
+            <i class="fa-solid fa-arrow-up-right-from-square notes-card__arrow"></i>
+          </div>
+        </a>
+
+        <!-- Card 3 — Operating Systems -->
+        <a href="https://drive.google.com/drive/folders/1Jq6xomvAcvLMFmsgkmutO4Ye6jcjli2M?usp=drive_link"
+           target="_blank" rel="noopener noreferrer"
+           class="notes-card hover-lift" data-aos="fade-up" data-aos-delay="120">
+          <div class="notes-card__glow notes-card__glow--cyan"></div>
+          <div class="notes-card__icon notes-card__icon--cyan">
+            <i class="fa-solid fa-microchip"></i>
+          </div>
+          <div class="notes-card__body">
+            <h3 class="notes-card__title">Operating Systems</h3>
+            <p class="notes-card__desc">Process management, scheduling, memory management, virtual memory, file systems, deadlocks and concurrency.</p>
+            <div class="notes-card__tags">
+              <span class="tag tag--sm">OS</span>
+              <span class="tag tag--sm">Linux</span>
+              <span class="tag tag--sm">Processes</span>
+            </div>
+          </div>
+          <div class="notes-card__footer">
+            <span class="notes-card__drive"><i class="fa-brands fa-google-drive"></i> View on Drive</span>
+            <i class="fa-solid fa-arrow-up-right-from-square notes-card__arrow"></i>
+          </div>
+        </a>
+
+        <!-- Card 4 — Computer Networks -->
+        <a href="https://drive.google.com/drive/folders/1Jq6xomvAcvLMFmsgkmutO4Ye6jcjli2M?usp=drive_link"
+           target="_blank" rel="noopener noreferrer"
+           class="notes-card hover-lift" data-aos="fade-up" data-aos-delay="180">
+          <div class="notes-card__glow notes-card__glow--green"></div>
+          <div class="notes-card__icon notes-card__icon--green">
+            <i class="fa-solid fa-network-wired"></i>
+          </div>
+          <div class="notes-card__body">
+            <h3 class="notes-card__title">Computer Networks</h3>
+            <p class="notes-card__desc">OSI &amp; TCP/IP models, routing, switching, DNS, HTTP, subnetting, network security concepts and protocols.</p>
+            <div class="notes-card__tags">
+              <span class="tag tag--sm">Networking</span>
+              <span class="tag tag--sm">TCP/IP</span>
+              <span class="tag tag--sm">Security</span>
+            </div>
+          </div>
+          <div class="notes-card__footer">
+            <span class="notes-card__drive"><i class="fa-brands fa-google-drive"></i> View on Drive</span>
+            <i class="fa-solid fa-arrow-up-right-from-square notes-card__arrow"></i>
+          </div>
+        </a>
+
+        <!-- Card 5 — Web Development -->
+        <a href="https://drive.google.com/drive/folders/1Jq6xomvAcvLMFmsgkmutO4Ye6jcjli2M?usp=drive_link"
+           target="_blank" rel="noopener noreferrer"
+           class="notes-card hover-lift" data-aos="fade-up" data-aos-delay="240">
+          <div class="notes-card__glow notes-card__glow--orange"></div>
+          <div class="notes-card__icon notes-card__icon--orange">
+            <i class="fa-solid fa-code"></i>
+          </div>
+          <div class="notes-card__body">
+            <h3 class="notes-card__title">Web Development</h3>
+            <p class="notes-card__desc">HTML, CSS, JavaScript, React, Node.js, REST APIs, databases, deployment and modern full-stack development patterns.</p>
+            <div class="notes-card__tags">
+              <span class="tag tag--sm">HTML/CSS</span>
+              <span class="tag tag--sm">JavaScript</span>
+              <span class="tag tag--sm">React</span>
+            </div>
+          </div>
+          <div class="notes-card__footer">
+            <span class="notes-card__drive"><i class="fa-brands fa-google-drive"></i> View on Drive</span>
+            <i class="fa-solid fa-arrow-up-right-from-square notes-card__arrow"></i>
+          </div>
+        </a>
+
+        <!-- Card 6 — Database Systems -->
+        <a href="https://drive.google.com/drive/folders/1Jq6xomvAcvLMFmsgkmutO4Ye6jcjli2M?usp=drive_link"
+           target="_blank" rel="noopener noreferrer"
+           class="notes-card hover-lift" data-aos="fade-up" data-aos-delay="300">
+          <div class="notes-card__glow notes-card__glow--pink"></div>
+          <div class="notes-card__icon notes-card__icon--pink">
+            <i class="fa-solid fa-database"></i>
+          </div>
+          <div class="notes-card__body">
+            <h3 class="notes-card__title">Database Management Systems</h3>
+            <p class="notes-card__desc">Relational databases, SQL, normalization, transactions, ACID properties, indexing and NoSQL databases.</p>
+            <div class="notes-card__tags">
+              <span class="tag tag--sm">SQL</span>
+              <span class="tag tag--sm">DBMS</span>
+              <span class="tag tag--sm">NoSQL</span>
+            </div>
+          </div>
+          <div class="notes-card__footer">
+            <span class="notes-card__drive"><i class="fa-brands fa-google-drive"></i> View on Drive</span>
+            <i class="fa-solid fa-arrow-up-right-from-square notes-card__arrow"></i>
+          </div>
+        </a>
+
+        <!-- Card 7 — Computer Vision -->
+        <a href="https://drive.google.com/drive/folders/1Jq6xomvAcvLMFmsgkmutO4Ye6jcjli2M?usp=drive_link"
+           target="_blank" rel="noopener noreferrer"
+           class="notes-card hover-lift" data-aos="fade-up" data-aos-delay="360">
+          <div class="notes-card__glow notes-card__glow--purple"></div>
+          <div class="notes-card__icon notes-card__icon--purple">
+            <i class="fa-solid fa-eye"></i>
+          </div>
+          <div class="notes-card__body">
+            <h3 class="notes-card__title">Computer Vision</h3>
+            <p class="notes-card__desc">Image processing, feature extraction, object detection, OpenCV, YOLO, image segmentation and real-world CV applications.</p>
+            <div class="notes-card__tags">
+              <span class="tag tag--sm">OpenCV</span>
+              <span class="tag tag--sm">YOLO</span>
+              <span class="tag tag--sm">CNN</span>
+            </div>
+          </div>
+          <div class="notes-card__footer">
+            <span class="notes-card__drive"><i class="fa-brands fa-google-drive"></i> View on Drive</span>
+            <i class="fa-solid fa-arrow-up-right-from-square notes-card__arrow"></i>
+          </div>
+        </a>
+
+        <!-- Card 8 — Embedded Systems & Robotics -->
+        <a href="https://drive.google.com/drive/folders/1Jq6xomvAcvLMFmsgkmutO4Ye6jcjli2M?usp=drive_link"
+           target="_blank" rel="noopener noreferrer"
+           class="notes-card hover-lift" data-aos="fade-up" data-aos-delay="420">
+          <div class="notes-card__glow notes-card__glow--cyan"></div>
+          <div class="notes-card__icon notes-card__icon--cyan">
+            <i class="fa-solid fa-robot"></i>
+          </div>
+          <div class="notes-card__body">
+            <h3 class="notes-card__title">Embedded Systems &amp; Robotics</h3>
+            <p class="notes-card__desc">Arduino, ESP32, microcontrollers, sensors, actuators, IoT protocols, smart home automation and robotics fundamentals.</p>
+            <div class="notes-card__tags">
+              <span class="tag tag--sm">Arduino</span>
+              <span class="tag tag--sm">ESP32</span>
+              <span class="tag tag--sm">IoT</span>
+            </div>
+          </div>
+          <div class="notes-card__footer">
+            <span class="notes-card__drive"><i class="fa-brands fa-google-drive"></i> View on Drive</span>
+            <i class="fa-solid fa-arrow-up-right-from-square notes-card__arrow"></i>
+          </div>
+        </a>
+
+      </div><!-- /notes-grid -->
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       CTA BANNER
+  ══════════════════════════════════════════════════════ -->
+  <section class="section notes-cta-section" aria-label="Drive CTA">
+    <div class="container">
+      <div class="notes-cta-banner" data-aos="fade-up">
+        <div class="notes-cta-banner__glow" aria-hidden="true"></div>
+        <div class="notes-cta-banner__icon" aria-hidden="true">
+          <i class="fa-brands fa-google-drive"></i>
+        </div>
+        <div class="notes-cta-banner__text">
+          <h2 class="notes-cta-banner__title">All notes live on Google Drive</h2>
+          <p class="notes-cta-banner__sub">
+            Every PDF, handwritten scan, and resource is organised in one shared folder.
+            No login required — just open and download.
+          </p>
+        </div>
+        <a href="https://drive.google.com/drive/folders/1Jq6xomvAcvLMFmsgkmutO4Ye6jcjli2M?usp=drive_link"
+           target="_blank" rel="noopener noreferrer"
+           class="btn btn--primary btn--lg notes-cta-banner__btn">
+          <i class="fa-brands fa-google-drive"></i>
+          Open Drive Folder
+          <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer" role="contentinfo">
+  <div class="gradient-line" aria-hidden="true"></div>
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a href="index.html" class="navbar__logo" aria-label="Shyam home">
+          <div class="navbar__logo-mark"><img src="assets/images/icons/favicon-img.jpg" alt="Shyam" /></div>
+          <span class="navbar__logo-text">Shyam</span>
+        </a>
+        <p class="footer__brand-desc">Full Stack Developer &amp; AI/ML Enthusiast from Nepal. NCIT, Pokhara University.</p>
+        <div class="footer__social">
+          <a href="https://github.com/SKS-650" target="_blank" rel="noopener" class="btn btn--social" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+          <a href="https://www.linkedin.com/in/shyamkishorsah789/" target="_blank" rel="noopener" class="btn btn--social" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="https://www.youtube.com/@ShyamKishorSah789" target="_blank" rel="noopener" class="btn btn--social" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          <a href="https://www.instagram.com/shyamkishorsah789" target="_blank" rel="noopener" class="btn btn--social" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://www.facebook.com/ShyamKishorSah650" target="_blank" rel="noopener" class="btn btn--social" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        </div>
+      </div>
+      <div class="footer__col">
+        <h3 class="footer__col-title">Navigate</h3>
+        <ul class="footer__links">
+          <li><a href="index.html"        class="footer__link"><i class="fa-solid fa-chevron-right fa-xs"></i> Home</a></li>
+          <li><a href="projects.html"     class="footer__link"><i class="fa-solid fa-chevron-right fa-xs"></i> Projects</a></li>
+          <li><a href="certificates.html" class="footer__link"><i class="fa-solid fa-chevron-right fa-xs"></i> Certificates</a></li>
+          <li><a href="experience.html"   class="footer__link"><i class="fa-solid fa-chevron-right fa-xs"></i> Experience</a></li>
+          <li><a href="gallery.html"      class="footer__link"><i class="fa-solid fa-chevron-right fa-xs"></i> Gallery</a></li>
+          <li><a href="notes.html"        class="footer__link"><i class="fa-solid fa-chevron-right fa-xs"></i> Notes</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h3 class="footer__col-title">More</h3>
+        <ul class="footer__links">
+          <li><a href="index.html#about"  class="footer__link"><i class="fa-solid fa-chevron-right fa-xs"></i> About</a></li>
+          <li><a href="index.html#skills" class="footer__link"><i class="fa-solid fa-chevron-right fa-xs"></i> Skills</a></li>
+          <li><a href="contact.html"      class="footer__link"><i class="fa-solid fa-chevron-right fa-xs"></i> Contact</a></li>
+          <li><a href="assets/resume/resume.pdf" target="_blank" rel="noopener" class="footer__link"><i class="fa-solid fa-file-pdf fa-xs"></i> Resume</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h3 class="footer__col-title">Info</h3>
+        <ul class="footer__links">
+          <li><span class="footer__link" style="cursor:default"><i class="fa-solid fa-location-dot fa-xs"></i> Balkumari, Lalitpur, Nepal</span></li>
+          <li><span class="footer__link" style="cursor:default"><i class="fa-solid fa-university fa-xs"></i> NCIT, Pokhara University</span></li>
+          <li><span class="footer__link" style="cursor:default"><i class="fa-solid fa-circle fa-xs" style="color:var(--color-success)"></i> Available for opportunities</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__copy">&copy; <span id="footer-year">2025</span> Shyam Kishor Sah. Crafted with &#x1F4DA; in Nepal</p>
+      <p class="footer__copy" style="color:var(--text-faint)">Built with HTML &middot; CSS &middot; JavaScript &middot; Three.js</p>
+      <a href="#" class="footer__back-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
+    </div>
+  </div>
+</footer>
+
+<!-- SCRIPTS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous"></script>
+<script src="assets/js/loader.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="https://unpkg.com/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js"></script>
+<script src="assets/js/theme.js"></script>
+<script src="assets/js/cursor.js"></script>
+<script src="assets/js/three-bg.js"></script>
+<script src="assets/js/particles.js"></script>
+<script src="assets/js/animations.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  document.getElementById('footer-year').textContent = new Date().getFullYear();
+</script>
+
+<!-- Page-specific styles -->
+<style>
+/* ── Notes Hero ──────────────────────────────────────────────── */
+.notes-hero {
+  padding-top: calc(var(--navbar-height, 72px) + 5rem);
+  padding-bottom: 4rem;
+  position: relative;
+  overflow: hidden;
+}
+.notes-hero__inner {
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+.notes-hero__badge {
+  margin-bottom: 1.5rem;
+}
+.notes-hero__title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.4rem, 5.5vw, 4.4rem);
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 1.4rem;
+  color: var(--text-primary);
+}
+.notes-hero__subtitle {
+  font-size: clamp(1rem, 1.6vw, 1.15rem);
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin-bottom: 2.2rem;
+  max-width: 620px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.notes-hero__actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 3rem;
+}
+.notes-hero__cta {
+  background: linear-gradient(135deg, #4285F4, #34A853);
+  border: none;
+  box-shadow: 0 0 30px rgba(66,133,244,0.4);
+}
+.notes-hero__cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 40px rgba(66,133,244,0.6);
+}
+
+/* Stats */
+.notes-hero__stats {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  flex-wrap: wrap;
+  padding: 1.2rem 2rem;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--border-radius-lg);
+  backdrop-filter: blur(12px);
+  display: inline-flex;
+}
+.notes-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 1.6rem;
+}
+.notes-stat__num {
+  font-size: 1.6rem;
+  font-weight: 800;
+  font-family: var(--font-heading);
+  background: var(--gradient-text-vivid, linear-gradient(135deg,#6366f1,#06b6d4));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.notes-stat__label {
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-top: 2px;
+}
+.notes-stat__divider {
+  width: 1px;
+  height: 36px;
+  background: var(--border-subtle);
+}
+
+/* Floating deco cards */
+.notes-hero__deco {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.notes-deco-card {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--border-radius-md);
+  backdrop-filter: blur(10px);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  animation: notesDeco 4s ease-in-out infinite;
+}
+.notes-deco-card i { font-size: 1rem; }
+.notes-deco-card--1 { top: 12%; left: 2%;  animation-delay: 0s;    color: #c084fc; border-color: rgba(192,132,252,0.25); }
+.notes-deco-card--2 { top: 30%; right: 2%; animation-delay: 0.8s;  color: #22d3ee; border-color: rgba(34,211,238,0.25); }
+.notes-deco-card--3 { top: 60%; left: 1%;  animation-delay: 1.6s;  color: #818cf8; border-color: rgba(129,140,248,0.25); }
+.notes-deco-card--4 { top: 72%; right: 2%; animation-delay: 2.4s;  color: #34d399; border-color: rgba(52,211,153,0.25); }
+@keyframes notesDeco {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-10px); }
+}
+@media (max-width: 768px) { .notes-hero__deco { display: none; } }
+
+/* ── Notes Grid ──────────────────────────────────────────────── */
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+/* ── Notes Card ──────────────────────────────────────────────── */
+.notes-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.6rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--border-radius-lg);
+  text-decoration: none;
+  overflow: hidden;
+  transition: transform 0.3s var(--ease-spring, cubic-bezier(0.34,1.56,0.64,1)),
+              border-color 0.3s ease,
+              box-shadow 0.3s ease;
+}
+.notes-card:hover {
+  border-color: var(--border-primary);
+  box-shadow: 0 20px 60px rgba(37,99,235,0.18), 0 0 0 1px rgba(99,102,241,0.15);
+}
+.notes-card:hover .notes-card__arrow {
+  transform: translate(3px, -3px);
+  opacity: 1;
+}
+.notes-card:hover .notes-card__glow {
+  opacity: 1;
+}
+
+/* Glow blobs per card */
+.notes-card__glow {
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  filter: blur(40px);
+}
+.notes-card__glow--purple { background: rgba(139,92,246,0.35); }
+.notes-card__glow--blue   { background: rgba(37,99,235,0.35); }
+.notes-card__glow--cyan   { background: rgba(6,182,212,0.35); }
+.notes-card__glow--green  { background: rgba(16,185,129,0.35); }
+.notes-card__glow--orange { background: rgba(245,158,11,0.3); }
+.notes-card__glow--pink   { background: rgba(236,72,153,0.3); }
+
+/* Icon badge */
+.notes-card__icon {
+  width: 52px; height: 52px;
+  border-radius: var(--border-radius-md);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+.notes-card__icon--purple { background: rgba(139,92,246,0.15); color: #a78bfa; }
+.notes-card__icon--blue   { background: rgba(37,99,235,0.15);  color: #60a5fa; }
+.notes-card__icon--cyan   { background: rgba(6,182,212,0.15);  color: #22d3ee; }
+.notes-card__icon--green  { background: rgba(16,185,129,0.15); color: #34d399; }
+.notes-card__icon--orange { background: rgba(245,158,11,0.12); color: #fbbf24; }
+.notes-card__icon--pink   { background: rgba(236,72,153,0.12); color: #f472b6; }
+
+/* Body */
+.notes-card__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.notes-card__title {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+.notes-card__desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+.notes-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+.tag--sm {
+  font-size: 0.65rem;
+  padding: 3px 8px;
+  border-radius: 99px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+
+/* Footer row */
+.notes-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--border-subtle);
+  margin-top: auto;
+}
+.notes-card__drive {
+  font-size: 0.75rem;
+  color: var(--text-faint);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.notes-card__drive i { color: #4285F4; }
+.notes-card__arrow {
+  color: var(--color-primary-light);
+  font-size: 0.8rem;
+  opacity: 0.5;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+/* ── CTA Banner ──────────────────────────────────────────────── */
+.notes-cta-section { padding-bottom: 5rem; }
+.notes-cta-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 2.5rem 3rem;
+  background: linear-gradient(135deg,
+    rgba(37,99,235,0.1) 0%,
+    rgba(6,182,212,0.08) 50%,
+    rgba(139,92,246,0.1) 100%);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--border-radius-xl);
+  overflow: hidden;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+.notes-cta-banner__glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 20% 50%,
+    rgba(66,133,244,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.notes-cta-banner__icon {
+  font-size: 3rem;
+  color: #4285F4;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 16px rgba(66,133,244,0.5));
+}
+.notes-cta-banner__text {
+  flex: 1;
+  min-width: 200px;
+}
+.notes-cta-banner__title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+.notes-cta-banner__sub {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+.notes-cta-banner__btn {
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #4285F4, #34A853);
+  border: none;
+  box-shadow: 0 0 24px rgba(66,133,244,0.35);
+  white-space: nowrap;
+}
+.notes-cta-banner__btn:hover {
+  box-shadow: 0 0 36px rgba(66,133,244,0.55);
+  transform: translateY(-2px);
+}
+@media (max-width: 640px) {
+  .notes-cta-banner {
+    flex-direction: column;
+    text-align: center;
+    padding: 2rem 1.5rem;
+  }
+  .notes-cta-banner__btn { width: 100%; justify-content: center; }
+  .notes-hero__stats { flex-direction: column; gap: 1rem; }
+  .notes-stat__divider { width: 60px; height: 1px; }
+}
+</style>
+</body>
+</html>

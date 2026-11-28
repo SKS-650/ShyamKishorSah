@@ -1,4 +1,4 @@
-/* ============================================================
+﻿/* ============================================================
    GLOBAL STYLES — Base, Reset, Layout, Typography
    Portfolio | AI Engineer & Full Stack Developer
    ============================================================ */
@@ -351,16 +351,19 @@ input, textarea, select {
 .navbar__logo-mark {
   width: 36px;
   height: 36px;
-  background: var(--gradient-primary);
   border-radius: var(--border-radius-sm);
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-black);
-  color: #fff;
   box-shadow: var(--shadow-primary);
   transition: var(--transition-spring);
+}
+.navbar__logo-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .navbar__logo:hover .navbar__logo-mark {
@@ -900,12 +903,7 @@ hr {
   animation: shimmer 3s linear infinite;
 }
 
-/* ── Navbar logo letter spacing polish ───────────────────── */
-.navbar__logo-mark {
-  letter-spacing: 0;
-  font-size: var(--fs-base);
-  font-weight: var(--fw-black);
-}
+
 
 /* ── Active nav underline glow ───────────────────────────── */
 .navbar__link.active::after {

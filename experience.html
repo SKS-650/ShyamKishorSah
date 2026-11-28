@@ -1,17 +1,17 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Experience | Shyam Kishor Sah — Full Stack Developer & AI/ML Enthusiast</title>
-  <meta name="description" content="Shyam Kishor Sah's education, experience, and research timeline — BE Computer Engineering at NCIT, Pokhara University." />
+  <title>Experience | Shyam Kishor Sah � Full Stack Developer & AI/ML Enthusiast</title>
+  <meta name="description" content="Shyam Kishor Sah's education, experience, and research timeline � BE Computer Engineering at NCIT, Pokhara University." />
   <meta name="keywords" content="Experience, Education, Timeline, NCIT, Pokhara University, Nepal, AI Engineer" />
   <meta name="author" content="Shyam Kishor Sah" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://yourportfolio.com/experience.html" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Experience | Shyam Kishor Sah" />
-  <meta property="og:description" content="Professional journey from classroom to AI developer — education, projects, research." />
+  <meta property="og:description" content="Professional journey from classroom to AI developer � education, projects, research." />
   <meta property="og:image" content="assets/images/profile/og-image.svg" />
   <link rel="icon" href="assets/images/icons/favicon-img.jpg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="assets/images/icons/apple-touch-icon.svg" />
@@ -56,7 +56,87 @@
   <div class="loader__corner loader__corner--tr"></div>
   <div class="loader__corner loader__corner--bl"></div>
   <div class="loader__corner loader__corner--br"></div>
-</div><!-- Quick Stats -->
+</div>
+
+<!-- Scroll Progress -->
+<div id="scroll-progress" aria-hidden="true"></div>
+<!-- Background -->
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+<canvas id="particles-canvas" aria-hidden="true"></canvas>
+<div class="bg-blobs" aria-hidden="true">
+  <div class="bg-blob bg-blob--1"></div>
+  <div class="bg-blob bg-blob--2"></div>
+  <div class="bg-blob bg-blob--3"></div>
+</div>
+<div class="light-rays" aria-hidden="true"></div>
+<div class="bg-noise" aria-hidden="true"></div>
+<div id="cursor" aria-hidden="true"></div>
+<div id="cursor-follower" aria-hidden="true"></div>
+
+<!-- NAVBAR -->
+<header class="navbar" role="banner">
+  <div class="navbar__inner">
+    <a href="index.html" class="navbar__logo" aria-label="Shyam � Home">
+      <div class="navbar__logo-mark"><img src="assets/images/icons/favicon-img.jpg" alt="Shyam" /></div>
+      <span class="navbar__logo-text">Shyam</span>
+    </a>
+    <nav class="navbar__nav" role="navigation" aria-label="Primary navigation">
+      <a href="index.html" class="navbar__link" data-transition>&#x1F3E0; Home</a>
+      <a href="index.html#about" class="navbar__link" data-transition>&#x1F464; About</a>
+      <a href="index.html#skills" class="navbar__link" data-transition>&#x1F9E0; Skills</a>
+      <a href="projects.html" class="navbar__link" data-transition>&#x1F680; Projects</a>
+      <a href="certificates.html" class="navbar__link" data-transition>&#x1F4DC; Certificates</a>
+      <a href="experience.html" class="navbar__link active" aria-current="page" data-transition>&#x1F4BC; Experience</a>
+      <a href="gallery.html" class="navbar__link" data-transition>&#x1F5BC;&#xFE0F; Gallery</a>
+      <a href="notes.html" class="navbar__link" data-transition>&#x1F4D3; Notes</a>
+      <a href="contact.html" class="navbar__link" data-transition>&#x1F4E7; Contact</a>
+    </nav>
+    <div class="navbar__actions">
+      <button class="btn btn--ghost btn--icon" data-theme-toggle aria-label="Switch to light mode" title="Toggle theme">
+        <i class="fa-solid fa-sun theme-icon--light" aria-hidden="true"></i>
+        <i class="fa-solid fa-moon theme-icon--dark hidden" aria-hidden="true"></i>
+      </button>
+      <a href="assets/resume/resume.png" target="_blank" rel="noopener noreferrer" download="Shyam-Kishor-Sah-Resume.png" class="btn btn--resume" aria-label="Download Resume">
+        <i class="fa-solid fa-download" aria-hidden="true"></i> Resume
+      </a>
+      <button class="navbar__hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <nav class="navbar__mobile" id="mobile-nav" aria-label="Mobile navigation">
+    <a href="index.html" class="navbar__link">&#x1F3E0; Home</a>
+    <a href="index.html#about" class="navbar__link">&#x1F464; About</a>
+    <a href="index.html#skills" class="navbar__link">&#x1F9E0; Skills</a>
+    <a href="projects.html" class="navbar__link">&#x1F680; Projects</a>
+    <a href="certificates.html" class="navbar__link">&#x1F4DC; Certificates</a>
+    <a href="experience.html" class="navbar__link active">&#x1F4BC; Experience</a>
+    <a href="gallery.html" class="navbar__link">&#x1F5BC;&#xFE0F; Gallery</a>
+    <a href="notes.html" class="navbar__link">&#x1F4D3; Notes</a>
+    <a href="contact.html" class="navbar__link">&#x1F4E7; Contact</a>
+    <a href="assets/resume/resume.png" target="_blank" rel="noopener" class="btn btn--primary btn--sm" style="margin-top:8px">
+      <i class="fa-solid fa-download"></i> Download Resume
+    </a>
+  </nav>
+</header>
+
+<main id="page-wrapper" role="main">
+
+  <!-- Page Hero -->
+  <section class="section" style="padding-top:calc(var(--navbar-height) + var(--space-16));text-align:center" aria-label="Experience hero">
+    <div class="container">
+      <span class="eyebrow" data-aos="fade-up">
+        <i class="fa-solid fa-briefcase" aria-hidden="true"></i> My Journey
+      </span>
+      <h1 class="section__title" data-aos="fade-up" data-aos-delay="100">
+        <i class="fa-solid fa-timeline" aria-hidden="true"></i> Education &amp; <span class="text-gradient">Experience</span>
+      </h1>
+      <p class="section__subtitle" style="margin-inline:auto" data-aos="fade-up" data-aos-delay="200">
+        Professional journey from classroom to AI developer � education, projects, research.
+      </p>
+      <div class="divider" data-aos="fade-up" data-aos-delay="300"></div>
+
+<!-- Quick Stats -->
       <div class="exp-hero-stats" data-aos="fade-up" data-aos-delay="500">
         <div class="card card--stat exp-hero__stat" data-tilt>
           <span style="font-size:1.8rem">&#x1F3E5;</span>
@@ -92,7 +172,7 @@
         <button class="btn btn--ghost btn--sm exp-tab" data-tab="achievements">&#x1F4A1; Achievements</button>
       </div>
 
-      <!-- ── WORK / EXPERIENCE PANEL ──────────────────────── -->
+      <!-- -- WORK / EXPERIENCE PANEL ------------------------ -->
       <div class="exp-panel" id="tab-work">
         <div class="timeline" data-aos="fade-up">
           <div class="timeline__line" aria-hidden="true"></div>
@@ -102,11 +182,11 @@
             <div class="timeline__dot timeline__dot--active" aria-hidden="true"></div>
             <div class="timeline-card">
               <span class="timeline-card__period">
-                <i class="fa-regular fa-calendar"></i> 2024 – Present
+                <i class="fa-regular fa-calendar"></i> 2024 � Present
                 <span class="badge badge--glow" style="margin-left:var(--space-2);font-size:0.55rem">Current</span>
               </span>
               <h3 class="timeline-card__role">Final Year Project &amp; AI Research</h3>
-              <p class="timeline-card__company">NCIT — Nepal College of Information Technology</p>
+              <p class="timeline-card__company">NCIT � Nepal College of Information Technology</p>
               <p class="timeline-card__desc">Leading final year capstone project focused on AI-powered healthcare solutions for rural Nepal. Conducting independent research on Medical AI, Computer Vision, and NLP. Collaborating with peers on interdisciplinary AI/IoT solutions.</p>
               <ul class="timeline-card__list">
                 <li>Developing AI Healthcare Assistant with NLP + FastAPI backend</li>
@@ -125,9 +205,9 @@
           <div class="timeline__item">
             <div class="timeline__dot" style="background:var(--color-primary)" aria-hidden="true"></div>
             <div class="timeline-card">
-              <span class="timeline-card__period"><i class="fa-regular fa-calendar"></i> 2022 – Present</span>
-              <h3 class="timeline-card__role">Full Stack Developer — Personal Projects</h3>
-              <p class="timeline-card__company">Self-Directed · Open Source Learning</p>
+              <span class="timeline-card__period"><i class="fa-regular fa-calendar"></i> 2022 � Present</span>
+              <h3 class="timeline-card__role">Full Stack Developer � Personal Projects</h3>
+              <p class="timeline-card__company">Self-Directed � Open Source Learning</p>
               <p class="timeline-card__desc">Building full-stack web and mobile applications to solve real-world problems. Working across the entire stack from database design to UI implementation, while learning through hands-on project development.</p>
               <ul class="timeline-card__list">
                 <li>Built Student Management System (FastAPI + Flutter + PostgreSQL)</li>
@@ -146,15 +226,15 @@
           <div class="timeline__item">
             <div class="timeline__dot" style="background:var(--color-secondary)" aria-hidden="true"></div>
             <div class="timeline-card">
-              <span class="timeline-card__period"><i class="fa-regular fa-calendar"></i> 2023 – 2024</span>
+              <span class="timeline-card__period"><i class="fa-regular fa-calendar"></i> 2023 � 2024</span>
               <h3 class="timeline-card__role">Academic Project Lead</h3>
-              <p class="timeline-card__company">NCIT — Course Projects</p>
+              <p class="timeline-card__company">NCIT � Course Projects</p>
               <p class="timeline-card__desc">Led multiple academic projects involving AI/ML implementation, database design, software engineering best practices, and team collaboration within college coursework requirements.</p>
               <ul class="timeline-card__list">
                 <li>Database design and implementation with PostgreSQL</li>
                 <li>Software Engineering project following Agile methodology</li>
-                <li>Computer Networks project — custom protocol design</li>
-                <li>Operating Systems — process scheduling simulator</li>
+                <li>Computer Networks project � custom protocol design</li>
+                <li>Operating Systems � process scheduling simulator</li>
               </ul>
               <div class="tags" style="margin-top:var(--space-4)">
                 <span class="tag tag--primary">Java</span><span class="tag tag--secondary">Python</span>
@@ -186,7 +266,7 @@
         </div>
       </div>
 
-      <!-- ── EDUCATION PANEL ──────────────────────────────── -->
+      <!-- -- EDUCATION PANEL -------------------------------- -->
       <div class="exp-panel" id="tab-education" style="display:none">
         <div class="timeline" data-aos="fade-up">
           <div class="timeline__line" aria-hidden="true"></div>
@@ -196,12 +276,12 @@
             <div class="timeline__dot timeline__dot--edu" aria-hidden="true"></div>
             <div class="timeline-card">
               <span class="timeline-card__period">
-                <i class="fa-solid fa-graduation-cap"></i> 2023 – 2027
+                <i class="fa-solid fa-graduation-cap"></i> 2023 � 2027
                 <span class="badge badge--glow" style="margin-left:var(--space-2);font-size:0.55rem">Final Year</span>
               </span>
               <h3 class="timeline-card__role">BE Computer Engineering</h3>
               <p class="timeline-card__company">Nepal College of Information Technology (NCIT), Pokhara University</p>
-              <p class="timeline-card__company" style="margin-top:4px;font-size:var(--fs-xs);color:var(--text-faint)"><i class="fa-solid fa-location-dot fa-xs"></i> Balkumari, Lalitpur, Nepal Nepal</p>
+              <p class="timeline-card__company" style="margin-top:4px;font-size:var(--fs-xs);color:var(--text-faint)"><i class="fa-solid fa-location-dot fa-xs"></i> Balkumari, Lalitpur, Nepal</p>
               <p class="timeline-card__desc" style="margin-top:var(--space-3)">Pursuing Bachelor of Engineering in Computer Engineering with strong focus on AI/ML, Computer Vision, and Full Stack Development. Active in research projects, hackathons, and tech clubs.</p>
               <div class="exp-edu-highlights">
                 <div class="exp-edu-highlight"><i class="fa-solid fa-book"></i><strong>Key Courses:</strong> AI &amp; ML, Data Structures &amp; Algorithms, Database Systems, Computer Networks, Software Engineering, Operating Systems, Computer Vision, Robotics</div>
@@ -220,7 +300,7 @@
           <div class="timeline__item">
             <div class="timeline__dot timeline__dot--edu" aria-hidden="true"></div>
             <div class="timeline-card">
-              <span class="timeline-card__period"><i class="fa-solid fa-graduation-cap"></i> 2021 – 2023</span>
+              <span class="timeline-card__period"><i class="fa-solid fa-graduation-cap"></i> 2021 � 2023</span>
               <h3 class="timeline-card__role">Higher Secondary Education (+2)</h3>
               <p class="timeline-card__company">National School of Sciences (NIST), Lainchaur, Kathmandu</p>
               <p class="timeline-card__desc">Completed +2 Science with Computer Science elective in 2023 at NIST. Built a strong foundation in Mathematics, Physics, and Computing before starting BE.</p>
@@ -249,7 +329,7 @@
         </div>
       </div>
 
-      <!-- ── RESEARCH PANEL ───────────────────────────────── -->
+      <!-- -- RESEARCH PANEL --------------------------------- -->
       <div class="exp-panel" id="tab-research" style="display:none">
         <div data-aos="fade-up">
           <div class="grid-2 research-panel__grid" style="margin-bottom:var(--space-10)">
@@ -310,7 +390,7 @@
         </div>
       </div>
 
-      <!-- ── ACHIEVEMENTS PANEL ───────────────────────────── -->
+      <!-- -- ACHIEVEMENTS PANEL ----------------------------- -->
       <div class="exp-panel" id="tab-achievements" style="display:none">
         <div class="grid-3" data-aos="fade-up">
           <div class="card card--glass achieve-item" data-tilt>
@@ -334,19 +414,19 @@
           <div class="card card--glass achieve-item" data-tilt>
             <div class="achieve-item__icon">&#x1F9EA;</div>
             <h3 class="achieve-item__title">Medical AI Research</h3>
-            <p class="achieve-item__desc">Pioneering AI healthcare research focused on rural Nepal — building accessible diagnostic tools for underserved communities.</p>
+            <p class="achieve-item__desc">Pioneering AI healthcare research focused on rural Nepal � building accessible diagnostic tools for underserved communities.</p>
             <span class="tag tag--secondary" style="margin-top:auto">Impact</span>
           </div>
           <div class="card card--glass achieve-item" data-tilt>
             <div class="achieve-item__icon">&#x1F310;</div>
             <h3 class="achieve-item__title">Multi-Domain Technical Mastery</h3>
-            <p class="achieve-item__desc">Proficient across Programming, Web Dev, Mobile Dev, AI/ML, Computer Vision, IoT, and Embedded Systems — versatile full-spectrum developer.</p>
+            <p class="achieve-item__desc">Proficient across Programming, Web Dev, Mobile Dev, AI/ML, Computer Vision, IoT, and Embedded Systems � versatile full-spectrum developer.</p>
             <span class="tag tag--warning" style="margin-top:auto">Versatile</span>
           </div>
           <div class="card card--glass achieve-item" data-tilt>
             <div class="achieve-item__icon">&#x1F4DD;</div>
             <h3 class="achieve-item__title">Community &amp; Leadership</h3>
-            <p class="achieve-item__desc">Active in college tech community — mentoring peers, participating in hackathons, and contributing to knowledge-sharing initiatives.</p>
+            <p class="achieve-item__desc">Active in college tech community � mentoring peers, participating in hackathons, and contributing to knowledge-sharing initiatives.</p>
             <span class="tag tag--success" style="margin-top:auto">Community</span>
           </div>
         </div>
@@ -399,7 +479,7 @@
     <div class="footer__grid">
       <div class="footer__brand">
         <a href="index.html" class="navbar__logo"><div class="navbar__logo-mark"><img src="assets/images/icons/favicon-img.jpg" alt="Shyam" /></div><span class="navbar__logo-text">Shyam</span></a>
-        <p class="footer__brand-desc">Full Stack Developer &amp; AI/ML Enthusiast from Nepal Nepal. NCIT, Pokhara University.</p>
+        <p class="footer__brand-desc">Full Stack Developer &amp; AI/ML Enthusiast from Nepal. NCIT, Pokhara University.</p>
         <div class="footer__social">
           <a href="https://github.com/SKS-650" target="_blank" rel="noopener" class="btn btn--social" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
           <a href="https://www.linkedin.com/in/shyamkishorsah789/" target="_blank" rel="noopener" class="btn btn--social" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
@@ -422,12 +502,12 @@
       </ul></div>
       <div class="footer__col"><h3 class="footer__col-title">&#x1F4E7; Contact</h3><ul class="footer__links">
         <li><a href="mailto:shyamkishrsah@gmail.com" class="footer__link">&#x1F4E7;shyamkishrsah@gmail.com</a></li>
-        <li><span class="footer__link" style="cursor:default"><i class="fa-solid fa-location-dot fa-xs"></i>Balkumari, Lalitpur, Nepal Nepal</span></li>
+        <li><span class="footer__link" style="cursor:default"><i class="fa-solid fa-location-dot fa-xs"></i>Balkumari, Lalitpur, Nepal</span></li>
         <li><span class="footer__link" style="cursor:default"><i class="fa-solid fa-circle fa-xs" style="color:var(--color-success)"></i>Available for opportunities</span></li>
       </ul></div>
     </div>
     <div class="footer__bottom">
-      <p class="footer__copy">&copy; <span id="footer-year">2025</span> Shyam Kishor Sah. Crafted with <span style="color:var(--color-danger)">&#x1F4DA;</span> in Nepal Nepal</p>
+      <p class="footer__copy">&copy; <span id="footer-year">2025</span> Shyam Kishor Sah. Crafted with <span style="color:var(--color-danger)">&#x1F4DA;</span> in Nepal</p>
       <a href="#" class="footer__back-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
     </div>
   </div>
@@ -476,7 +556,7 @@
   .timeline__dot--edu { background:var(--color-secondary); box-shadow:0 0 12px var(--color-secondary); }
   .timeline-card__list { list-style:none; display:flex; flex-direction:column; gap:var(--space-2); margin-top:var(--space-3); }
   .timeline-card__list li { font-size:var(--fs-xs); color:var(--text-muted); display:flex; align-items:flex-start; gap:var(--space-2); }
-  .timeline-card__list li::before { content:'→'; color:var(--color-primary); flex-shrink:0; }
+  .timeline-card__list li::before { content:'?'; color:var(--color-primary); flex-shrink:0; }
   /* Education highlights */
   .exp-edu-highlights { display:flex; flex-direction:column; gap:var(--space-3); margin-top:var(--space-4); }
   .exp-edu-highlight { font-size:var(--fs-xs); color:var(--text-muted); display:flex; align-items:flex-start; gap:var(--space-3); }

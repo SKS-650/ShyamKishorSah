@@ -1,9 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contact | Shyam Kishor Sah — Full Stack Developer & AI/ML Enthusiast</title>
+  <title>Contact | Shyam Kishor Sah � Full Stack Developer & AI/ML Enthusiast</title>
   <meta name="description" content="Get in touch with Shyam Kishor Sah for AI engineering, full-stack development, internships, freelance, or collaboration. Based in Lalitpur, Nepal." />
   <meta name="keywords" content="Contact, Hire, AI Engineer, Full Stack Developer, Nepal, NCIT, Collaboration, Internship" />
   <meta name="author" content="Shyam Kishor Sah" />
@@ -56,11 +56,91 @@
   <div class="loader__corner loader__corner--tr"></div>
   <div class="loader__corner loader__corner--bl"></div>
   <div class="loader__corner loader__corner--br"></div>
-</div><!-- Availability badge -->
+</div>
+
+<!-- Scroll Progress -->
+<div id="scroll-progress" aria-hidden="true"></div>
+<!-- Background -->
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+<canvas id="particles-canvas" aria-hidden="true"></canvas>
+<div class="bg-blobs" aria-hidden="true">
+  <div class="bg-blob bg-blob--1"></div>
+  <div class="bg-blob bg-blob--2"></div>
+  <div class="bg-blob bg-blob--3"></div>
+</div>
+<div class="light-rays" aria-hidden="true"></div>
+<div class="bg-noise" aria-hidden="true"></div>
+<div id="cursor" aria-hidden="true"></div>
+<div id="cursor-follower" aria-hidden="true"></div>
+
+<!-- NAVBAR -->
+<header class="navbar" role="banner">
+  <div class="navbar__inner">
+    <a href="index.html" class="navbar__logo" aria-label="Shyam � Home">
+      <div class="navbar__logo-mark"><img src="assets/images/icons/favicon-img.jpg" alt="Shyam" /></div>
+      <span class="navbar__logo-text">Shyam</span>
+    </a>
+    <nav class="navbar__nav" role="navigation" aria-label="Primary navigation">
+      <a href="index.html" class="navbar__link" data-transition>&#x1F3E0; Home</a>
+      <a href="index.html#about" class="navbar__link" data-transition>&#x1F464; About</a>
+      <a href="index.html#skills" class="navbar__link" data-transition>&#x1F9E0; Skills</a>
+      <a href="projects.html" class="navbar__link" data-transition>&#x1F680; Projects</a>
+      <a href="certificates.html" class="navbar__link" data-transition>&#x1F4DC; Certificates</a>
+      <a href="experience.html" class="navbar__link" data-transition>&#x1F4BC; Experience</a>
+      <a href="gallery.html" class="navbar__link" data-transition>&#x1F5BC;&#xFE0F; Gallery</a>
+      <a href="notes.html" class="navbar__link" data-transition>&#x1F4D3; Notes</a>
+      <a href="contact.html" class="navbar__link active" aria-current="page" data-transition>&#x1F4E7; Contact</a>
+    </nav>
+    <div class="navbar__actions">
+      <button class="btn btn--ghost btn--icon" data-theme-toggle aria-label="Switch to light mode" title="Toggle theme">
+        <i class="fa-solid fa-sun theme-icon--light" aria-hidden="true"></i>
+        <i class="fa-solid fa-moon theme-icon--dark hidden" aria-hidden="true"></i>
+      </button>
+      <a href="assets/resume/resume.png" target="_blank" rel="noopener noreferrer" download="Shyam-Kishor-Sah-Resume.png" class="btn btn--resume" aria-label="Download Resume">
+        <i class="fa-solid fa-download" aria-hidden="true"></i> Resume
+      </a>
+      <button class="navbar__hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <nav class="navbar__mobile" id="mobile-nav" aria-label="Mobile navigation">
+    <a href="index.html" class="navbar__link">&#x1F3E0; Home</a>
+    <a href="index.html#about" class="navbar__link">&#x1F464; About</a>
+    <a href="index.html#skills" class="navbar__link">&#x1F9E0; Skills</a>
+    <a href="projects.html" class="navbar__link">&#x1F680; Projects</a>
+    <a href="certificates.html" class="navbar__link">&#x1F4DC; Certificates</a>
+    <a href="experience.html" class="navbar__link">&#x1F4BC; Experience</a>
+    <a href="gallery.html" class="navbar__link">&#x1F5BC;&#xFE0F; Gallery</a>
+    <a href="notes.html" class="navbar__link">&#x1F4D3; Notes</a>
+    <a href="contact.html" class="navbar__link active">&#x1F4E7; Contact</a>
+    <a href="assets/resume/resume.png" target="_blank" rel="noopener" class="btn btn--primary btn--sm" style="margin-top:8px">
+      <i class="fa-solid fa-download"></i> Download Resume
+    </a>
+  </nav>
+</header>
+
+<main id="page-wrapper" role="main">
+
+  <!-- Page Hero -->
+  <section class="section" style="padding-top:calc(var(--navbar-height) + var(--space-16));text-align:center" aria-label="Contact hero">
+    <div class="container">
+      <span class="eyebrow" data-aos="fade-up">
+        <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Get In Touch
+      </span>
+      <h1 class="section__title" data-aos="fade-up" data-aos-delay="100">
+        <i class="fa-solid fa-envelope" aria-hidden="true"></i> <span class="text-gradient">Contact</span> Me
+      </h1>
+      <p class="section__subtitle" style="margin-inline:auto" data-aos="fade-up" data-aos-delay="200">
+        Open to internships, freelance, full-time roles, and collaborations. Based in Nepal.
+      </p>
+      <div class="divider" data-aos="fade-up" data-aos-delay="300"></div>
+
+<!-- Availability badge -->
       <div style="display:flex;justify-content:center;gap:var(--space-3);margin-top:var(--space-6);flex-wrap:wrap" data-aos="fade-up" data-aos-delay="400">
         <span class="tag tag--success" style="font-size:var(--fs-xs);padding:6px 16px"><span class="status-dot"></span> Available for Opportunities</span>
         <span class="tag tag--accent" style="font-size:var(--fs-xs);padding:6px 16px">&#x1F310; Open to Remote</span>
-        <span class="tag tag--primary" style="font-size:var(--fs-xs);padding:6px 16px"><i class="fa-solid fa-location-dot fa-xs"></i> Lalitpur, Nepal Nepal</span>
+        <span class="tag tag--primary" style="font-size:var(--fs-xs);padding:6px 16px"><i class="fa-solid fa-location-dot fa-xs"></i> Lalitpur, Nepal</span>
         <span class="tag" style="font-size:var(--fs-xs);padding:6px 16px"><i class="fa-regular fa-clock fa-xs"></i> Replies within 24h</span>
       </div>
     </div>
@@ -71,14 +151,14 @@
     <div class="container">
       <div class="contact__grid">
 
-        <!-- ── LEFT: Info ──────────────────────────────────── -->
+        <!-- -- LEFT: Info ------------------------------------ -->
         <div class="contact__info" data-aos="fade-right">
 
           <h2 style="font-size:var(--fs-2xl);font-family:var(--font-heading);font-weight:var(--fw-bold);margin-bottom:var(--space-3)">
             Get in <span class="text-gradient">Touch</span>
           </h2>
           <p style="color:var(--text-muted);line-height:var(--lh-relaxed);margin-bottom:var(--space-8);font-size:var(--fs-sm)">
-            Whether you have a project idea, a job opportunity, want to collaborate on AI research, or just want to say hello — my inbox is always open. I love connecting with like-minded developers and researchers.
+            Whether you have a project idea, a job opportunity, want to collaborate on AI research, or just want to say hello � my inbox is always open. I love connecting with like-minded developers and researchers.
           </p>
 
           <!-- Contact Detail Cards -->
@@ -156,7 +236,7 @@
               </div>
               <div class="contact__detail-text">
                 <p class="contact__detail-label">Location</p>
-                <p class="contact__detail-value">Balkumari, Lalitpur, Nepal Nepal</p>
+                <p class="contact__detail-value">Balkumari, Lalitpur, Nepal</p>
               </div>
               <span class="status-dot" style="margin-left:auto">Open to remote</span>
             </div>
@@ -192,9 +272,9 @@
                 <i class="fa-solid fa-location-dot" style="font-size:2rem;color:var(--color-primary)"></i>
               </div>
               <p style="font-size:var(--fs-sm);font-weight:var(--fw-semibold);color:var(--text-primary)">Balkumari, Lalitpur</p>
-              <p style="font-size:var(--fs-xs);color:var(--text-faint)">Kathmandu Valley, Nepal Nepal</p>
+              <p style="font-size:var(--fs-xs);color:var(--text-faint)">Kathmandu Valley, Nepal</p>
               <div style="display:flex;gap:var(--space-3);margin-top:var(--space-3)">
-                <span class="tag tag--primary"><i class="fa-solid fa-university fa-xs"></i> NCIT — 5 min away</span>
+                <span class="tag tag--primary"><i class="fa-solid fa-university fa-xs"></i> NCIT � 5 min away</span>
                 <span class="tag tag--accent">&#x1F310; UTC +5:45</span>
               </div>
               <p style="font-size:var(--fs-2xs);color:var(--text-faint);margin-top:var(--space-3)">
@@ -205,7 +285,7 @@
 
         </div>
 
-        <!-- ── RIGHT: Contact Form ──────────────────────────── -->
+        <!-- -- RIGHT: Contact Form ---------------------------- -->
         <div class="contact__form-wrap" data-aos="fade-left" data-aos-delay="100">
           <div class="card card--glass contact__form-card">
 
@@ -267,8 +347,8 @@
                 <select class="form-input form-select" id="contact-budget" name="budget">
                   <option value="">Select budget range (if applicable)...</option>
                   <option value="small">Under $500</option>
-                  <option value="medium">$500 – $2,000</option>
-                  <option value="large">$2,000 – $10,000</option>
+                  <option value="medium">$500 � $2,000</option>
+                  <option value="large">$2,000 � $10,000</option>
                   <option value="enterprise">$10,000+</option>
                   <option value="discuss">Let's discuss</option>
                 </select>
@@ -442,7 +522,7 @@
           Ready to <span class="text-gradient">Build Something</span> Amazing?
         </h2>
         <p style="color:var(--text-muted);font-size:var(--fs-base);margin-top:var(--space-4);max-width:50ch;margin-inline:auto;line-height:var(--lh-relaxed)">
-          I'm Shyam — a final-year BE Computer Engineering student from Nepal with a passion for AI and building impactful products. Let's collaborate and create something the world needs.
+          I'm Shyam � a final-year BE Computer Engineering student from Nepal with a passion for AI and building impactful products. Let's collaborate and create something the world needs.
         </p>
         <div style="display:flex;gap:var(--space-4);justify-content:center;flex-wrap:wrap;margin-top:var(--space-8)">
           <a href="mailto:shyamkishrsah@gmail.com" class="btn btn--gradient btn--lg magnetic">
@@ -468,7 +548,7 @@
     <div class="footer__grid">
       <div class="footer__brand">
         <a href="index.html" class="navbar__logo"><div class="navbar__logo-mark"><img src="assets/images/icons/favicon-img.jpg" alt="Shyam" /></div><span class="navbar__logo-text">Shyam</span></a>
-        <p class="footer__brand-desc">Full Stack Developer &amp; AI/ML Enthusiast from Nepal Nepal. NCIT, Pokhara University.</p>
+        <p class="footer__brand-desc">Full Stack Developer &amp; AI/ML Enthusiast from Nepal. NCIT, Pokhara University.</p>
         <div class="footer__social">
           <a href="https://github.com/SKS-650" target="_blank" rel="noopener" class="btn btn--social" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
           <a href="https://www.linkedin.com/in/shyamkishorsah789/" target="_blank" rel="noopener" class="btn btn--social" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
@@ -491,13 +571,13 @@
       </ul></div>
       <div class="footer__col"><h3 class="footer__col-title">&#x1F4E7; Contact</h3><ul class="footer__links">
         <li><a href="mailto:shyamkishrsah@gmail.com" class="footer__link">&#x1F4E7;shyamkishrsah@gmail.com</a></li>
-        <li><span class="footer__link" style="cursor:default"><i class="fa-solid fa-location-dot fa-xs"></i>Balkumari, Lalitpur, Nepal Nepal</span></li>
+        <li><span class="footer__link" style="cursor:default"><i class="fa-solid fa-location-dot fa-xs"></i>Balkumari, Lalitpur, Nepal</span></li>
         <li><span class="footer__link" style="cursor:default"><i class="fa-solid fa-university fa-xs"></i>NCIT, Pokhara University</span></li>
         <li><span class="footer__link" style="cursor:default"><i class="fa-solid fa-circle fa-xs" style="color:var(--color-success)"></i>Available for opportunities</span></li>
       </ul></div>
     </div>
     <div class="footer__bottom">
-      <p class="footer__copy">&copy; <span id="footer-year">2025</span> Shyam Kishor Sah. Crafted with <span style="color:var(--color-danger)">&#x1F4DA;</span> in Nepal Nepal</p>
+      <p class="footer__copy">&copy; <span id="footer-year">2025</span> Shyam Kishor Sah. Crafted with <span style="color:var(--color-danger)">&#x1F4DA;</span> in Nepal</p>
       <a href="#" class="footer__back-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
     </div>
   </div>

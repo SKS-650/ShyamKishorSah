@@ -1,9 +1,9 @@
-ï»¿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Certificates | Shyam Kishor Sah â€” Full Stack Developer & AI/ML Enthusiast</title>
+  <title>Certificates | Shyam Kishor Sah — Full Stack Developer & AI/ML Enthusiast</title>
   <meta name="description" content="Shyam Kishor Sah's professional certifications in AI, ML, Deep Learning, Web Development, Flutter, Cloud, and more." />
   <meta name="keywords" content="Certificates, AI Certification, Machine Learning, Deep Learning, Nepal, NCIT" />
   <meta name="author" content="Shyam Kishor Sah" />
@@ -57,7 +57,390 @@
   <div class="loader__corner loader__corner--tr"></div>
   <div class="loader__corner loader__corner--bl"></div>
   <div class="loader__corner loader__corner--br"></div>
-</div><!-- /cert-grid -->
+</div>
+
+<!-- Scroll Progress -->
+<div id="scroll-progress" aria-hidden="true"></div>
+<!-- Background -->
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+<canvas id="particles-canvas" aria-hidden="true"></canvas>
+<div class="bg-blobs" aria-hidden="true">
+  <div class="bg-blob bg-blob--1"></div>
+  <div class="bg-blob bg-blob--2"></div>
+  <div class="bg-blob bg-blob--3"></div>
+</div>
+<div class="light-rays" aria-hidden="true"></div>
+<div class="bg-noise" aria-hidden="true"></div>
+<div id="cursor" aria-hidden="true"></div>
+<div id="cursor-follower" aria-hidden="true"></div>
+
+<!-- NAVBAR -->
+<header class="navbar" role="banner">
+  <div class="navbar__inner">
+    <a href="index.html" class="navbar__logo" aria-label="Shyam — Home">
+      <div class="navbar__logo-mark"><img src="assets/images/icons/favicon-img.jpg" alt="Shyam" /></div>
+      <span class="navbar__logo-text">Shyam</span>
+    </a>
+    <nav class="navbar__nav" role="navigation" aria-label="Primary navigation">
+      <a href="index.html" class="navbar__link" data-transition>&#x1F3E0; Home</a>
+      <a href="index.html#about" class="navbar__link" data-transition>&#x1F464; About</a>
+      <a href="index.html#skills" class="navbar__link" data-transition>&#x1F9E0; Skills</a>
+      <a href="projects.html" class="navbar__link" data-transition>&#x1F680; Projects</a>
+      <a href="certificates.html" class="navbar__link active" aria-current="page" data-transition>&#x1F4DC; Certificates</a>
+      <a href="experience.html" class="navbar__link" data-transition>&#x1F4BC; Experience</a>
+      <a href="gallery.html" class="navbar__link" data-transition>&#x1F5BC;&#xFE0F; Gallery</a>
+      <a href="notes.html" class="navbar__link" data-transition>&#x1F4D3; Notes</a>
+      <a href="contact.html" class="navbar__link" data-transition>&#x1F4E7; Contact</a>
+    </nav>
+    <div class="navbar__actions">
+      <button class="btn btn--ghost btn--icon" data-theme-toggle aria-label="Switch to light mode" title="Toggle theme">
+        <i class="fa-solid fa-sun theme-icon--light" aria-hidden="true"></i>
+        <i class="fa-solid fa-moon theme-icon--dark hidden" aria-hidden="true"></i>
+      </button>
+      <a href="assets/resume/resume.png" target="_blank" rel="noopener noreferrer" download="Shyam-Kishor-Sah-Resume.png" class="btn btn--resume" aria-label="Download Resume">
+        <i class="fa-solid fa-download" aria-hidden="true"></i> Resume
+      </a>
+      <button class="navbar__hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <nav class="navbar__mobile" id="mobile-nav" aria-label="Mobile navigation">
+    <a href="index.html" class="navbar__link">&#x1F3E0; Home</a>
+    <a href="index.html#about" class="navbar__link">&#x1F464; About</a>
+    <a href="index.html#skills" class="navbar__link">&#x1F9E0; Skills</a>
+    <a href="projects.html" class="navbar__link">&#x1F680; Projects</a>
+    <a href="certificates.html" class="navbar__link active">&#x1F4DC; Certificates</a>
+    <a href="experience.html" class="navbar__link">&#x1F4BC; Experience</a>
+    <a href="gallery.html" class="navbar__link">&#x1F5BC;&#xFE0F; Gallery</a>
+    <a href="notes.html" class="navbar__link">&#x1F4D3; Notes</a>
+    <a href="contact.html" class="navbar__link">&#x1F4E7; Contact</a>
+    <a href="assets/resume/resume.png" target="_blank" rel="noopener" class="btn btn--primary btn--sm" style="margin-top:8px">
+      <i class="fa-solid fa-download"></i> Download Resume
+    </a>
+  </nav>
+</header>
+
+<main id="page-wrapper" role="main">
+
+  <!-- -- PAGE HERO ---------------------------------------- -->
+  <section class="section" style="padding-top:calc(var(--navbar-height) + var(--space-16));text-align:center" aria-label="Certificates hero">
+    <div class="container">
+      <span class="eyebrow" data-aos="fade-up">
+        <i class="fa-solid fa-medal" aria-hidden="true"></i> Credentials
+      </span>
+      <h1 class="section__title" data-aos="fade-up" data-aos-delay="100">
+        <i class="fa-solid fa-certificate" aria-hidden="true"></i> My <span class="text-gradient">Certifications</span> &amp; Credentials
+      </h1>
+      <p class="section__subtitle" style="margin-inline:auto" data-aos="fade-up" data-aos-delay="200">
+        Verified credentials in AI/ML, Deep Learning, Web Development, Computer Vision, Cloud Computing, and more.
+      </p>
+      <div class="divider" data-aos="fade-up" data-aos-delay="300"></div>
+
+      <!-- Stats Row -->
+      <div class="cert-stats" data-aos="fade-up" data-aos-delay="400">
+        <div class="card card--stat cert-stat" data-tilt>
+          <i class="fa-solid fa-certificate" style="font-size:1.8rem;color:var(--color-primary)"></i>
+          <span class="card__stat-number" data-counter="7" data-counter-suffix="">7</span>
+          <span class="card__stat-label">Certificates</span>
+        </div>
+        <div class="card card--stat cert-stat" data-tilt>
+          <i class="fa-solid fa-layer-group" style="font-size:1.8rem;color:var(--color-secondary)"></i>
+          <span class="card__stat-number" data-counter="5" data-counter-suffix="">5</span>
+          <span class="card__stat-label">Platforms</span>
+        </div>
+        <div class="card card--stat cert-stat" data-tilt>
+          <i class="fa-solid fa-shapes" style="font-size:1.8rem;color:var(--color-accent)"></i>
+          <span class="card__stat-number" data-counter="4" data-counter-suffix="+">4+</span>
+          <span class="card__stat-label">Domains</span>
+        </div>
+        <div class="card card--stat cert-stat" data-tilt>
+          <i class="fa-solid fa-calendar-check" style="font-size:1.8rem;color:var(--color-success)"></i>
+          <span class="card__stat-number">2024</span>
+          <span class="card__stat-label">Latest</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- -- FEATURED CERTIFICATE (Swiper) ------------------- -->
+  <section class="section" style="padding-top:0" aria-label="Featured certificate">
+    <div class="container">
+      <div class="section__header" data-aos="fade-up" style="margin-bottom:var(--space-10)">
+        <span class="eyebrow"><i class="fa-solid fa-star"></i> Featured</span>
+        <h2 style="font-size:var(--fs-3xl);font-family:var(--font-heading);font-weight:var(--fw-bold)">
+          Highlighted <span class="text-gradient">Credentials</span>
+        </h2>
+      </div>
+
+      <div class="swiper cert-swiper" data-aos="fade-up" data-aos-delay="100">
+        <div class="swiper-wrapper">
+
+          <!-- Slide 1: AI/ML Fundamentals -->
+          <div class="swiper-slide">
+            <div class="card card--glass cert-featured-card" data-tilt>
+              <div class="cert-featured-card__img">
+                <img src="assets/images/certificates/4GPA.jpeg" alt="AI/ML Fundamentals Certificate" loading="lazy"
+                     onerror="this.parentElement.innerHTML='<div class=\'cert-ph-img\'><span>&#x1F4DC;</span><p>AI/ML Fundamentals</p></div>'" />
+              </div>
+              <div class="cert-featured-card__body">
+                <span class="eyebrow"><i class="fa-solid fa-robot"></i> AI / Machine Learning</span>
+                <h2 class="cert-featured-card__title">AI/ML Fundamentals</h2>
+                <p class="cert-featured-card__issuer"><i class="fa-solid fa-building"></i> Google · Coursera</p>
+                <p class="cert-featured-card__desc">Foundational machine learning concepts including supervised learning, unsupervised learning, neural network basics, and best practices for real-world ML systems. Completed with distinction.</p>
+                <div class="tags" style="margin-top:auto">
+                  <span class="tag tag--primary">Python</span>
+                  <span class="tag tag--secondary">TensorFlow</span>
+                  <span class="tag tag--accent">ML</span>
+                </div>
+                <a href="#" class="btn btn--gradient btn--sm" style="margin-top:var(--space-4);align-self:flex-start">
+                  <i class="fa-solid fa-external-link-alt"></i> View Certificate
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 2: Deep Learning Specialization -->
+          <div class="swiper-slide">
+            <div class="card card--glass cert-featured-card" data-tilt>
+              <div class="cert-featured-card__img">
+                <img src="assets/images/certificates/Django.jpeg" alt="Deep Learning Specialization Certificate" loading="lazy"
+                     onerror="this.parentElement.innerHTML='<div class=\'cert-ph-img\'><span>&#x1F9E0;</span><p>Deep Learning</p></div>'" />
+              </div>
+              <div class="cert-featured-card__body">
+                <span class="eyebrow"><i class="fa-solid fa-brain"></i> Deep Learning</span>
+                <h2 class="cert-featured-card__title">Deep Learning Specialization</h2>
+                <p class="cert-featured-card__issuer"><i class="fa-solid fa-building"></i> deeplearning.ai · Coursera</p>
+                <p class="cert-featured-card__desc">Five-course specialization covering CNNs, RNNs, LSTMs, transformers, and practical deep learning optimization. Taught by Andrew Ng with hands-on projects in PyTorch and TensorFlow.</p>
+                <div class="tags" style="margin-top:auto">
+                  <span class="tag tag--primary">PyTorch</span>
+                  <span class="tag tag--secondary">CNN</span>
+                  <span class="tag tag--accent">RNN</span>
+                </div>
+                <a href="#" class="btn btn--gradient btn--sm" style="margin-top:var(--space-4);align-self:flex-start">
+                  <i class="fa-solid fa-external-link-alt"></i> View Certificate
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 3: National AI Hackathon -->
+          <div class="swiper-slide">
+            <div class="card card--glass cert-featured-card" data-tilt>
+              <div class="cert-featured-card__img">
+                <img src="assets/images/certificates/NationalAIHackathon26.jpeg" alt="National AI Hackathon Certificate" loading="lazy"
+                     onerror="this.parentElement.innerHTML='<div class=\'cert-ph-img\'><span>&#x1F3C6;</span><p>National AI Hackathon</p></div>'" />
+              </div>
+              <div class="cert-featured-card__body">
+                <span class="eyebrow"><i class="fa-solid fa-trophy"></i> Competition</span>
+                <h2 class="cert-featured-card__title">National AI Hackathon 2026</h2>
+                <p class="cert-featured-card__issuer"><i class="fa-solid fa-flag"></i> National Level · Nepal</p>
+                <p class="cert-featured-card__desc">Participated and competed in the National AI Hackathon 2026, building an AI-powered solution under time-constrained conditions. Demonstrated rapid prototyping and team collaboration skills.</p>
+                <div class="tags" style="margin-top:auto">
+                  <span class="tag tag--primary">AI</span>
+                  <span class="tag tag--secondary">Hackathon</span>
+                  <span class="tag tag--accent">Nepal</span>
+                </div>
+                <a href="#" class="btn btn--gradient btn--sm" style="margin-top:var(--space-4);align-self:flex-start">
+                  <i class="fa-solid fa-external-link-alt"></i> View Certificate
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <div class="swiper-pagination"></div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- -- FILTER BAR --------------------------------------- -->
+  <section class="section" style="padding-top:0;padding-bottom:0" aria-label="Certificate filters">
+    <div class="container">
+      <div class="cert-filters" data-aos="fade-up">
+        <button class="btn btn--glow btn--sm cert-filter active" data-filter="all">&#x1F9E9; All</button>
+        <button class="btn btn--ghost btn--sm cert-filter" data-filter="ai">&#x1F916; AI / ML</button>
+        <button class="btn btn--ghost btn--sm cert-filter" data-filter="dl">&#x1F9E0; Deep Learning</button>
+        <button class="btn btn--ghost btn--sm cert-filter" data-filter="web">&#x1F4BB; Web Dev</button>
+        <button class="btn btn--ghost btn--sm cert-filter" data-filter="cloud">&#x2601;&#xFE0F; Cloud</button>
+        <button class="btn btn--ghost btn--sm cert-filter" data-filter="cv">&#x1F4F7; Computer Vision</button>
+        <button class="btn btn--ghost btn--sm cert-filter" data-filter="event">&#x1F3C6; Events</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- -- CERTIFICATE GRID --------------------------------- -->
+  <section class="section" style="padding-top:var(--space-10)" aria-label="All certificates">
+    <div class="container">
+      <div class="section__header" data-aos="fade-up" style="margin-bottom:var(--space-10)">
+        <span class="eyebrow"><i class="fa-solid fa-grid-2"></i> All Credentials</span>
+        <h2 style="font-size:var(--fs-3xl);font-family:var(--font-heading);font-weight:var(--fw-bold)">
+          Complete <span class="text-gradient">Certificate</span> Collection
+        </h2>
+      </div>
+
+      <div class="grid-3" id="cert-grid" data-aos="fade-up" data-aos-delay="100">
+
+        <!-- Card 1: AI/ML Fundamentals -->
+        <article class="card card--glass hover-lift cert-card" data-category="ai" data-tilt>
+          <div class="cert-card__img-wrap">
+            <img src="assets/images/certificates/4GPA.jpeg" alt="AI/ML Fundamentals Certificate" loading="lazy"
+                 onerror="this.parentElement.innerHTML='<div class=\'cert-ph-img small\'><span>&#x1F4DC;</span><p>AI/ML Fundamentals</p></div>'" />
+          </div>
+          <div class="tags" style="margin-top:var(--space-3)">
+            <span class="tag tag--primary">AI</span>
+            <span class="tag tag--secondary">ML</span>
+          </div>
+          <h3 style="font-size:var(--fs-base);font-weight:var(--fw-bold);color:var(--text-primary);margin-top:var(--space-2)">AI/ML Fundamentals</h3>
+          <p class="cert-card__issuer"><i class="fa-solid fa-building fa-xs"></i> Google · Coursera</p>
+          <p class="cert-card__year"><i class="fa-solid fa-calendar fa-xs"></i> 2024</p>
+          <p class="cert-card__desc">Core machine learning concepts, supervised &amp; unsupervised learning, neural networks, and ML best practices for production systems.</p>
+          <a href="#" class="btn btn--outline btn--sm" style="margin-top:auto">
+            <i class="fa-solid fa-external-link-alt fa-xs"></i> View Certificate
+          </a>
+        </article>
+
+        <!-- Card 2: Deep Learning Specialization -->
+        <article class="card card--glass hover-lift cert-card" data-category="dl ai" data-tilt>
+          <div class="cert-card__img-wrap">
+            <img src="assets/images/certificates/Django.jpeg" alt="Deep Learning Specialization Certificate" loading="lazy"
+                 onerror="this.parentElement.innerHTML='<div class=\'cert-ph-img small\'><span>&#x1F9E0;</span><p>Deep Learning</p></div>'" />
+          </div>
+          <div class="tags" style="margin-top:var(--space-3)">
+            <span class="tag tag--primary">Deep Learning</span>
+            <span class="tag tag--accent">Neural Nets</span>
+          </div>
+          <h3 style="font-size:var(--fs-base);font-weight:var(--fw-bold);color:var(--text-primary);margin-top:var(--space-2)">Deep Learning Specialization</h3>
+          <p class="cert-card__issuer"><i class="fa-solid fa-building fa-xs"></i> deeplearning.ai · Coursera</p>
+          <p class="cert-card__year"><i class="fa-solid fa-calendar fa-xs"></i> 2024</p>
+          <p class="cert-card__desc">Five-course specialization covering CNNs, RNNs, LSTMs, transformers, and optimization techniques taught by Andrew Ng.</p>
+          <a href="#" class="btn btn--outline btn--sm" style="margin-top:auto">
+            <i class="fa-solid fa-external-link-alt fa-xs"></i> View Certificate
+          </a>
+        </article>
+
+        <!-- Card 3: Machine Learning by Andrew Ng -->
+        <article class="card card--glass hover-lift cert-card" data-category="ai" data-tilt>
+          <div class="cert-card__img-wrap">
+            <img src="assets/images/certificates/HardwareFellowshipNCIT.jpeg" alt="Machine Learning Coursera Certificate" loading="lazy"
+                 onerror="this.parentElement.innerHTML='<div class=\'cert-ph-img small\'><span>&#x1F916;</span><p>Machine Learning</p></div>'" />
+          </div>
+          <div class="tags" style="margin-top:var(--space-3)">
+            <span class="tag tag--primary">ML</span>
+            <span class="tag tag--secondary">Andrew Ng</span>
+          </div>
+          <h3 style="font-size:var(--fs-base);font-weight:var(--fw-bold);color:var(--text-primary);margin-top:var(--space-2)">Machine Learning</h3>
+          <p class="cert-card__issuer"><i class="fa-solid fa-building fa-xs"></i> Stanford Online · Coursera</p>
+          <p class="cert-card__year"><i class="fa-solid fa-calendar fa-xs"></i> 2023</p>
+          <p class="cert-card__desc">Classical machine learning algorithms including linear regression, logistic regression, SVMs, decision trees, and clustering. Andrew Ng's foundational course.</p>
+          <a href="#" class="btn btn--outline btn--sm" style="margin-top:auto">
+            <i class="fa-solid fa-external-link-alt fa-xs"></i> View Certificate
+          </a>
+        </article>
+
+        <!-- Card 4: Web Development -->
+        <article class="card card--glass hover-lift cert-card" data-category="web" data-tilt>
+          <div class="cert-card__img-wrap">
+            <img src="assets/images/certificates/hardwareFellowshipPulchowk.jpeg" alt="Web Development Certificate" loading="lazy"
+                 onerror="this.parentElement.innerHTML='<div class=\'cert-ph-img small\'><span>&#x1F4BB;</span><p>Web Development</p></div>'" />
+          </div>
+          <div class="tags" style="margin-top:var(--space-3)">
+            <span class="tag tag--primary">HTML/CSS</span>
+            <span class="tag tag--secondary">JavaScript</span>
+          </div>
+          <h3 style="font-size:var(--fs-base);font-weight:var(--fw-bold);color:var(--text-primary);margin-top:var(--space-2)">Web Development Bootcamp</h3>
+          <p class="cert-card__issuer"><i class="fa-solid fa-building fa-xs"></i> Udemy</p>
+          <p class="cert-card__year"><i class="fa-solid fa-calendar fa-xs"></i> 2023</p>
+          <p class="cert-card__desc">Full-stack web development covering HTML5, CSS3, JavaScript ES6+, Node.js, Express, and database integration with hands-on project building.</p>
+          <a href="#" class="btn btn--outline btn--sm" style="margin-top:auto">
+            <i class="fa-solid fa-external-link-alt fa-xs"></i> View Certificate
+          </a>
+        </article>
+
+        <!-- Card 5: Flutter Development -->
+        <article class="card card--glass hover-lift cert-card" data-category="web" data-tilt>
+          <div class="cert-card__img-wrap">
+            <img src="assets/images/certificates/TedxNCIT.jpeg" alt="Flutter Development Certificate" loading="lazy"
+                 onerror="this.parentElement.innerHTML='<div class=\'cert-ph-img small\'><span>&#x1F4F1;</span><p>Flutter Dev</p></div>'" />
+          </div>
+          <div class="tags" style="margin-top:var(--space-3)">
+            <span class="tag tag--primary">Flutter</span>
+            <span class="tag tag--secondary">Dart</span>
+          </div>
+          <h3 style="font-size:var(--fs-base);font-weight:var(--fw-bold);color:var(--text-primary);margin-top:var(--space-2)">Flutter &amp; Dart Development</h3>
+          <p class="cert-card__issuer"><i class="fa-solid fa-building fa-xs"></i> Udemy</p>
+          <p class="cert-card__year"><i class="fa-solid fa-calendar fa-xs"></i> 2023</p>
+          <p class="cert-card__desc">Cross-platform mobile app development with Flutter and Dart. State management, Firebase integration, REST APIs, and publishing to app stores.</p>
+          <a href="#" class="btn btn--outline btn--sm" style="margin-top:auto">
+            <i class="fa-solid fa-external-link-alt fa-xs"></i> View Certificate
+          </a>
+        </article>
+
+        <!-- Card 6: Computer Vision -->
+        <article class="card card--glass hover-lift cert-card" data-category="cv ai dl" data-tilt>
+          <div class="cert-card__img-wrap">
+            <img src="assets/images/certificates/3rdPositionAnnualElocution.jpeg" alt="Computer Vision Certificate" loading="lazy"
+                 onerror="this.parentElement.innerHTML='<div class=\'cert-ph-img small\'><span>&#x1F4F7;</span><p>Computer Vision</p></div>'" />
+          </div>
+          <div class="tags" style="margin-top:var(--space-3)">
+            <span class="tag tag--primary">OpenCV</span>
+            <span class="tag tag--accent">CNN</span>
+          </div>
+          <h3 style="font-size:var(--fs-base);font-weight:var(--fw-bold);color:var(--text-primary);margin-top:var(--space-2)">Computer Vision</h3>
+          <p class="cert-card__issuer"><i class="fa-solid fa-building fa-xs"></i> deeplearning.ai · Coursera</p>
+          <p class="cert-card__year"><i class="fa-solid fa-calendar fa-xs"></i> 2024</p>
+          <p class="cert-card__desc">Advanced computer vision techniques — object detection, image segmentation, face recognition, and deploying CV models using OpenCV and PyTorch.</p>
+          <a href="#" class="btn btn--outline btn--sm" style="margin-top:auto">
+            <i class="fa-solid fa-external-link-alt fa-xs"></i> View Certificate
+          </a>
+        </article>
+
+        <!-- Card 7: Cloud Computing -->
+        <article class="card card--glass hover-lift cert-card" data-category="cloud" data-tilt>
+          <div class="cert-card__img-wrap">
+            <img src="assets/images/certificates/NationalAIHackathon26.jpeg" alt="Cloud Computing Certificate" loading="lazy"
+                 onerror="this.parentElement.innerHTML='<div class=\'cert-ph-img small\'><span>&#x2601;&#xFE0F;</span><p>Cloud Computing</p></div>'" />
+          </div>
+          <div class="tags" style="margin-top:var(--space-3)">
+            <span class="tag tag--primary">AWS</span>
+            <span class="tag tag--secondary">GCP</span>
+          </div>
+          <h3 style="font-size:var(--fs-base);font-weight:var(--fw-bold);color:var(--text-primary);margin-top:var(--space-2)">Cloud Computing Fundamentals</h3>
+          <p class="cert-card__issuer"><i class="fa-solid fa-building fa-xs"></i> AWS / Google Cloud</p>
+          <p class="cert-card__year"><i class="fa-solid fa-calendar fa-xs"></i> 2024</p>
+          <p class="cert-card__desc">Cloud infrastructure fundamentals covering compute, storage, networking, serverless functions, and deploying ML models on AWS and Google Cloud Platform.</p>
+          <a href="#" class="btn btn--outline btn--sm" style="margin-top:auto">
+            <i class="fa-solid fa-external-link-alt fa-xs"></i> View Certificate
+          </a>
+        </article>
+
+      </div><!-- /cert-grid -->
+    </div>
+  </section>
+
+  <!-- -- CTA --------------------------------------------- -->
+  <section class="section" aria-label="Credentials call to action">
+    <div class="container">
+      <div class="card card--glass" data-aos="zoom-in" style="text-align:center;padding:clamp(40px,6vw,80px);position:relative;overflow:hidden">
+        <div style="position:absolute;inset:0;background:var(--gradient-hero);pointer-events:none"></div>
+        <span style="font-size:3.5rem;display:block;margin-bottom:var(--space-4)">&#x1F4DC;</span>
+        <h2 style="font-size:var(--fs-3xl);font-family:var(--font-heading);font-weight:var(--fw-black)">
+          Continuously <span class="text-gradient">Learning</span> &amp; Growing
+        </h2>
+        <p style="color:var(--text-muted);font-size:var(--fs-base);margin-top:var(--space-4);max-width:50ch;margin-inline:auto;line-height:var(--lh-relaxed)">
+          I'm constantly pursuing new knowledge — from AI research papers to hands-on certifications. Learning never stops.
+        </p>
+        <div style="display:flex;gap:var(--space-4);justify-content:center;flex-wrap:wrap;margin-top:var(--space-8)">
+          <a href="projects.html" class="btn btn--gradient btn--lg magnetic" data-transition>
+            <i class="fa-solid fa-rocket"></i> See My Projects
+          </a>
+          <a href="contact.html" class="btn btn--outline btn--lg" data-transition>
+            <i class="fa-solid fa-paper-plane"></i> Get In Touch
+          </a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -70,7 +453,7 @@
     <div class="footer__grid">
       <div class="footer__brand">
         <a href="index.html" class="navbar__logo"><div class="navbar__logo-mark"><img src="assets/images/icons/favicon-img.jpg" alt="Shyam" /></div><span class="navbar__logo-text">Shyam</span></a>
-        <p class="footer__brand-desc">Full Stack Developer &amp; AI/ML Enthusiast from Nepal Nepal. NCIT, Pokhara University.</p>
+        <p class="footer__brand-desc">Full Stack Developer &amp; AI/ML Enthusiast from Nepal. NCIT, Pokhara University.</p>
         <div class="footer__social">
           <a href="https://github.com/SKS-650" target="_blank" rel="noopener" class="btn btn--social" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
           <a href="https://www.linkedin.com/in/shyamkishorsah789/" target="_blank" rel="noopener" class="btn btn--social" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
@@ -93,12 +476,12 @@
       </ul></div>
       <div class="footer__col"><h3 class="footer__col-title">&#x1F4E7; Contact</h3><ul class="footer__links">
         <li><a href="mailto:shyamkishrsah@gmail.com" class="footer__link">&#x1F4E7;shyamkishrsah@gmail.com</a></li>
-        <li><span class="footer__link" style="cursor:default"><i class="fa-solid fa-location-dot fa-xs"></i>Balkumari, Lalitpur, Nepal Nepal</span></li>
+        <li><span class="footer__link" style="cursor:default"><i class="fa-solid fa-location-dot fa-xs"></i>Balkumari, Lalitpur, Nepal</span></li>
         <li><span class="footer__link" style="cursor:default"><i class="fa-solid fa-circle fa-xs" style="color:var(--color-success)"></i>Available for opportunities</span></li>
       </ul></div>
     </div>
     <div class="footer__bottom">
-      <p class="footer__copy">&copy; <span id="footer-year">2025</span> Shyam Kishor Sah. Crafted with <span style="color:var(--color-danger)">&#x1F4DA;</span> in Nepal Nepal</p>
+      <p class="footer__copy">&copy; <span id="footer-year">2025</span> Shyam Kishor Sah. Crafted with <span style="color:var(--color-danger)">&#x1F4DA;</span> in Nepal</p>
       <a href="#" class="footer__back-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
     </div>
   </div>

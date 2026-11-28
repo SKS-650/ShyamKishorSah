@@ -1,10 +1,10 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Projects | Shyam Kishor Sah — Full Stack Developer & AI/ML Enthusiast</title>
-  <meta name="description" content="Explore Shyam Kishor Sah's projects — AI healthcare, computer vision, IoT automation, and full-stack applications." />
+  <title>Projects | Shyam Kishor Sah � Full Stack Developer & AI/ML Enthusiast</title>
+  <meta name="description" content="Explore Shyam Kishor Sah's projects � AI healthcare, computer vision, IoT automation, and full-stack applications." />
   <meta name="keywords" content="AI Projects, Machine Learning, Computer Vision, Full Stack, Nepal, Portfolio" />
   <meta name="author" content="Shyam Kishor Sah" />
   <meta name="robots" content="index, follow" />
@@ -56,7 +56,87 @@
   <div class="loader__corner loader__corner--tr"></div>
   <div class="loader__corner loader__corner--bl"></div>
   <div class="loader__corner loader__corner--br"></div>
-</div><!-- Stats row -->
+</div>
+
+<!-- Scroll Progress -->
+<div id="scroll-progress" aria-hidden="true"></div>
+<!-- Background -->
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+<canvas id="particles-canvas" aria-hidden="true"></canvas>
+<div class="bg-blobs" aria-hidden="true">
+  <div class="bg-blob bg-blob--1"></div>
+  <div class="bg-blob bg-blob--2"></div>
+  <div class="bg-blob bg-blob--3"></div>
+</div>
+<div class="light-rays" aria-hidden="true"></div>
+<div class="bg-noise" aria-hidden="true"></div>
+<div id="cursor" aria-hidden="true"></div>
+<div id="cursor-follower" aria-hidden="true"></div>
+
+<!-- NAVBAR -->
+<header class="navbar" role="banner">
+  <div class="navbar__inner">
+    <a href="index.html" class="navbar__logo" aria-label="Shyam � Home">
+      <div class="navbar__logo-mark"><img src="assets/images/icons/favicon-img.jpg" alt="Shyam" /></div>
+      <span class="navbar__logo-text">Shyam</span>
+    </a>
+    <nav class="navbar__nav" role="navigation" aria-label="Primary navigation">
+      <a href="index.html" class="navbar__link" data-transition>&#x1F3E0; Home</a>
+      <a href="index.html#about" class="navbar__link" data-transition>&#x1F464; About</a>
+      <a href="index.html#skills" class="navbar__link" data-transition>&#x1F9E0; Skills</a>
+      <a href="projects.html" class="navbar__link active" aria-current="page" data-transition>&#x1F680; Projects</a>
+      <a href="certificates.html" class="navbar__link" data-transition>&#x1F4DC; Certificates</a>
+      <a href="experience.html" class="navbar__link" data-transition>&#x1F4BC; Experience</a>
+      <a href="gallery.html" class="navbar__link" data-transition>&#x1F5BC;&#xFE0F; Gallery</a>
+      <a href="notes.html" class="navbar__link" data-transition>&#x1F4D3; Notes</a>
+      <a href="contact.html" class="navbar__link" data-transition>&#x1F4E7; Contact</a>
+    </nav>
+    <div class="navbar__actions">
+      <button class="btn btn--ghost btn--icon" data-theme-toggle aria-label="Switch to light mode" title="Toggle theme">
+        <i class="fa-solid fa-sun theme-icon--light" aria-hidden="true"></i>
+        <i class="fa-solid fa-moon theme-icon--dark hidden" aria-hidden="true"></i>
+      </button>
+      <a href="assets/resume/resume.png" target="_blank" rel="noopener noreferrer" download="Shyam-Kishor-Sah-Resume.png" class="btn btn--resume" aria-label="Download Resume">
+        <i class="fa-solid fa-download" aria-hidden="true"></i> Resume
+      </a>
+      <button class="navbar__hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <nav class="navbar__mobile" id="mobile-nav" aria-label="Mobile navigation">
+    <a href="index.html" class="navbar__link">&#x1F3E0; Home</a>
+    <a href="index.html#about" class="navbar__link">&#x1F464; About</a>
+    <a href="index.html#skills" class="navbar__link">&#x1F9E0; Skills</a>
+    <a href="projects.html" class="navbar__link active">&#x1F680; Projects</a>
+    <a href="certificates.html" class="navbar__link">&#x1F4DC; Certificates</a>
+    <a href="experience.html" class="navbar__link">&#x1F4BC; Experience</a>
+    <a href="gallery.html" class="navbar__link">&#x1F5BC;&#xFE0F; Gallery</a>
+    <a href="notes.html" class="navbar__link">&#x1F4D3; Notes</a>
+    <a href="contact.html" class="navbar__link">&#x1F4E7; Contact</a>
+    <a href="assets/resume/resume.png" target="_blank" rel="noopener" class="btn btn--primary btn--sm" style="margin-top:8px">
+      <i class="fa-solid fa-download"></i> Download Resume
+    </a>
+  </nav>
+</header>
+
+<main id="page-wrapper" role="main">
+
+  <!-- Page Hero -->
+  <section class="section" style="padding-top:calc(var(--navbar-height) + var(--space-16));text-align:center" aria-label="Projects hero">
+    <div class="container">
+      <span class="eyebrow" data-aos="fade-up">
+        <i class="fa-solid fa-rocket" aria-hidden="true"></i> My Work
+      </span>
+      <h1 class="section__title" data-aos="fade-up" data-aos-delay="100">
+        <i class="fa-solid fa-code" aria-hidden="true"></i> My <span class="text-gradient">Projects</span>
+      </h1>
+      <p class="section__subtitle" style="margin-inline:auto" data-aos="fade-up" data-aos-delay="200">
+        AI systems, full-stack applications, IoT automation, and research projects built end-to-end.
+      </p>
+      <div class="divider" data-aos="fade-up" data-aos-delay="300"></div>
+
+<!-- Stats row -->
       <div class="proj-hero__stats" data-aos="fade-up" data-aos-delay="400">
         <div class="card card--stat proj-hero__stat" data-tilt>
           <span style="font-size:1.8rem">&#x1F680;</span>
@@ -102,7 +182,7 @@
     <div class="container">
       <div class="projects__grid" id="projects-grid" data-aos="fade-up" data-aos-delay="100">
 
-        <!-- ── Project 1: AI Healthcare Assistant ──────────── -->
+        <!-- -- Project 1: AI Healthcare Assistant ------------ -->
         <article class="card card--project proj-card" data-category="ai research" data-tilt>
           <div class="card__image-wrap">
             <img src="assets/images/projects/ai-healthcare.svg" alt="AI Healthcare Assistant for Rural Areas" loading="lazy"
@@ -132,12 +212,12 @@
             </div>
             <div class="card__footer">
               <div class="tags"><span class="tag tag--success">Completed</span><span class="tag tag--primary">Research</span></div>
-              <button class="btn btn--outline btn--sm" data-modal-open="modal-healthcare">View Details →</button>
+              <button class="btn btn--outline btn--sm" data-modal-open="modal-healthcare">View Details ?</button>
             </div>
           </div>
         </article>
 
-        <!-- ── Project 2: Face Disease Detection ──────────── -->
+        <!-- -- Project 2: Face Disease Detection ------------ -->
         <article class="card card--project proj-card" data-category="ai cv research" data-tilt>
           <div class="card__image-wrap">
             <img src="assets/images/projects/face-disease.svg" alt="Face Disease Detection System" loading="lazy"
@@ -166,12 +246,12 @@
             </div>
             <div class="card__footer">
               <div class="tags"><span class="tag tag--success">Completed</span><span class="tag tag--accent">CV</span></div>
-              <button class="btn btn--outline btn--sm" data-modal-open="modal-facedisease">View Details →</button>
+              <button class="btn btn--outline btn--sm" data-modal-open="modal-facedisease">View Details ?</button>
             </div>
           </div>
         </article>
 
-        <!-- ── Project 3: Smart Home ESP32 ────────────────── -->
+        <!-- -- Project 3: Smart Home ESP32 ------------------ -->
         <article class="card card--project proj-card" data-category="iot" data-tilt>
           <div class="card__image-wrap">
             <img src="assets/images/projects/smart-home.svg" alt="Smart Home Automation using ESP32" loading="lazy"
@@ -200,12 +280,12 @@
             </div>
             <div class="card__footer">
               <div class="tags"><span class="tag tag--success">Completed</span><span class="tag tag--warning">IoT</span></div>
-              <button class="btn btn--outline btn--sm" data-modal-open="modal-smarthome">View Details →</button>
+              <button class="btn btn--outline btn--sm" data-modal-open="modal-smarthome">View Details ?</button>
             </div>
           </div>
         </article>
 
-        <!-- ── Project 4: Student Management System ───────── -->
+        <!-- -- Project 4: Student Management System --------- -->
         <article class="card card--project proj-card" data-category="web" data-tilt>
           <div class="card__image-wrap">
             <img src="assets/images/projects/student-mgmt.svg" alt="Student Management System" loading="lazy"
@@ -234,19 +314,19 @@
             </div>
             <div class="card__footer">
               <div class="tags"><span class="tag tag--success">Completed</span><span class="tag tag--accent">Full Stack</span></div>
-              <button class="btn btn--outline btn--sm" data-modal-open="modal-studentmgmt">View Details →</button>
+              <button class="btn btn--outline btn--sm" data-modal-open="modal-studentmgmt">View Details ?</button>
             </div>
           </div>
         </article>
 
 
-        <!-- ── Project 5: ShopNepal — Online Shopping App ── -->
+        <!-- -- Project 5: ShopNepal � Online Shopping App -- -->
         <article class="card card--project proj-card" data-category="web django" data-tilt>
           <div class="card__image-wrap">
             <img src="assets/images/projects/shopnepal.svg"
-                 alt="ShopNepal — Django E-Commerce Application"
+                 alt="ShopNepal � Django E-Commerce Application"
                  loading="lazy"
-                 onerror="this.parentElement.innerHTML='<div class=\'proj-img-ph\'><span>&#x1F6CD;&#xFE0F;</span><p>ShopNepal — Online Shopping App</p></div>'" />
+                 onerror="this.parentElement.innerHTML='<div class=\'proj-img-ph\'><span>&#x1F6CD;&#xFE0F;</span><p>ShopNepal � Online Shopping App</p></div>'" />
             <div class="card__image-overlay">
               <button class="btn btn--primary btn--sm" data-modal-open="modal-shopnepal">
                 <i class="fa-solid fa-eye"></i> Details
@@ -266,7 +346,7 @@
               <span class="tag">eSewa</span>
               <span class="tag">SQLite3</span>
             </div>
-            <h2 class="card__title">ShopNepal — Online Shopping App</h2>
+            <h2 class="card__title">ShopNepal � Online Shopping App</h2>
             <p class="card__desc">A production-ready Django e-commerce platform with full shopping cart, coupon management, three payment gateways (eSewa, PhonePe, COD), admin analytics dashboard, wishlist, order tracking, and email notifications.</p>
             <div class="proj-card__highlights">
               <div class="proj-card__highlight"><i class="fa-solid fa-check-circle"></i> eSewa &amp; PhonePe payment integration</div>
@@ -303,14 +383,14 @@
     </div>
   </section>
 
-  <!-- ── PROJECT DETAIL MODALS ────────────────────────────── -->
+  <!-- -- PROJECT DETAIL MODALS ------------------------------ -->
 
   <!-- Modal: AI Healthcare -->
   <div class="modal-backdrop" id="modal-healthcare" role="dialog" aria-modal="true" aria-label="AI Healthcare Assistant details">
     <div class="modal">
       <button class="modal__close" data-modal-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
       <div class="modal__header">
-        <span class="eyebrow"><i class="fa-solid fa-hospital"></i> AI / ML · Research</span>
+        <span class="eyebrow"><i class="fa-solid fa-hospital"></i> AI / ML � Research</span>
         <h2 style="font-size:var(--fs-2xl);font-weight:var(--fw-bold);margin-top:var(--space-2)">&#x26A1; AI Healthcare Assistant for Rural Areas</h2>
       </div>
       <div class="modal__body">
@@ -358,7 +438,7 @@
     <div class="modal">
       <button class="modal__close" data-modal-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
       <div class="modal__header">
-        <span class="eyebrow"><i class="fa-solid fa-eye"></i> Computer Vision · Medical AI</span>
+        <span class="eyebrow"><i class="fa-solid fa-eye"></i> Computer Vision � Medical AI</span>
         <h2 style="font-size:var(--fs-2xl);font-weight:var(--fw-bold);margin-top:var(--space-2)">&#x1F9EA; Face Disease Detection System</h2>
       </div>
       <div class="modal__body">
@@ -376,7 +456,7 @@
           </ul>
         </div>
         <div class="modal__section"><h3 class="modal__section-title">&#x1F528; Architecture</h3>
-          <p class="modal__text">Input image → preprocessing pipeline → ResNet-50 backbone (fine-tuned) → custom classification head → softmax output with confidence scores. Grad-CAM used for explainability.</p>
+          <p class="modal__text">Input image ? preprocessing pipeline ? ResNet-50 backbone (fine-tuned) ? custom classification head ? softmax output with confidence scores. Grad-CAM used for explainability.</p>
         </div>
         <div class="modal__section"><h3 class="modal__section-title">&#x1F6E0;&#xFE0F; Tech Stack</h3>
           <div class="tags">
@@ -404,7 +484,7 @@
     <div class="modal">
       <button class="modal__close" data-modal-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
       <div class="modal__header">
-        <span class="eyebrow"><i class="fa-solid fa-house-signal"></i> IoT · Robotics · Embedded</span>
+        <span class="eyebrow"><i class="fa-solid fa-house-signal"></i> IoT � Robotics � Embedded</span>
         <h2 style="font-size:var(--fs-2xl);font-weight:var(--fw-bold);margin-top:var(--space-2)">&#x1F3E0; Smart Home Automation using ESP32</h2>
       </div>
       <div class="modal__body">
@@ -440,7 +520,7 @@
     <div class="modal">
       <button class="modal__close" data-modal-close aria-label="Close"><i class="fa-solid fa-graduation-cap"></i></button>
       <div class="modal__header">
-        <span class="eyebrow"><i class="fa-solid fa-graduation-cap"></i> Full Stack · Web · Mobile</span>
+        <span class="eyebrow"><i class="fa-solid fa-graduation-cap"></i> Full Stack � Web � Mobile</span>
         <h2 style="font-size:var(--fs-2xl);font-weight:var(--fw-bold);margin-top:var(--space-2)">&#x1F3E5; Student Management System</h2>
       </div>
       <div class="modal__body">
@@ -492,7 +572,7 @@
           <h3 class="modal__section-title">&#x1F4CB; Overview</h3>
           <p class="modal__text">
             ShopNepal is a complete, production-ready Django e-commerce platform tailored for Nepal's market.
-            It supports the full online shopping lifecycle — from product browsing and wishlist management to
+            It supports the full online shopping lifecycle � from product browsing and wishlist management to
             coupon-discounted checkout and payment via Nepal's most popular digital wallets (eSewa &amp; PhonePe),
             plus Cash on Delivery. The platform ships with a staff-only admin analytics dashboard built with Chart.js.
           </p>
@@ -623,7 +703,7 @@
     <div class="footer__grid">
       <div class="footer__brand">
         <a href="index.html" class="navbar__logo"><div class="navbar__logo-mark"><img src="assets/images/icons/favicon-img.jpg" alt="Shyam" /></div><span class="navbar__logo-text">Shyam</span></a>
-        <p class="footer__brand-desc">Full Stack Developer &amp; AI/ML Enthusiast from Nepal Nepal. NCIT, Pokhara University.</p>
+        <p class="footer__brand-desc">Full Stack Developer &amp; AI/ML Enthusiast from Nepal. NCIT, Pokhara University.</p>
         <div class="footer__social">
           <a href="https://github.com/SKS-650" target="_blank" rel="noopener" class="btn btn--social" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
           <a href="https://www.linkedin.com/in/shyamkishorsah789/" target="_blank" rel="noopener" class="btn btn--social" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
@@ -646,12 +726,12 @@
       </ul></div>
       <div class="footer__col"><h3 class="footer__col-title">&#x1F4E7; Contact</h3><ul class="footer__links">
         <li><a href="mailto:shyamkishrsah@gmail.com" class="footer__link">&#x1F4E7;shyamkishrsah@gmail.com</a></li>
-        <li><span class="footer__link" style="cursor:default"><i class="fa-solid fa-location-dot fa-xs"></i>Balkumari, Lalitpur, Nepal Nepal</span></li>
+        <li><span class="footer__link" style="cursor:default"><i class="fa-solid fa-location-dot fa-xs"></i>Balkumari, Lalitpur, Nepal</span></li>
         <li><span class="footer__link" style="cursor:default"><i class="fa-solid fa-circle fa-xs" style="color:var(--color-success)"></i>Available for opportunities</span></li>
       </ul></div>
     </div>
     <div class="footer__bottom">
-      <p class="footer__copy">&copy; <span id="footer-year">2025</span> Shyam Kishor Sah. Crafted with <span style="color:var(--color-danger)">&#x1F4DA;</span> in Nepal Nepal</p>
+      <p class="footer__copy">&copy; <span id="footer-year">2025</span> Shyam Kishor Sah. Crafted with <span style="color:var(--color-danger)">&#x1F4DA;</span> in Nepal</p>
       <a href="#" class="footer__back-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
     </div>
   </div>
@@ -714,7 +794,7 @@
   .modal__text { font-size:var(--fs-sm); color:var(--text-muted); line-height:var(--lh-relaxed); }
   .modal__list { list-style:none; display:flex; flex-direction:column; gap:var(--space-2); }
   .modal__list li { font-size:var(--fs-sm); color:var(--text-muted); display:flex; align-items:flex-start; gap:var(--space-2); }
-  .modal__list li::before { content:'→'; color:var(--color-primary); flex-shrink:0; margin-top:1px; }
+  .modal__list li::before { content:'?'; color:var(--color-primary); flex-shrink:0; margin-top:1px; }
   .modal__gallery { display:grid; grid-template-columns:repeat(3,1fr); gap:var(--space-3); }
   .modal__gallery-item { border-radius:var(--border-radius-md); overflow:hidden; border:1px solid var(--border-subtle); }
   @media(max-width:768px) { .projects__grid { grid-template-columns:1fr; } .modal__gallery { grid-template-columns:1fr; } }

@@ -412,22 +412,16 @@ function initModals() {
 
 /* ── Preloader ────────────────────────────────────────────── */
 function initPreloader() {
-  // Fallback — hide loader after 2.5s maximum regardless of GSAP
+  // loader.js owns the 3D loader; this is only a 6-second hard-cap fallback
   const loader = document.getElementById('page-loader');
   if (!loader) return;
-
   const hide = () => {
     if (!loader.classList.contains('hidden')) {
       loader.classList.add('hidden');
       document.body.classList.remove('loading');
     }
   };
-
-  // Primary: hide on window load + small delay for animation
-  window.addEventListener('load', () => setTimeout(hide, 2000));
-
-  // Safety net: force hide after 4s
-  setTimeout(hide, 4000);
+  setTimeout(hide, 6000);
 }
 
 /* ── Main Entry ───────────────────────────────────────────── */

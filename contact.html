@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
@@ -30,80 +30,35 @@
 <body class="loading">
 <div class="page-transition" aria-hidden="true"></div>
 <div id="page-loader" aria-hidden="true">
-  <div class="loader__logo">S.</div>
-  <div class="loader__bar"><div class="loader__progress"></div></div>
-  <span class="loader__text">Loading Contact</span>
-</div>
-<div id="scroll-progress" aria-hidden="true"></div>
-<canvas id="bg-canvas" aria-hidden="true"></canvas>
-<canvas id="particles-canvas" aria-hidden="true"></canvas>
-<div class="bg-blobs" aria-hidden="true">
-  <div class="bg-blob bg-blob--1"></div>
-  <div class="bg-blob bg-blob--2"></div>
-  <div class="bg-blob bg-blob--3"></div>
-</div>
-<div class="light-rays" aria-hidden="true"></div>
-<div class="bg-noise" aria-hidden="true"></div>
-
-<header class="navbar" role="banner">
-  <div class="navbar__inner">
-    <a href="index.html" class="navbar__logo" aria-label="Shyam home">
-      <div class="navbar__logo-mark"><img src="assets/images/icons/favicon-img.jpg" alt="Shyam" /></div>
-      <span class="navbar__logo-text">Shyam</span>
-    </a>
-    <nav class="navbar__nav" role="navigation" aria-label="Primary navigation">
-      <a href="index.html" class="navbar__link" data-transition>&#x1F3E0; Home</a>
-      <a href="index.html#about" class="navbar__link" data-transition>&#x1F464; About</a>
-      <a href="index.html#skills" class="navbar__link" data-transition>&#x1F9E0; Skills</a>
-      <a href="projects.html" class="navbar__link" data-transition>&#x1F680; Projects</a>
-      <a href="certificates.html" class="navbar__link" data-transition>&#x1F4DC; Certificates</a>
-      <a href="experience.html" class="navbar__link" data-transition>&#x1F4BC; Experience</a>
-      <a href="gallery.html" class="navbar__link" data-transition>&#x1F5BC;&#xFE0F; Gallery</a>
-      <a href="contact.html" class="navbar__link active" aria-current="page">&#x1F4E7; Contact</a>
-    </nav>
-    <div class="navbar__actions">
-      <button class="btn btn--ghost btn--icon" data-theme-toggle aria-label="Toggle theme">
-        <i class="fa-solid fa-sun theme-icon--light" aria-hidden="true"></i>
-        <i class="fa-solid fa-moon theme-icon--dark hidden" aria-hidden="true"></i>
-      </button>
-      <a href="assets/resume/resume.png" target="_blank" rel="noopener" download="Shyam-Kishor-Sah-Resume.png" class="btn btn--resume">
-        <i class="fa-solid fa-download"></i> Resume
-      </a>
-      <button class="navbar__hamburger" aria-label="Toggle menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
+  <!-- 3-D canvas zone (top ~58 %) -->
+  <div class="loader__scene">
+    <canvas id="loader-canvas"></canvas>
+  </div>
+  <!-- Text / UI zone (bottom ~42 %) -->
+  <div class="loader__panel">
+    <div class="loader__name">
+      <span class="loader__name-first">SHYAM</span>
+      <span class="loader__name-middle">KISHOR</span>
+      <span class="loader__name-last">SAH</span>
+    </div>
+    <div class="loader__title-line">
+      <span class="loader__title-text">Full Stack Developer &amp; AI/ML Engineer</span>
+    </div>
+    <div class="loader__bar-wrap">
+      <div class="loader__bar"><div class="loader__progress"></div></div>
+      <span class="loader__percent">0%</span>
+    </div>
+    <div class="loader__status">
+      <span class="loader__status-dot"></span>
+      <span class="loader__status-text">Initializing systems</span>
     </div>
   </div>
-  <nav class="navbar__mobile" aria-label="Mobile navigation">
-    <a href="index.html" class="navbar__link">&#x1F3E0; Home</a>
-    <a href="index.html#about" class="navbar__link">&#x1F464; About</a>
-    <a href="index.html#skills" class="navbar__link">&#x1F9E0; Skills</a>
-    <a href="projects.html" class="navbar__link">&#x1F680; Projects</a>
-    <a href="certificates.html" class="navbar__link">&#x1F4DC; Certificates</a>
-    <a href="experience.html" class="navbar__link">&#x1F4BC; Experience</a>
-    <a href="gallery.html" class="navbar__link">&#x1F5BC;&#xFE0F; Gallery</a>
-    <a href="contact.html" class="navbar__link active">&#x1F4E7; Contact</a>
-    <a href="assets/resume/resume.png" target="_blank" rel="noopener" class="btn btn--primary btn--sm" style="margin-top:8px">
-      <i class="fa-solid fa-download"></i> Download Resume
-    </a>
-  </nav>
-</header>
-
-<main id="page-wrapper" role="main">
-
-  <!-- Page Hero -->
-  <section class="section" style="padding-top:calc(var(--navbar-height) + var(--space-16));text-align:center" aria-label="Contact hero">
-    <div class="container">
-      <span class="eyebrow" data-aos="fade-up"><i class="fa-solid fa-paper-plane"></i> Reach Out</span>
-      <h1 class="section__title" data-aos="fade-up" data-aos-delay="100">
-        &#x1F4E7; Let's <span class="text-gradient">Connect</span>
-      </h1>
-      <p class="section__subtitle" style="margin-inline:auto" data-aos="fade-up" data-aos-delay="200">
-        I'm a final-year BE Computer Engineering student from Nepal, open to internships, freelance projects, collaborations, and full-time opportunities. Drop me a message — I reply within 24 hours. &#x1F680;
-      </p>
-      <div class="divider" data-aos="fade-up" data-aos-delay="300"></div>
-
-      <!-- Availability badge -->
+  <!-- HUD corners -->
+  <div class="loader__corner loader__corner--tl"></div>
+  <div class="loader__corner loader__corner--tr"></div>
+  <div class="loader__corner loader__corner--bl"></div>
+  <div class="loader__corner loader__corner--br"></div>
+</div><!-- Availability badge -->
       <div style="display:flex;justify-content:center;gap:var(--space-3);margin-top:var(--space-6);flex-wrap:wrap" data-aos="fade-up" data-aos-delay="400">
         <span class="tag tag--success" style="font-size:var(--fs-xs);padding:6px 16px"><span class="status-dot"></span> Available for Opportunities</span>
         <span class="tag tag--accent" style="font-size:var(--fs-xs);padding:6px 16px">&#x1F310; Open to Remote</span>
@@ -550,6 +505,7 @@
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous"></script>
+<script src="assets/js/loader.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js" crossorigin="anonymous"></script>
 <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>

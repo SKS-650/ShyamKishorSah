@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
@@ -38,12 +38,35 @@
 
 <!-- Page Loader -->
 <div id="page-loader" aria-hidden="true">
-  <div class="loader__logo">S.</div>
-  <div class="loader__bar"><div class="loader__progress"></div></div>
-  <span class="loader__text">Initializing</span>
-</div>
-
-<!-- Scroll Progress -->
+  <!-- 3-D canvas zone (top ~58 %) -->
+  <div class="loader__scene">
+    <canvas id="loader-canvas"></canvas>
+  </div>
+  <!-- Text / UI zone (bottom ~42 %) -->
+  <div class="loader__panel">
+    <div class="loader__name">
+      <span class="loader__name-first">SHYAM</span>
+      <span class="loader__name-middle">KISHOR</span>
+      <span class="loader__name-last">SAH</span>
+    </div>
+    <div class="loader__title-line">
+      <span class="loader__title-text">Full Stack Developer &amp; AI/ML Engineer</span>
+    </div>
+    <div class="loader__bar-wrap">
+      <div class="loader__bar"><div class="loader__progress"></div></div>
+      <span class="loader__percent">0%</span>
+    </div>
+    <div class="loader__status">
+      <span class="loader__status-dot"></span>
+      <span class="loader__status-text">Initializing systems</span>
+    </div>
+  </div>
+  <!-- HUD corners -->
+  <div class="loader__corner loader__corner--tl"></div>
+  <div class="loader__corner loader__corner--tr"></div>
+  <div class="loader__corner loader__corner--bl"></div>
+  <div class="loader__corner loader__corner--br"></div>
+</div><!-- Scroll Progress -->
 <div id="scroll-progress" aria-hidden="true"></div>
 
 <!-- Background Layers -->
@@ -1606,6 +1629,7 @@
 <!--  SCRIPTS                                            -->
 <!-- ════════════════════════════════════════════════════ -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous"></script>
+<script src="assets/js/loader.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/TextPlugin.min.js" crossorigin="anonymous"></script>

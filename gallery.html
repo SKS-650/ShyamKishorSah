@@ -966,7 +966,233 @@
   @media (max-width: 1024px) { .gallery-masonry { columns: 3 160px; } }
   @media (max-width: 640px)  { .gallery-masonry { columns: 2 150px; } }
   @media (max-width: 400px)  { .gallery-masonry { columns: 2 120px; } }
+
+  /* ── Hover overlay (clickable expand icon) ───────────────────────── */
+  .gallery-item-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(5,8,22,0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 3;
+  }
+  .gallery-item:hover .gallery-item-overlay { opacity: 1; }
+  .gallery-item-icon {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: rgba(99,102,241,0.85);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; color: #fff;
+    transform: scale(0.8);
+    transition: transform 0.25s ease;
+    backdrop-filter: blur(4px);
+  }
+  .gallery-item:hover .gallery-item-icon { transform: scale(1); }
+
+  /* ── Lightbox ────────────────────────────────────────────────────── */
+  #gallery-lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0,0,0,0.92);
+    backdrop-filter: blur(8px);
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-6);
+    animation: lbFadeIn 0.25s ease;
+  }
+  #gallery-lightbox.open { display: flex; }
+
+  @keyframes lbFadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  .lb-inner {
+    position: relative;
+    max-width: min(92vw, 1200px);
+    max-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+    animation: lbSlideUp 0.28s ease;
+  }
+  @keyframes lbSlideUp {
+    from { transform: translateY(24px); opacity: 0; }
+    to   { transform: translateY(0);    opacity: 1; }
+  }
+
+  .lb-img {
+    max-width: 100%;
+    max-height: 80vh;
+    object-fit: contain;
+    border-radius: var(--border-radius-xl);
+    box-shadow: 0 32px 80px rgba(0,0,0,0.6);
+    display: block;
+  }
+
+  .lb-caption {
+    color: #fff;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    text-align: center;
+    opacity: 0.85;
+    max-width: 70ch;
+  }
+
+  .lb-close {
+    position: absolute;
+    top: -16px; right: -16px;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: rgba(99,102,241,0.9);
+    border: none;
+    color: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s, transform 0.2s;
+    z-index: 10;
+  }
+  .lb-close:hover { background: var(--color-primary); transform: scale(1.1) rotate(90deg); }
+
+  .lb-arrow {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: rgba(99,102,241,0.75);
+    border: none;
+    color: #fff;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s, transform 0.25s;
+    z-index: 10000;
+    backdrop-filter: blur(4px);
+  }
+  .lb-arrow:hover { background: var(--color-primary); }
+  .lb-arrow--prev { left: 16px; }
+  .lb-arrow--next { right: 16px; }
+  .lb-arrow--prev:hover { transform: translateY(-50%) scale(1.1) translateX(-2px); }
+  .lb-arrow--next:hover { transform: translateY(-50%) scale(1.1) translateX(2px); }
+
+  .lb-counter {
+    position: fixed;
+    top: 20px; left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.6);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 4px 14px;
+    border-radius: 99px;
+    letter-spacing: 0.06em;
+    backdrop-filter: blur(6px);
+    z-index: 10000;
+  }
 </style>
+
+<!-- ── Lightbox HTML ──────────────────────────────────────────────── -->
+<div id="gallery-lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <span class="lb-counter" id="lb-counter">1 / 29</span>
+  <button class="lb-arrow lb-arrow--prev" id="lb-prev" aria-label="Previous image">
+    <i class="fa-solid fa-chevron-left"></i>
+  </button>
+  <div class="lb-inner">
+    <button class="lb-close" id="lb-close" aria-label="Close">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <img class="lb-img" id="lb-img" src="" alt="" />
+    <p class="lb-caption" id="lb-caption"></p>
+  </div>
+  <button class="lb-arrow lb-arrow--next" id="lb-next" aria-label="Next image">
+    <i class="fa-solid fa-chevron-right"></i>
+  </button>
+</div>
+
+<script>
+(function () {
+  var items   = Array.from(document.querySelectorAll('#gallery-masonry .gallery-item'));
+  var lb      = document.getElementById('gallery-lightbox');
+  var lbImg   = document.getElementById('lb-img');
+  var lbCap   = document.getElementById('lb-caption');
+  var lbCnt   = document.getElementById('lb-counter');
+  var current = 0;
+
+  function visibleItems() {
+    return items.filter(function (el) { return el.style.display !== 'none'; });
+  }
+
+  function open(idx) {
+    var vis = visibleItems();
+    if (!vis.length) return;
+    current = (idx + vis.length) % vis.length;
+    var item   = vis[current];
+    var img    = item.querySelector('img');
+    var title  = item.dataset.title || img.alt || '';
+    lbImg.src      = img.src;
+    lbImg.alt      = img.alt;
+    lbCap.textContent = title;
+    lbCnt.textContent  = (current + 1) + ' / ' + vis.length;
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function close() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    lbImg.src = '';
+  }
+
+  // Open on item click
+  items.forEach(function (item, i) {
+    item.addEventListener('click', function () {
+      var vis = visibleItems();
+      var idx = vis.indexOf(item);
+      open(idx);
+    });
+  });
+
+  // Arrows
+  document.getElementById('lb-prev').addEventListener('click', function (e) {
+    e.stopPropagation();
+    open(current - 1);
+  });
+  document.getElementById('lb-next').addEventListener('click', function (e) {
+    e.stopPropagation();
+    open(current + 1);
+  });
+
+  // Close button & backdrop click
+  document.getElementById('lb-close').addEventListener('click', close);
+  lb.addEventListener('click', function (e) {
+    if (e.target === lb) close();
+  });
+
+  // Keyboard: arrows + Escape
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'ArrowLeft')  open(current - 1);
+    if (e.key === 'ArrowRight') open(current + 1);
+    if (e.key === 'Escape')     close();
+  });
+
+  // Touch swipe support
+  var touchStartX = 0;
+  lb.addEventListener('touchstart', function (e) { touchStartX = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend',   function (e) {
+    var dx = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) > 50) open(dx < 0 ? current + 1 : current - 1);
+  });
+})();
+</script>
 
 </body>
 </html>

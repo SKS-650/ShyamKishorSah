@@ -104,6 +104,8 @@ function initLenis() {
     touchMultiplier: 2,
     wheelMultiplier: 1.0,
     infinite:        false,
+    // Skip Lenis processing when the event originates inside a Swiper
+    prevent: (node) => node.closest('.swiper') !== null,
   });
 
   // Connect Lenis to GSAP ScrollTrigger if available

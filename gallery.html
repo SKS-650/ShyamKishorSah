@@ -126,26 +126,41 @@
       <div class="divider" data-aos="fade-up" data-aos-delay="300"></div>
 
       <!-- Gallery Stats -->
-      <div style="display:flex;gap:var(--space-6);justify-content:center;margin-top:var(--space-10);flex-wrap:wrap" data-aos="fade-up" data-aos-delay="400">
-        <div class="card card--stat" style="min-width:140px;flex:1;max-width:160px" data-tilt>
-          <i class="fa-solid fa-camera" style="font-size:1.8rem;color:var(--color-primary)"></i>
-          <span class="card__stat-number" data-counter="32" data-counter-suffix="+">0+</span>
+      <div style="display:flex;gap:var(--space-4);justify-content:center;margin-top:var(--space-10);flex-wrap:wrap" data-aos="fade-up" data-aos-delay="400">
+        <div class="card card--stat" style="min-width:120px;flex:1;max-width:148px" data-tilt>
+          <i class="fa-solid fa-camera" style="font-size:1.6rem;color:var(--color-primary)"></i>
+          <span class="card__stat-number" data-counter="33" data-counter-suffix="+">0+</span>
           <span class="card__stat-label">Photos</span>
         </div>
-        <div class="card card--stat" style="min-width:140px;flex:1;max-width:160px" data-tilt>
-          <i class="fa-solid fa-trophy" style="font-size:1.8rem;color:var(--color-secondary)"></i>
-          <span class="card__stat-number" data-counter="8" data-counter-suffix="+">0+</span>
-          <span class="card__stat-label">Events</span>
+        <div class="card card--stat" style="min-width:120px;flex:1;max-width:148px" data-tilt>
+          <i class="fa-solid fa-robot" style="font-size:1.6rem;color:#f59e0b"></i>
+          <span class="card__stat-number" data-counter="3" data-counter-suffix="">3</span>
+          <span class="card__stat-label">Hackathon</span>
         </div>
-        <div class="card card--stat" style="min-width:140px;flex:1;max-width:160px" data-tilt>
-          <i class="fa-solid fa-code" style="font-size:1.8rem;color:var(--color-accent)"></i>
-          <span class="card__stat-number" data-counter="2" data-counter-suffix="+">0+</span>
-          <span class="card__stat-label">Hackathons</span>
+        <div class="card card--stat" style="min-width:120px;flex:1;max-width:148px" data-tilt>
+          <i class="fa-solid fa-trophy" style="font-size:1.6rem;color:#a78bfa"></i>
+          <span class="card__stat-number" data-counter="7" data-counter-suffix="">7</span>
+          <span class="card__stat-label">Achievement</span>
         </div>
-        <div class="card card--stat" style="min-width:140px;flex:1;max-width:160px" data-tilt>
-          <i class="fa-solid fa-location-dot" style="font-size:1.8rem;color:var(--color-success)"></i>
-          <span class="card__stat-number">1</span>
-          <span class="card__stat-label">Country</span>
+        <div class="card card--stat" style="min-width:120px;flex:1;max-width:148px" data-tilt>
+          <i class="fa-solid fa-graduation-cap" style="font-size:1.6rem;color:#34d399"></i>
+          <span class="card__stat-number" data-counter="8" data-counter-suffix="">8</span>
+          <span class="card__stat-label">College</span>
+        </div>
+        <div class="card card--stat" style="min-width:120px;flex:1;max-width:148px" data-tilt>
+          <i class="fa-solid fa-book" style="font-size:1.6rem;color:#60a5fa"></i>
+          <span class="card__stat-number" data-counter="8" data-counter-suffix="">8</span>
+          <span class="card__stat-label">School</span>
+        </div>
+        <div class="card card--stat" style="min-width:120px;flex:1;max-width:148px" data-tilt>
+          <i class="fa-solid fa-laptop-code" style="font-size:1.6rem;color:#22d3ee"></i>
+          <span class="card__stat-number" data-counter="5" data-counter-suffix="">5</span>
+          <span class="card__stat-label">Project</span>
+        </div>
+        <div class="card card--stat" style="min-width:120px;flex:1;max-width:148px" data-tilt>
+          <i class="fa-solid fa-location-dot" style="font-size:1.6rem;color:#4ade80"></i>
+          <span class="card__stat-number" data-counter="1" data-counter-suffix="">1</span>
+          <span class="card__stat-label">Travel</span>
         </div>
       </div>
     </div>
@@ -246,11 +261,20 @@
         <button class="btn btn--glow  btn--sm gallery-filter active" data-filter="all">
           <i class="fa-solid fa-border-all fa-xs"></i> All
         </button>
-        <button class="btn btn--ghost btn--sm gallery-filter" data-filter="events">
-          &#x1F3C5; Events
+        <button class="btn btn--ghost btn--sm gallery-filter" data-filter="hackathon">
+          &#x1F916; Hackathon
         </button>
-        <button class="btn btn--ghost btn--sm gallery-filter" data-filter="work">
-          &#x1F4BB; Work
+        <button class="btn btn--ghost btn--sm gallery-filter" data-filter="achievement">
+          &#x1F3C6; Achievement
+        </button>
+        <button class="btn btn--ghost btn--sm gallery-filter" data-filter="college">
+          &#x1F3EB; College
+        </button>
+        <button class="btn btn--ghost btn--sm gallery-filter" data-filter="school">
+          &#x1F4DA; School
+        </button>
+        <button class="btn btn--ghost btn--sm gallery-filter" data-filter="project">
+          &#x1F4BB; Project
         </button>
         <button class="btn btn--ghost btn--sm gallery-filter" data-filter="travel">
           <i class="fa-solid fa-map-pin fa-xs"></i> Travel
@@ -260,11 +284,11 @@
         </button>
       </div>
 
-      <!-- Masonry Grid — 29 images total (5 special + 24 existing) -->
+      <!-- Masonry Grid — 33 images total -->
       <div class="gallery-masonry" id="gallery-masonry" data-aos="fade-up" data-aos-delay="100">
 
         <!-- SPECIAL EVENTS (5 new images) -->
-        <div class="gallery-item" data-category="events"
+        <div class="gallery-item" data-category="college"
              data-title="Dristi Lagani &mdash; Special Event">
           <img src="assets/images/Gallery/SpecialEvent-DristiLagani.jpg"
                alt="Dristi Lagani &mdash; Special College Event at NCIT"
@@ -273,12 +297,12 @@
             <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
           </div>
           <div class="gallery-caption">
-            <span class="gallery-caption__tag">&#x1F3C5; Special Event</span>
+            <span class="gallery-caption__tag">&#x1F3EB; College</span>
             <span class="gallery-caption__title">Dristi Lagani</span>
           </div>
         </div>
 
-        <div class="gallery-item" data-category="work"
+        <div class="gallery-item" data-category="project"
              data-title="Minor Project &mdash; BE Engineering Showcase">
           <img src="assets/images/Gallery/SpecialEvent-MinorProject.jpg"
                alt="Minor Project Showcase &mdash; BE Computer Engineering, NCIT"
@@ -292,7 +316,7 @@
           </div>
         </div>
 
-        <div class="gallery-item" data-category="work"
+        <div class="gallery-item" data-category="project"
              data-title="Shopping Web App &mdash; Full Stack Project">
           <img src="assets/images/Gallery/SpecialEvent-ShoppingWebApp.jpg"
                alt="Shopping Web App &mdash; Full Stack Development Project Demo"
@@ -306,7 +330,7 @@
           </div>
         </div>
 
-        <div class="gallery-item" data-category="events"
+        <div class="gallery-item" data-category="college"
              data-title="TEDx NCIT &mdash; TED Talks at College">
           <img src="assets/images/Gallery/SpecialEvent-TedxNCIT.jpg"
                alt="TEDx NCIT &mdash; TED Talks at Nepal College of Information Technology"
@@ -315,12 +339,12 @@
             <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
           </div>
           <div class="gallery-caption">
-            <span class="gallery-caption__tag">&#x2B50; TEDx</span>
+            <span class="gallery-caption__tag">&#x1F3EB; College</span>
             <span class="gallery-caption__title">TEDx NCIT</span>
           </div>
         </div>
 
-        <div class="gallery-item" data-category="events"
+        <div class="gallery-item" data-category="college"
              data-title="WorldLink Visit &mdash; Industry Field Trip">
           <img src="assets/images/Gallery/SpecialEvent-WorldLinkVisit.jpg"
                alt="WorldLink Communications Visit &mdash; Industry Field Trip from NCIT"
@@ -329,13 +353,13 @@
             <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
           </div>
           <div class="gallery-caption">
-            <span class="gallery-caption__tag">&#x1F3A4; Industry</span>
+            <span class="gallery-caption__tag">&#x1F3EB; College</span>
             <span class="gallery-caption__title">WorldLink Visit</span>
           </div>
         </div>
 
         <!-- EXISTING 24 GALLERY IMAGES -->
-        <div class="gallery-item" data-category="events"
+        <div class="gallery-item" data-category="hackathon"
              data-title="National AI Hackathon 2026 &mdash; Team">
           <img src="assets/images/Gallery/AIHackathonTeam.jpg"
                alt="National AI Hackathon 2026 &mdash; Team Photo"
@@ -344,12 +368,12 @@
             <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
           </div>
           <div class="gallery-caption">
-            <span class="gallery-caption__tag">&#x1F4A1; Hackathon</span>
+            <span class="gallery-caption__tag">&#x1F916; Hackathon</span>
             <span class="gallery-caption__title">AI Hackathon Team</span>
           </div>
         </div>
 
-        <div class="gallery-item" data-category="personal"
+        <div class="gallery-item" data-category="school"
              data-title="Best Friend &mdash; College Life">
           <img src="assets/images/Gallery/bestFriend10.jpg"
                alt="Best Friend &mdash; College Life Memories at NCIT"
@@ -363,7 +387,7 @@
           </div>
         </div>
 
-        <div class="gallery-item" data-category="personal"
+        <div class="gallery-item" data-category="school"
              data-title="Childhood &mdash; Early Years">
           <img src="assets/images/Gallery/ChildHood.jpg"
                alt="Childhood &mdash; Early Life Memories"
@@ -377,7 +401,7 @@
           </div>
         </div>
 
-        <div class="gallery-item" data-category="personal"
+        <div class="gallery-item" data-category="school"
              data-title="Class 10 &mdash; School Days">
           <img src="assets/images/Gallery/Class10.jpg"
                alt="Class 10 &mdash; School Days"
@@ -386,12 +410,12 @@
             <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
           </div>
           <div class="gallery-caption">
-            <span class="gallery-caption__tag">&#x1F3E5; School</span>
+            <span class="gallery-caption__tag">&#x1F3EB; School</span>
             <span class="gallery-caption__title">Class 10</span>
           </div>
         </div>
 
-        <div class="gallery-item" data-category="events"
+        <div class="gallery-item" data-category="achievement"
              data-title="Elocution Program &mdash; Public Speaking">
           <img src="assets/images/Gallery/ElocutionProgram.jpg"
                alt="Elocution Program &mdash; Public Speaking Event"
@@ -400,7 +424,7 @@
             <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
           </div>
           <div class="gallery-caption">
-            <span class="gallery-caption__tag">&#x2B50; Event</span>
+            <span class="gallery-caption__tag">&#x1F3C5; Achievement</span>
             <span class="gallery-caption__title">Elocution Program</span>
           </div>
         </div>
@@ -419,7 +443,7 @@
           </div>
         </div>
 
-        <div class="gallery-item" data-category="personal"
+        <div class="gallery-item" data-category="college"
              data-title="First Semester &mdash; University Life at NCIT">
           <img src="assets/images/Gallery/FirstSemester.jpg"
                alt="First Semester &mdash; University Life at NCIT, Pokhara University"
@@ -428,12 +452,12 @@
             <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
           </div>
           <div class="gallery-caption">
-            <span class="gallery-caption__tag">&#x1F3E5; University</span>
+            <span class="gallery-caption__tag">&#x1F3EB; College</span>
             <span class="gallery-caption__title">First Semester</span>
           </div>
         </div>
 
-        <div class="gallery-item" data-category="events"
+        <div class="gallery-item" data-category="college"
              data-title="Holi &mdash; Festival of Colors">
           <img src="assets/images/Gallery/Holi.jpg"
                alt="Holi &mdash; Festival of Colors Celebration"
@@ -442,12 +466,12 @@
             <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
           </div>
           <div class="gallery-caption">
-            <span class="gallery-caption__tag">&#x1F3A8; Festival</span>
+            <span class="gallery-caption__tag">&#x1F3EB; College</span>
             <span class="gallery-caption__title">Holi Festival</span>
           </div>
         </div>
 
-        <div class="gallery-item" data-category="personal"
+        <div class="gallery-item" data-category="college"
              data-title="Hostel Life &mdash; NCIT Student Hostel">
           <img src="assets/images/Gallery/HostelLife.jpg"
                alt="Hostel Life &mdash; NCIT Student Hostel"
@@ -456,12 +480,12 @@
             <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
           </div>
           <div class="gallery-caption">
-            <span class="gallery-caption__tag">&#x1F3E0; Hostel</span>
+            <span class="gallery-caption__tag">&#x1F3EB; College</span>
             <span class="gallery-caption__title">Hostel Life</span>
           </div>
         </div>
 
-        <div class="gallery-item" data-category="personal"
+        <div class="gallery-item" data-category="college"
              data-title="Hostel Mate &mdash; College Friends">
           <img src="assets/images/Gallery/hostelMate.jpg"
                alt="Hostel Mate &mdash; College Friends at NCIT"
@@ -475,7 +499,7 @@
           </div>
         </div>
 
-        <div class="gallery-item" data-category="work"
+        <div class="gallery-item" data-category="project"
              data-title="IoT Project &mdash; Smart Home Hardware">
           <img src="assets/images/Gallery/IOTProject.jpg"
                alt="IoT Project &mdash; Smart Home Hardware Setup with ESP32"
@@ -489,7 +513,7 @@
           </div>
         </div>
 
-        <div class="gallery-item" data-category="work"
+        <div class="gallery-item" data-category="project"
              data-title="Engineering Lab &mdash; NCIT Practical Session">
           <img src="assets/images/Gallery/labUniform.jpg"
                alt="Engineering Lab &mdash; NCIT Lab Uniform and Practical Session"
@@ -498,12 +522,12 @@
             <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
           </div>
           <div class="gallery-caption">
-            <span class="gallery-caption__tag">&#x1F9EA; Lab</span>
+            <span class="gallery-caption__tag">&#x1F4BB; Project</span>
             <span class="gallery-caption__title">Engineering Lab</span>
           </div>
         </div>
 
-        <div class="gallery-item" data-category="events"
+        <div class="gallery-item" data-category="hackathon"
              data-title="National AI Hackathon 2026">
           <img src="assets/images/Gallery/NationalAIHackathon26.jpg"
                alt="National AI Hackathon 2026 &mdash; Nepal"
@@ -512,12 +536,12 @@
             <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
           </div>
           <div class="gallery-caption">
-            <span class="gallery-caption__tag">&#x1F4A1; Hackathon</span>
+            <span class="gallery-caption__tag">&#x1F916; Hackathon</span>
             <span class="gallery-caption__title">National AI Hackathon 2026</span>
           </div>
         </div>
 
-        <div class="gallery-item" data-category="events"
+        <div class="gallery-item" data-category="hackathon"
              data-title="National AI Hackathon &mdash; Team Participation">
           <img src="assets/images/Gallery/NationalAIHackthon.jpg"
                alt="National AI Hackathon &mdash; Team Participation Nepal"
@@ -526,12 +550,12 @@
             <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
           </div>
           <div class="gallery-caption">
-            <span class="gallery-caption__tag">&#x1F916; AI Event</span>
+            <span class="gallery-caption__tag">&#x1F916; Hackathon</span>
             <span class="gallery-caption__title">AI Hackathon</span>
           </div>
         </div>
 
-        <div class="gallery-item" data-category="personal"
+        <div class="gallery-item" data-category="school"
              data-title="Plus 2 Farewell &mdash; Graduation Photo">
           <img src="assets/images/Gallery/Plus2farePhoto.jpeg"
                alt="Plus 2 Farewell &mdash; Higher Secondary Graduation Photo"
@@ -540,12 +564,12 @@
             <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
           </div>
           <div class="gallery-caption">
-            <span class="gallery-caption__tag">&#x1F3E5; Farewell</span>
+            <span class="gallery-caption__tag">&#x1F3EB; School</span>
             <span class="gallery-caption__title">Plus 2 Farewell Photo</span>
           </div>
         </div>
 
-        <div class="gallery-item" data-category="events"
+        <div class="gallery-item" data-category="school"
              data-title="Plus 2 Farewell Program">
           <img src="assets/images/Gallery/Plus2FareWell.jpg"
                alt="Plus 2 Farewell Program &mdash; Higher Secondary Event"
@@ -554,12 +578,12 @@
             <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
           </div>
           <div class="gallery-caption">
-            <span class="gallery-caption__tag">&#x2601;&#xFE0F; Farewell</span>
+            <span class="gallery-caption__tag">&#x1F3EB; School</span>
             <span class="gallery-caption__title">Plus 2 Farewell Program</span>
           </div>
         </div>
 
-        <div class="gallery-item" data-category="personal"
+        <div class="gallery-item" data-category="school"
              data-title="Plus 2 Uniform &mdash; Higher Secondary School Days">
           <img src="assets/images/Gallery/Plus2Uniform.jpeg"
                alt="Plus 2 Uniform &mdash; Higher Secondary School Days"
@@ -568,12 +592,12 @@
             <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
           </div>
           <div class="gallery-caption">
-            <span class="gallery-caption__tag">&#x1F3E5; School</span>
+            <span class="gallery-caption__tag">&#x1F3EB; School</span>
             <span class="gallery-caption__title">Plus 2 Uniform</span>
           </div>
         </div>
 
-        <div class="gallery-item" data-category="events"
+        <div class="gallery-item" data-category="school"
              data-title="Plus 2 Welcome Program &mdash; Orientation">
           <img src="assets/images/Gallery/plus2WelcomeProg.jpg"
                alt="Plus 2 Welcome Program &mdash; New Student Orientation"
@@ -587,7 +611,7 @@
           </div>
         </div>
 
-        <div class="gallery-item" data-category="personal"
+        <div class="gallery-item" data-category="school"
              data-title="Primary School &mdash; Childhood Education">
           <img src="assets/images/Gallery/PrimarySchool.jpg"
                alt="Primary School &mdash; Early Childhood Education Memories"
@@ -596,12 +620,12 @@
             <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
           </div>
           <div class="gallery-caption">
-            <span class="gallery-caption__tag">&#x1F91D; School</span>
+            <span class="gallery-caption__tag">&#x1F3EB; School</span>
             <span class="gallery-caption__title">Primary School</span>
           </div>
         </div>
 
-        <div class="gallery-item" data-category="events"
+        <div class="gallery-item" data-category="achievement"
              data-title="Samman Patra &mdash; Certificate of Honor">
           <img src="assets/images/Gallery/SammanPatra.jpg"
                alt="Samman Patra &mdash; Certificate of Honor and Recognition"
@@ -610,12 +634,12 @@
             <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
           </div>
           <div class="gallery-caption">
-            <span class="gallery-caption__tag">&#x1F331; Honor</span>
+            <span class="gallery-caption__tag">&#x1F31F; Honor</span>
             <span class="gallery-caption__title">Samman Patra</span>
           </div>
         </div>
 
-        <div class="gallery-item" data-category="work"
+        <div class="gallery-item" data-category="project"
              data-title="Smart Home Automation &mdash; ESP32 IoT Project">
           <img src="assets/images/Gallery/SmartHomeAutomation.jpg"
                alt="Smart Home Automation &mdash; ESP32 IoT Project Screenshot"
@@ -629,7 +653,7 @@
           </div>
         </div>
 
-        <div class="gallery-item" data-category="events"
+        <div class="gallery-item" data-category="college"
              data-title="Sports Week &mdash; NCIT College Athletics">
           <img src="assets/images/Gallery/SportsWeek.jpg"
                alt="Sports Week &mdash; NCIT College Athletics and Games Event"
@@ -640,6 +664,20 @@
           <div class="gallery-caption">
             <span class="gallery-caption__tag"><i class="fa-solid fa-futbol fa-xs"></i> Sports</span>
             <span class="gallery-caption__title">Sports Week</span>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-category="achievement"
+             data-title="Volleyball Competition Winner &mdash; Sports Achievement">
+          <img src="assets/images/Gallery/VollyballCompetitionWinner.jpg"
+               alt="Volleyball Competition Winner &mdash; Sports Achievement at NCIT"
+               loading="lazy" />
+          <div class="gallery-item-overlay">
+            <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
+          </div>
+          <div class="gallery-caption">
+            <span class="gallery-caption__tag">&#x1F3C6; Achievement</span>
+            <span class="gallery-caption__title">Volleyball Competition Winner</span>
           </div>
         </div>
 
@@ -657,7 +695,7 @@
           </div>
         </div>
 
-        <div class="gallery-item" data-category="events"
+        <div class="gallery-item" data-category="achievement"
              data-title="University Topper &mdash; Academic Achievement">
           <img src="assets/images/Gallery/UniversityTopper.JPG"
                alt="University Topper &mdash; Academic Excellence Achievement at NCIT"
@@ -671,7 +709,7 @@
           </div>
         </div>
 
-        <div class="gallery-item" data-category="events"
+        <div class="gallery-item" data-category="achievement"
              data-title="1st Position &mdash; 2nd Semester University Topper">
           <img src="assets/images/Gallery/1stPosition2sem.JPG"
                alt="1st Position &mdash; University Topper, 2nd Semester at NCIT, Pokhara University"
@@ -685,7 +723,7 @@
           </div>
         </div>
 
-        <div class="gallery-item" data-category="events"
+        <div class="gallery-item" data-category="achievement"
              data-title="University Topper &mdash; 4th Semester Academic Excellence">
           <img src="assets/images/Gallery/UniversityTopper4Sem.JPG"
                alt="University Topper &mdash; 4th Semester Academic Excellence at NCIT, Pokhara University"
@@ -699,7 +737,7 @@
           </div>
         </div>
 
-        <div class="gallery-item" data-category="events"
+        <div class="gallery-item" data-category="achievement"
              data-title="4.0 GPA Holders &mdash; Felicitation Ceremony at NCIT">
           <img src="assets/images/Gallery/4GPAholders.JPG"
                alt="4.0 GPA Holders &mdash; Felicitation Ceremony at NCIT, Pokhara University"
@@ -727,7 +765,7 @@
         </p>
         <div style="display:flex;gap:var(--space-3);justify-content:center;margin-top:var(--space-6);flex-wrap:wrap">
           <span class="tag tag--primary">
-            &#x1F5BC;&#xFE0F; 32+ Memories
+            &#x1F5BC;&#xFE0F; 33+ Memories
           </span>
           <span class="tag tag--accent">
             <i class="fa-solid fa-microchip fa-xs"></i> Tech &amp; Events
@@ -959,6 +997,15 @@
     align-items: center;
     gap: 4px;
   }
+
+  /* Per-category tag colours */
+  [data-category="hackathon"]   .gallery-caption__tag { color: #f59e0b; }
+  [data-category="achievement"] .gallery-caption__tag { color: #a78bfa; }
+  [data-category="college"]     .gallery-caption__tag { color: #34d399; }
+  [data-category="school"]      .gallery-caption__tag { color: #60a5fa; }
+  [data-category="project"]     .gallery-caption__tag { color: #22d3ee; }
+  [data-category="travel"]      .gallery-caption__tag { color: #4ade80; }
+  [data-category="personal"]    .gallery-caption__tag { color: #f472b6; }
 
   .gallery-caption__title {
     font-size: var(--fs-xs);

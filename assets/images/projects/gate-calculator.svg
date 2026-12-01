@@ -1,0 +1,260 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 580" width="1024" height="580">
+  <defs>
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#4a90d9;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2d6fad;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#c8cdd4;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#a8adb4;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="btnGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#d8dce2;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#b0b5bc;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="btnRedGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#e05050;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#b03030;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="btnGreenGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#4caf50;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2e7d32;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="displayGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#e8f0e0;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#d8e8d0;stop-opacity:1" />
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="1" dy="1" stdDeviation="1.5" flood-color="#00000040"/>
+    </filter>
+    <filter id="outerShadow">
+      <feDropShadow dx="4" dy="6" stdDeviation="12" flood-color="#00000060"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1024" height="580" fill="#1a1f2e"/>
+  
+  <!-- Outer calculator frame with shadow -->
+  <rect x="62" y="20" width="900" height="540" rx="4" ry="4" fill="#00000040" filter="url(#outerShadow)"/>
+  <rect x="58" y="16" width="900" height="540" rx="4" ry="4" fill="url(#bodyGrad)" stroke="#8a9099" stroke-width="1.5"/>
+
+  <!-- Title bar -->
+  <rect x="58" y="16" width="900" height="36" rx="4" ry="4" fill="url(#titleGrad)"/>
+  <rect x="58" y="36" width="900" height="16" fill="url(#titleGrad)"/>
+  <text x="80" y="39" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="white">Scientific Calculator</text>
+
+  <!-- Title bar buttons -->
+  <!-- Help button -->
+  <rect x="822" y="22" width="44" height="22" rx="3" fill="url(#btnGrad)" stroke="#8a9099" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="844" y="37" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#222" text-anchor="middle">Help</text>
+  <!-- Theme button -->
+  <rect x="872" y="22" width="30" height="22" rx="3" fill="url(#btnGrad)" stroke="#8a9099" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="887" y="37" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#333" text-anchor="middle">☀</text>
+  <!-- Min button -->
+  <rect x="908" y="22" width="30" height="22" rx="3" fill="url(#btnGrad)" stroke="#8a9099" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="923" y="37" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#222" text-anchor="middle">—</text>
+  <!-- Close button -->
+  <rect x="944" y="22" width="30" height="22" rx="3" fill="#cc3333" stroke="#aa2222" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="959" y="37" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="white" text-anchor="middle" font-weight="bold">✕</text>
+
+  <!-- Display area background -->
+  <rect x="68" y="58" width="882" height="90" fill="#b8bec6" rx="2"/>
+
+  <!-- Expression display (top row) -->
+  <rect x="76" y="64" width="866" height="34" rx="2" fill="url(#displayGrad)" stroke="#9aaa88" stroke-width="1"/>
+  <text x="930" y="86" font-family="Consolas, monospace" font-size="14" fill="#445544" text-anchor="end"></text>
+
+  <!-- Result display (bottom row) -->
+  <rect x="76" y="102" width="866" height="40" rx="2" fill="url(#displayGrad)" stroke="#9aaa88" stroke-width="1"/>
+  <text x="930" y="130" font-family="Consolas, monospace" font-size="26" font-weight="bold" fill="#223322" text-anchor="end">0</text>
+
+  <!-- Button area background -->
+  <rect x="58" y="154" width="900" height="402" fill="#b0b5bc" rx="0"/>
+
+  <!-- ═══════════════════════════════════════════════
+       ROW 1: mod | Deg/Rad | MC MR MS M+ M-
+  ═══════════════════════════════════════════════ -->
+
+  <!-- mod -->
+  <rect x="68" y="162" width="72" height="34" rx="3" fill="url(#btnGrad)" stroke="#8a9099" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="104" y="184" font-family="Segoe UI, Arial" font-size="13" fill="#111" text-anchor="middle">mod</text>
+
+  <!-- Deg/Rad radio group -->
+  <rect x="148" y="162" width="230" height="34" rx="3" fill="url(#btnGrad)" stroke="#8a9099" stroke-width="0.8"/>
+  <circle cx="168" cy="179" r="6" fill="white" stroke="#555" stroke-width="1.2"/>
+  <circle cx="168" cy="179" r="3" fill="#2255aa"/>
+  <text x="180" y="184" font-family="Segoe UI, Arial" font-size="13" fill="#111">Deg</text>
+  <circle cx="230" cy="179" r="6" fill="white" stroke="#555" stroke-width="1.2"/>
+  <text x="242" y="184" font-family="Segoe UI, Arial" font-size="13" fill="#111">Rad</text>
+
+  <!-- MC -->
+  <rect x="554" y="162" width="72" height="34" rx="3" fill="url(#btnGrad)" stroke="#8a9099" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="590" y="184" font-family="Segoe UI, Arial" font-size="13" fill="#111" text-anchor="middle">MC</text>
+  <!-- MR -->
+  <rect x="634" y="162" width="72" height="34" rx="3" fill="url(#btnGrad)" stroke="#8a9099" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="670" y="184" font-family="Segoe UI, Arial" font-size="13" fill="#111" text-anchor="middle">MR</text>
+  <!-- MS -->
+  <rect x="714" y="162" width="72" height="34" rx="3" fill="url(#btnGrad)" stroke="#8a9099" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="750" y="184" font-family="Segoe UI, Arial" font-size="13" fill="#111" text-anchor="middle">MS</text>
+  <!-- M+ -->
+  <rect x="794" y="162" width="72" height="34" rx="3" fill="url(#btnGrad)" stroke="#8a9099" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="830" y="184" font-family="Segoe UI, Arial" font-size="13" fill="#111" text-anchor="middle">M+</text>
+  <!-- M- -->
+  <rect x="874" y="162" width="72" height="34" rx="3" fill="url(#btnGrad)" stroke="#8a9099" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="910" y="184" font-family="Segoe UI, Arial" font-size="13" fill="#111" text-anchor="middle">M-</text>
+
+  <!-- ═══════════════════════════════════════════════
+       ROW 2: sinh cosh tanh Exp ( ) ← C +/- √
+  ═══════════════════════════════════════════════ -->
+  <rect x="68"  y="204" width="72" height="34" rx="3" fill="url(#btnGrad)" stroke="#8a9099" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="104" y="226" font-family="Segoe UI, Arial" font-size="13" fill="#111" text-anchor="middle">sinh</text>
+  <rect x="148" y="204" width="72" height="34" rx="3" fill="url(#btnGrad)" stroke="#8a9099" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="184" y="226" font-family="Segoe UI, Arial" font-size="13" fill="#111" text-anchor="middle">cosh</text>
+  <rect x="228" y="204" width="72" height="34" rx="3" fill="url(#btnGrad)" stroke="#8a9099" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="264" y="226" font-family="Segoe UI, Arial" font-size="13" fill="#111" text-anchor="middle">tanh</text>
+  <rect x="308" y="204" width="72" height="34" rx="3" fill="url(#btnGrad)" stroke="#8a9099" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="344" y="226" font-family="Segoe UI, Arial" font-size="13" fill="#111" text-anchor="middle">Exp</text>
+  <rect x="388" y="204" width="72" height="34" rx="3" fill="url(#btnGrad)" stroke="#8a9099" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="424" y="226" font-family="Segoe UI, Arial" font-size="14" fill="#111" text-anchor="middle">(</text>
+  <rect x="468" y="204" width="72" height="34" rx="3" fill="url(#btnGrad)" stroke="#8a9099" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="504" y="226" font-family="Segoe UI, Arial" font-size="14" fill="#111" text-anchor="middle">)</text>
+  <!-- ← wide red button spans 2 cols -->
+  <rect x="548" y="204" width="156" height="34" rx="3" fill="url(#btnRedGrad)" stroke="#8a2222" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="626" y="226" font-family="Segoe UI, Arial" font-size="16" fill="white" text-anchor="middle">←</text>
+  <!-- C red -->
+  <rect x="712" y="204" width="72" height="34" rx="3" fill="url(#btnRedGrad)" stroke="#8a2222" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="748" y="226" font-family="Segoe UI, Arial" font-size="14" font-weight="bold" fill="white" text-anchor="middle">C</text>
+  <!-- +/- -->
+  <rect x="792" y="204" width="72" height="34" rx="3" fill="url(#btnGrad)" stroke="#8a9099" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="828" y="226" font-family="Segoe UI, Arial" font-size="13" fill="#111" text-anchor="middle">+/-</text>
+  <!-- √ -->
+  <rect x="872" y="204" width="74" height="34" rx="3" fill="url(#btnGrad)" stroke="#8a9099" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="909" y="226" font-family="Segoe UI, Arial" font-size="16" fill="#111" text-anchor="middle">√</text>
+
+  <!-- ═══════════════════════════════════════════════
+       ROW 3: sinh⁻¹ cosh⁻¹ tanh⁻¹ log₂x ln log 7 8 9 / %
+  ═══════════════════════════════════════════════ -->
+  <rect x="68"  y="246" width="72" height="34" rx="3" fill="url(#btnGrad)" stroke="#8a9099" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="104" y="263" font-family="Segoe UI, Arial" font-size="11" fill="#111" text-anchor="middle">sinh</text>
+  <text x="116" y="258" font-family="Segoe UI, Arial" font-size="8" fill="#111">-1</text>
+  <rect x="148" y="246" width="72" height="34" rx="3" fill="url(#btnGrad)" stroke="#8a9099" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="184" y="263" font-family="Segoe UI, Arial" font-size="11" fill="#111" text-anchor="middle">cosh</text>
+  <text x="196" y="258" font-family="Segoe UI, Arial" font-size="8" fill="#111">-1</text>
+  <rect x="228" y="246" width="72" height="34" rx="3" fill="url(#btnGrad)" stroke="#8a9099" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="264" y="263" font-family="Segoe UI, Arial" font-size="11" fill="#111" text-anchor="middle">tanh</text>
+  <text x="276" y="258" font-family="Segoe UI, Arial" font-size="8" fill="#111">-1</text>
+  <rect x="308" y="246" width="72" height="34" rx="3" fill="url(#btnGrad)" stroke="#8a9099" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="332" y="263" font-family="Segoe UI, Arial" font-size="11" fill="#111">log</text>
+  <text x="354" y="258" font-family="Segoe UI, Arial" font-size="8" fill="#111">2</text>
+  <text x="362" y="263" font-family="Segoe UI, Arial" font-size="11" fill="#111">x</text>
+  <rect x="388" y="246" width="72" height="34" rx="3" fill="url(#btnGrad)" stroke="#8a9099" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="424" y="266" font-family="Segoe UI, Arial" font-size="13" fill="#111" text-anchor="middle">ln</text>
+  <rect x="468" y="246" width="72" height="34" rx="3" fill="url(#btnGrad)" stroke="#8a9099" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="504" y="266" font-family="Segoe UI, Arial" font-size="13" fill="#111" text-anchor="middle">log</text>
+  <rect x="548" y="246" width="72" height="34" rx="3" fill="url(#btnGrad)" stroke="#8a9099" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="584" y="268" font-family="Segoe UI, Arial" font-size="18" font-weight="bold" fill="#111" text-anchor="middle">7</text>
+  <rect x="628" y="246" width="72" height="34" rx="3" fill="url(#btnGrad)" stroke="#8a9099" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="664" y="268" font-family="Segoe UI, Arial" font-size="18" font-weight="bold" fill="#111" text-anchor="middle">8</text>
+  <rect x="708" y="246" width="72" height="34" rx="3" fill="url(#btnGrad)" stroke="#8a9099" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="744" y="268" font-family="Segoe UI, Arial" font-size="18" font-weight="bold" fill="#111" text-anchor="middle">9</text>
+  <rect x="788" y="246" width="72" height="34" rx="3" fill="url(#btnGrad)" stroke="#8a9099" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="824" y="268" font-family="Segoe UI, Arial" font-size="18" font-weight="bold" fill="#111" text-anchor="middle">/</text>
+  <rect x="868" y="246" width="78" height="34" rx="3" fill="url(#btnGrad)" stroke="#8a9099" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="907" y="268" font-family="Segoe UI, Arial" font-size="13" fill="#111" text-anchor="middle">%</text>
+
+  <!-- ═══════════════════════════════════════════════
+       ROW 4: π e n! logᵧx eˣ 10ˣ 4 5 6 × 1/x
+  ═══════════════════════════════════════════════ -->
+  <rect x="68"  y="288" width="72" height="34" rx="3" fill="url(#btnGrad)" stroke="#8a9099" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="104" y="310" font-family="Segoe UI, Arial" font-size="16" fill="#111" text-anchor="middle">π</text>
+  <rect x="148" y="288" width="72" height="34" rx="3" fill="url(#btnGrad)" stroke="#8a9099" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="184" y="310" font-family="Segoe UI, Arial" font-size="16" fill="#111" text-anchor="middle">e</text>
+  <rect x="228" y="288" width="72" height="34" rx="3" fill="url(#btnGrad)" stroke="#8a9099" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="264" y="310" font-family="Segoe UI, Arial" font-size="13" fill="#111" text-anchor="middle">n!</text>
+  <rect x="308" y="288" width="72" height="34" rx="3" fill="url(#btnGrad)" stroke="#8a9099" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="330" y="307" font-family="Segoe UI, Arial" font-size="11" fill="#111">log</text>
+  <text x="352" y="303" font-family="Segoe UI, Arial" font-size="8" fill="#111">y</text>
+  <text x="360" y="307" font-family="Segoe UI, Arial" font-size="11" fill="#111">x</text>
+  <rect x="388" y="288" width="72" height="34" rx="3" fill="url(#btnGrad)" stroke="#8a9099" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="410" y="307" font-family="Segoe UI, Arial" font-size="13" fill="#111">e</text>
+  <text x="422" y="301" font-family="Segoe UI, Arial" font-size="9" fill="#111">x</text>
+  <rect x="468" y="288" width="72" height="34" rx="3" fill="url(#btnGrad)" stroke="#8a9099" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="486" y="307" font-family="Segoe UI, Arial" font-size="13" fill="#111">10</text>
+  <text x="506" y="301" font-family="Segoe UI, Arial" font-size="9" fill="#111">x</text>
+  <rect x="548" y="288" width="72" height="34" rx="3" fill="url(#btnGrad)" stroke="#8a9099" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="584" y="310" font-family="Segoe UI, Arial" font-size="18" font-weight="bold" fill="#111" text-anchor="middle">4</text>
+  <rect x="628" y="288" width="72" height="34" rx="3" fill="url(#btnGrad)" stroke="#8a9099" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="664" y="310" font-family="Segoe UI, Arial" font-size="18" font-weight="bold" fill="#111" text-anchor="middle">5</text>
+  <rect x="708" y="288" width="72" height="34" rx="3" fill="url(#btnGrad)" stroke="#8a9099" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="744" y="310" font-family="Segoe UI, Arial" font-size="18" font-weight="bold" fill="#111" text-anchor="middle">6</text>
+  <rect x="788" y="288" width="72" height="34" rx="3" fill="url(#btnGrad)" stroke="#8a9099" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="824" y="310" font-family="Segoe UI, Arial" font-size="16" fill="#111" text-anchor="middle">×</text>
+  <rect x="868" y="288" width="78" height="34" rx="3" fill="url(#btnGrad)" stroke="#8a9099" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="907" y="310" font-family="Segoe UI, Arial" font-size="13" fill="#111" text-anchor="middle">1/x</text>
+
+  <!-- ═══════════════════════════════════════════════
+       ROW 5: sin cos tan xʸ x³ x² 1 2 3 -   = (tall)
+  ═══════════════════════════════════════════════ -->
+  <rect x="68"  y="330" width="72" height="34" rx="3" fill="url(#btnGrad)" stroke="#8a9099" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="104" y="352" font-family="Segoe UI, Arial" font-size="13" fill="#111" text-anchor="middle">sin</text>
+  <rect x="148" y="330" width="72" height="34" rx="3" fill="url(#btnGrad)" stroke="#8a9099" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="184" y="352" font-family="Segoe UI, Arial" font-size="13" fill="#111" text-anchor="middle">cos</text>
+  <rect x="228" y="330" width="72" height="34" rx="3" fill="url(#btnGrad)" stroke="#8a9099" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="264" y="352" font-family="Segoe UI, Arial" font-size="13" fill="#111" text-anchor="middle">tan</text>
+  <rect x="308" y="330" width="72" height="34" rx="3" fill="url(#btnGrad)" stroke="#8a9099" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="330" y="349" font-family="Segoe UI, Arial" font-size="13" fill="#111">x</text>
+  <text x="342" y="343" font-family="Segoe UI, Arial" font-size="9" fill="#111">y</text>
+  <rect x="388" y="330" width="72" height="34" rx="3" fill="url(#btnGrad)" stroke="#8a9099" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="406" y="349" font-family="Segoe UI, Arial" font-size="13" fill="#111">x</text>
+  <text x="418" y="343" font-family="Segoe UI, Arial" font-size="9" fill="#111">3</text>
+  <rect x="468" y="330" width="72" height="34" rx="3" fill="url(#btnGrad)" stroke="#8a9099" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="486" y="349" font-family="Segoe UI, Arial" font-size="13" fill="#111">x</text>
+  <text x="498" y="343" font-family="Segoe UI, Arial" font-size="9" fill="#111">2</text>
+  <rect x="548" y="330" width="72" height="34" rx="3" fill="url(#btnGrad)" stroke="#8a9099" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="584" y="352" font-family="Segoe UI, Arial" font-size="18" font-weight="bold" fill="#111" text-anchor="middle">1</text>
+  <rect x="628" y="330" width="72" height="34" rx="3" fill="url(#btnGrad)" stroke="#8a9099" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="664" y="352" font-family="Segoe UI, Arial" font-size="18" font-weight="bold" fill="#111" text-anchor="middle">2</text>
+  <rect x="708" y="330" width="72" height="34" rx="3" fill="url(#btnGrad)" stroke="#8a9099" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="744" y="352" font-family="Segoe UI, Arial" font-size="18" font-weight="bold" fill="#111" text-anchor="middle">3</text>
+  <rect x="788" y="330" width="72" height="34" rx="3" fill="url(#btnGrad)" stroke="#8a9099" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="824" y="352" font-family="Segoe UI, Arial" font-size="20" font-weight="bold" fill="#111" text-anchor="middle">-</text>
+  <!-- = tall green (spans rows 5+6) -->
+  <rect x="868" y="330" width="78" height="118" rx="3" fill="url(#btnGreenGrad)" stroke="#1b5e20" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="907" y="398" font-family="Segoe UI, Arial" font-size="28" font-weight="bold" fill="white" text-anchor="middle">=</text>
+
+  <!-- ═══════════════════════════════════════════════
+       ROW 6: sin⁻¹ cos⁻¹ tan⁻¹ ʸ√x ³√ |x| 0(wide) . +
+  ═══════════════════════════════════════════════ -->
+  <rect x="68"  y="372" width="72" height="34" rx="3" fill="url(#btnGrad)" stroke="#8a9099" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="84"  y="389" font-family="Segoe UI, Arial" font-size="11" fill="#111">sin</text>
+  <text x="106" y="383" font-family="Segoe UI, Arial" font-size="8"  fill="#111">-1</text>
+  <rect x="148" y="372" width="72" height="34" rx="3" fill="url(#btnGrad)" stroke="#8a9099" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="164" y="389" font-family="Segoe UI, Arial" font-size="11" fill="#111">cos</text>
+  <text x="186" y="383" font-family="Segoe UI, Arial" font-size="8"  fill="#111">-1</text>
+  <rect x="228" y="372" width="72" height="34" rx="3" fill="url(#btnGrad)" stroke="#8a9099" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="244" y="389" font-family="Segoe UI, Arial" font-size="11" fill="#111">tan</text>
+  <text x="266" y="383" font-family="Segoe UI, Arial" font-size="8"  fill="#111">-1</text>
+  <rect x="308" y="372" width="72" height="34" rx="3" fill="url(#btnGrad)" stroke="#8a9099" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="316" y="387" font-family="Segoe UI, Arial" font-size="9"  fill="#111">y</text>
+  <text x="324" y="391" font-family="Segoe UI, Arial" font-size="13" fill="#111">√x</text>
+  <rect x="388" y="372" width="72" height="34" rx="3" fill="url(#btnGrad)" stroke="#8a9099" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="396" y="385" font-family="Segoe UI, Arial" font-size="9"  fill="#111">3</text>
+  <text x="406" y="391" font-family="Segoe UI, Arial" font-size="13" fill="#111">√</text>
+  <rect x="468" y="372" width="72" height="34" rx="3" fill="url(#btnGrad)" stroke="#8a9099" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="504" y="394" font-family="Segoe UI, Arial" font-size="13" fill="#111" text-anchor="middle">|x|</text>
+  <!-- 0 wide (spans 2 cols) -->
+  <rect x="548" y="372" width="152" height="34" rx="3" fill="url(#btnGrad)" stroke="#8a9099" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="624" y="394" font-family="Segoe UI, Arial" font-size="18" font-weight="bold" fill="#111" text-anchor="middle">0</text>
+  <!-- . -->
+  <rect x="708" y="372" width="72" height="34" rx="3" fill="url(#btnGrad)" stroke="#8a9099" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="744" y="397" font-family="Segoe UI, Arial" font-size="20" font-weight="bold" fill="#111" text-anchor="middle">.</text>
+  <!-- + -->
+  <rect x="788" y="372" width="72" height="34" rx="3" fill="url(#btnGrad)" stroke="#8a9099" stroke-width="0.8" filter="url(#shadow)"/>
+  <text x="824" y="394" font-family="Segoe UI, Arial" font-size="20" font-weight="bold" fill="#111" text-anchor="middle">+</text>
+
+  <!-- Bottom padding / frame -->
+  <rect x="58" y="412" width="900" height="128" fill="#b0b5bc"/>
+  <!-- Extra rows visual filler to match real height -->
+  <rect x="58" y="554" width="900" height="2" fill="#8a9099"/>
+</svg>

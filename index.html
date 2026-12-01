@@ -216,20 +216,72 @@
         </div>
       </div>
 
-      <!-- Right: Visual -->
+      <!-- Right: Visual — 3-D Profile Carousel -->
       <div class="hero__visual" aria-hidden="true">
-        <div class="hero__avatar-ring">
-          <div class="hero__avatar-glow"></div>
-          <div class="avatar avatar--2xl avatar--ring hero__avatar">
-            <img src="assets/images/profile/profile.png" alt="Shyam Kishor Sah — Profile Photo"
-                 width="200" height="200"
-                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
-            <span style="display:none;font-size:4rem">&#x1F916;</span>
+
+        <!-- ── 3D Carousel Stage ─────────────────────────── -->
+        <div class="hpc" id="heroProfileCarousel">
+
+          <!-- deep ambient glows -->
+          <div class="hpc__glow hpc__glow--a"></div>
+          <div class="hpc__glow hpc__glow--b"></div>
+          <div class="hpc__glow hpc__glow--c"></div>
+
+          <!-- rotating conic border ring -->
+          <div class="hpc__border-ring"></div>
+          <div class="hpc__border-ring hpc__border-ring--2"></div>
+
+          <!-- orbit rings -->
+          <div class="hpc__orbit hpc__orbit--1"><div class="hpc__orbit-dot" style="--clr:#2563eb"></div></div>
+          <div class="hpc__orbit hpc__orbit--2"><div class="hpc__orbit-dot" style="--clr:#7c3aed"></div></div>
+          <div class="hpc__orbit hpc__orbit--3"><div class="hpc__orbit-dot" style="--clr:#06b6d4"></div></div>
+
+          <!-- hexagonal geometry accents -->
+          <div class="hpc__hex hpc__hex--1"></div>
+          <div class="hpc__hex hpc__hex--2"></div>
+
+          <!-- image slides -->
+          <div class="hpc__slides">
+            <div class="hpc__slide hpc__slide--active" data-index="0">
+              <img src="assets/images/profile/profile.png"  alt="Shyam — Photo 1" />
+            </div>
+            <div class="hpc__slide" data-index="1">
+              <img src="assets/images/profile/profile2.png" alt="Shyam — Photo 2" />
+            </div>
+            <div class="hpc__slide" data-index="2">
+              <img src="assets/images/profile/profile3.png" alt="Shyam — Photo 3" />
+            </div>
+            <div class="hpc__slide" data-index="3">
+              <img src="assets/images/profile/profile4.jpg" alt="Shyam — Photo 4" />
+            </div>
+            <div class="hpc__slide" data-index="4">
+              <img src="assets/images/profile/profile5.png" alt="Shyam — Photo 5" />
+            </div>
+            <div class="hpc__slide" data-index="5">
+              <img src="assets/images/profile/profile6.jpg" alt="Shyam — Photo 6" />
+            </div>
           </div>
-          <div class="hero__orbit hero__orbit--1"><div class="hero__orbit-dot" style="background:var(--color-primary)"></div></div>
-          <div class="hero__orbit hero__orbit--2"><div class="hero__orbit-dot" style="background:var(--color-secondary)"></div></div>
-          <div class="hero__orbit hero__orbit--3"><div class="hero__orbit-dot" style="background:var(--color-accent)"></div></div>
+
+          <!-- holographic scanline overlay -->
+          <div class="hpc__scanlines"></div>
+          <!-- holographic shimmer -->
+          <div class="hpc__holo"></div>
+
+          <!-- dot indicators -->
+          <div class="hpc__dots">
+            <button class="hpc__dot hpc__dot--active" data-idx="0" aria-label="Photo 1"></button>
+            <button class="hpc__dot" data-idx="1" aria-label="Photo 2"></button>
+            <button class="hpc__dot" data-idx="2" aria-label="Photo 3"></button>
+            <button class="hpc__dot" data-idx="3" aria-label="Photo 4"></button>
+            <button class="hpc__dot" data-idx="4" aria-label="Photo 5"></button>
+            <button class="hpc__dot" data-idx="5" aria-label="Photo 6"></button>
+          </div>
+
+          <!-- particle burst canvas -->
+          <canvas class="hpc__particles" id="hpcCanvas"></canvas>
         </div>
+
+        <!-- floating skill badges (kept from original) -->
         <div class="hero__badge hero__badge--tl"><span>&#x1F40D;</span><span>Python</span></div>
         <div class="hero__badge hero__badge--tr"><span>&#x1F916;</span><span>AI / ML</span></div>
         <div class="hero__badge hero__badge--bl"><span>&#x1F4F7;</span><span>Computer Vision</span></div>
@@ -245,6 +297,7 @@
   </div>
 
   <style>
+    /* ══ Hero basics ══════════════════════════════════════════ */
     .hero { padding-top: calc(var(--navbar-height) + var(--space-16)); min-height: 100vh; display: flex; align-items: center; }
     .hero__layout { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-16); align-items: center; }
     .hero__content { display: flex; flex-direction: column; gap: var(--space-5); }
@@ -254,103 +307,241 @@
     .hero__typed-prefix { color: var(--text-muted); }
     .hero__desc { font-size: var(--fs-lg); color: var(--text-muted); max-width: 52ch; line-height: var(--lh-relaxed); }
     .hero__desc strong { color: var(--color-primary-light); font-weight: var(--fw-semibold); }
-    .hero__cta { display: flex; gap: var(--space-3); flex-wrap: wrap; }
+    .hero__cta    { display: flex; gap: var(--space-3); flex-wrap: wrap; }
     .hero__social { display: flex; gap: var(--space-3); flex-wrap: wrap; }
-    .hero__stats { display: flex; align-items: center; gap: var(--space-5); padding-top: var(--space-2); flex-wrap: wrap; }
-    .hero__stat { display: flex; flex-direction: column; gap: 2px; }
-    .hero__stat-number { font-family: var(--font-heading); font-size: var(--fs-2xl); font-weight: var(--fw-black); line-height: 1; }
-    .hero__stat-label { font-size: var(--fs-2xs); color: var(--text-faint); letter-spacing: var(--ls-wide); text-transform: uppercase; }
+    .hero__stats  { display: flex; align-items: center; gap: var(--space-5); padding-top: var(--space-2); flex-wrap: wrap; }
+    .hero__stat   { display: flex; flex-direction: column; gap: 2px; }
+    .hero__stat-number  { font-family: var(--font-heading); font-size: var(--fs-2xl); font-weight: var(--fw-black); line-height: 1; }
+    .hero__stat-label   { font-size: var(--fs-2xs); color: var(--text-faint); letter-spacing: var(--ls-wide); text-transform: uppercase; }
     .hero__stat-divider { width: 1px; height: 36px; background: var(--border-default); }
 
-    /* ── Visual column: nudge up to remove dead space below ── */
+    /* ══ Visual column ════════════════════════════════════════ */
     .hero__visual {
       position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: -60px;
-    }
-
-    /* ── Avatar ring: bigger container ───────────────────────── */
-    .hero__avatar-ring {
-      position: relative;
-      width: 340px; height: 340px;
       display: flex; align-items: center; justify-content: center;
+      /* give badges room to breathe */
+      padding: 80px 100px;
+      margin-top: -40px;
     }
 
-    /* ── Multi-layer glow ─────────────────────────────────────── */
-    .hero__avatar-glow {
-      position: absolute;
-      inset: -50px;
-      border-radius: 50%;
-      background: radial-gradient(circle,
-        rgba(37,99,235,0.35) 0%,
-        rgba(124,58,237,0.18) 40%,
-        transparent 72%);
+    /* ══ 3-D Profile Carousel — HPC ═══════════════════════════ */
+    .hpc {
+      position: relative;
+      width: 300px; height: 300px;
+      display: flex; align-items: center; justify-content: center;
+      perspective: 900px;
+      /* the whole thing floats */
+      animation: hpcFloat 6s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes hpcFloat {
+      0%,100% { transform: translateY(0)   rotateX(0deg); }
+      30%     { transform: translateY(-14px) rotateX(2deg); }
+      70%     { transform: translateY(-6px)  rotateX(-1.5deg); }
+    }
+
+    /* ── Ambient glows ───────────────────────────────────────── */
+    .hpc__glow {
+      position: absolute; border-radius: 50%; pointer-events: none;
+    }
+    .hpc__glow--a {
+      width: 480px; height: 480px;
+      top: 50%; left: 50%; translate: -50% -50%;
+      background: radial-gradient(circle, rgba(37,99,235,0.28) 0%, transparent 65%);
       animation: glowPulse 3s ease-in-out infinite;
     }
-    /* second glow layer — accent colour, offset phase */
-    .hero__avatar-ring::before {
-      content: '';
+    .hpc__glow--b {
+      width: 520px; height: 520px;
+      top: 50%; left: 50%; translate: -50% -50%;
+      background: radial-gradient(circle, rgba(124,58,237,0.18) 0%, transparent 60%);
+      animation: glowPulse 4.5s ease-in-out infinite reverse;
+    }
+    .hpc__glow--c {
+      width: 400px; height: 400px;
+      top: 50%; left: 50%; translate: -50% -50%;
+      background: radial-gradient(circle, rgba(6,182,212,0.14) 0%, transparent 55%);
+      animation: glowPulse 5.5s ease-in-out 1s infinite;
+    }
+
+    /* ── Spinning conic border rings ─────────────────────────── */
+    .hpc__border-ring {
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, #2563eb, #7c3aed, #06b6d4, #ec4899, #2563eb);
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #fff calc(100% - 4px));
+      mask:         radial-gradient(farthest-side, transparent calc(100% - 4px), #fff calc(100% - 4px));
+      animation: spin 3.5s linear infinite;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .hpc__border-ring--2 {
+      inset: -16px;
+      background: conic-gradient(from 180deg, rgba(6,182,212,0.6), rgba(37,99,235,0.3), transparent 50%, rgba(124,58,237,0.5), rgba(6,182,212,0.6));
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #fff calc(100% - 3px));
+      mask:         radial-gradient(farthest-side, transparent calc(100% - 3px), #fff calc(100% - 3px));
+      animation: spin 7s linear infinite reverse;
+      z-index: 9;
+    }
+
+    /* ── Orbit rings ─────────────────────────────────────────── */
+    .hpc__orbit {
+      position: absolute; border-radius: 50%; border: 1px dashed; pointer-events: none;
+    }
+    .hpc__orbit--1 { width: 360px; height: 360px; border-color: rgba(37,99,235,0.35);   animation: spin 12s linear infinite; }
+    .hpc__orbit--2 { width: 430px; height: 430px; border-color: rgba(124,58,237,0.25);  animation: spin 18s linear infinite reverse; }
+    .hpc__orbit--3 { width: 500px; height: 500px; border-color: rgba(6,182,212,0.15);   animation: spin 26s linear infinite; }
+    .hpc__orbit-dot {
+      width: 12px; height: 12px; border-radius: 50%;
+      position: absolute; top: -6px; left: 50%; transform: translateX(-50%);
+      background: var(--clr);
+      box-shadow: 0 0 10px 4px var(--clr), 0 0 20px 6px var(--clr);
+    }
+
+    /* ── Hexagonal geometry accents ──────────────────────────── */
+    .hpc__hex {
+      position: absolute; pointer-events: none;
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    }
+    .hpc__hex--1 {
+      width: 340px; height: 340px;
+      border: 1px solid rgba(37,99,235,0.15);
+      background: transparent;
+      animation: spin 20s linear infinite;
+      clip-path: none;
+      border-radius: 0;
+      /* use outline trick */
+      outline: 1px solid rgba(37,99,235,0.1);
+      border: none;
+    }
+    .hpc__hex--2 {
+      width: 380px; height: 380px;
+      border: 1px solid rgba(124,58,237,0.1);
+      animation: spin 28s linear infinite reverse;
+      clip-path: none; border-radius: 0;
+    }
+
+    /* ── Slide deck ──────────────────────────────────────────── */
+    .hpc__slides {
+      position: relative;
+      width: 280px; height: 280px;
+      border-radius: 50%;
+      transform-style: preserve-3d;
+      z-index: 5;
+    }
+
+    .hpc__slide {
+      position: absolute; inset: 0;
+      border-radius: 50%;
+      overflow: hidden;
+      opacity: 0;
+      transform: scale(0.75) rotateY(-90deg);
+      transition: opacity 0.7s cubic-bezier(0.34,1.56,0.64,1),
+                  transform 0.7s cubic-bezier(0.34,1.56,0.64,1);
+      pointer-events: none;
+      /* inner glow border */
+      box-shadow:
+        0 0 0 5px var(--bg-base),
+        0 0 0 8px rgba(37,99,235,0.55),
+        0 0 40px rgba(37,99,235,0.45),
+        0 0 80px rgba(124,58,237,0.3),
+        0 24px 60px rgba(0,0,0,0.6);
+    }
+    .hpc__slide img {
+      width: 100%; height: 100%;
+      object-fit: cover; border-radius: 50%;
+      display: block;
+    }
+    .hpc__slide--active {
+      opacity: 1;
+      transform: scale(1) rotateY(0deg);
+      pointer-events: auto;
+    }
+    /* slide exit — rotates the other way */
+    .hpc__slide--exit {
+      opacity: 0;
+      transform: scale(0.75) rotateY(90deg);
+    }
+
+    /* ── Holographic scanlines ───────────────────────────────── */
+    .hpc__scanlines {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 3px,
+        rgba(6,182,212,0.03) 3px,
+        rgba(6,182,212,0.03) 4px
+      );
+      pointer-events: none;
+      z-index: 8;
+      animation: scanlineScroll 8s linear infinite;
+    }
+    @keyframes scanlineScroll {
+      from { background-position: 0 0; }
+      to   { background-position: 0 300px; }
+    }
+
+    /* ── Holographic shimmer ─────────────────────────────────── */
+    .hpc__holo {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: linear-gradient(
+        125deg,
+        transparent 30%,
+        rgba(6,182,212,0.08) 45%,
+        rgba(124,58,237,0.12) 50%,
+        rgba(37,99,235,0.08) 55%,
+        transparent 70%
+      );
+      background-size: 200% 200%;
+      pointer-events: none;
+      z-index: 9;
+      animation: holoShimmer 4s ease-in-out infinite alternate;
+    }
+    @keyframes holoShimmer {
+      0%   { background-position: 0% 50%; opacity: 0.5; }
+      50%  { background-position: 100% 50%; opacity: 1; }
+      100% { background-position: 0% 50%; opacity: 0.5; }
+    }
+
+    /* ── Particle canvas ─────────────────────────────────────── */
+    .hpc__particles {
       position: absolute;
       inset: -60px;
       border-radius: 50%;
-      background: radial-gradient(circle,
-        rgba(6,182,212,0.18) 0%,
-        transparent 65%);
-      animation: glowPulse 4.5s ease-in-out infinite reverse;
       pointer-events: none;
+      z-index: 12;
     }
-    /* outer hard ring with animated gradient border */
-    .hero__avatar-ring::after {
-      content: '';
+
+    /* ── Dot indicators ──────────────────────────────────────── */
+    .hpc__dots {
       position: absolute;
-      inset: -4px;
-      border-radius: 50%;
-      background: conic-gradient(
-        from 0deg,
-        #2563eb, #7c3aed, #06b6d4, #2563eb
-      );
-      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #fff calc(100% - 3px));
-      mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #fff calc(100% - 3px));
-      animation: spin 4s linear infinite;
-      pointer-events: none;
-      z-index: 3;
-    }
-
-    /* ── Avatar image — bigger ────────────────────────────────── */
-    .hero__avatar {
-      width: 270px !important;
-      height: 270px !important;
-      font-size: var(--fs-4xl) !important;
-      border: 4px solid var(--bg-base);
-      box-shadow:
-        0 0 0 4px rgba(37,99,235,0.6),
-        0 0 40px rgba(37,99,235,0.4),
-        0 0 80px rgba(124,58,237,0.25),
-        0 24px 60px rgba(0,0,0,0.5);
-      animation: heroFloat 5s ease-in-out infinite;
-      z-index: 2;
-      position: relative;
-    }
-    .hero__avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
-
-    @keyframes heroFloat {
-      0%, 100% { transform: translateY(0px) scale(1); }
-      50%       { transform: translateY(-12px) scale(1.012); }
-    }
-
-    /* ── Orbit rings ──────────────────────────────────────────── */
-    .hero__orbit { position: absolute; border-radius: 50%; border: 1px dashed; pointer-events: none; }
-    .hero__orbit--1 { width: 320px; height: 320px; border-color: rgba(37,99,235,0.3);  animation: spin 12s linear infinite; }
-    .hero__orbit--2 { width: 390px; height: 390px; border-color: rgba(124,58,237,0.22); animation: spin 18s linear infinite reverse; }
-    .hero__orbit--3 { width: 460px; height: 460px; border-color: rgba(6,182,212,0.15);  animation: spin 25s linear infinite; }
-    .hero__orbit-dot {
-      width: 11px; height: 11px;
-      border-radius: 50%;
-      position: absolute; top: -5.5px; left: 50%;
+      bottom: -40px; left: 50%;
       transform: translateX(-50%);
-      box-shadow: 0 0 14px 3px currentColor;
+      display: flex; gap: 8px;
+      z-index: 15;
+    }
+    .hpc__dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.3);
+      cursor: pointer; padding: 0;
+      transition: all 0.35s var(--ease-spring);
+    }
+    .hpc__dot--active {
+      background: var(--color-primary);
+      border-color: var(--color-primary-light);
+      box-shadow: 0 0 10px rgba(37,99,235,0.8);
+      transform: scale(1.4);
+    }
+    .hpc__dot:hover:not(.hpc__dot--active) {
+      background: rgba(255,255,255,0.4);
+      transform: scale(1.2);
     }
 
     /* ── Floating skill badges ────────────────────────────────── */
@@ -358,8 +549,8 @@
       position: absolute;
       display: flex; align-items: center; gap: var(--space-2);
       padding: var(--space-2) var(--space-4);
-      background: rgba(10,15,46,0.75);
-      backdrop-filter: blur(12px);
+      background: rgba(10,15,46,0.82);
+      backdrop-filter: blur(14px);
       border: 1px solid rgba(255,255,255,0.12);
       border-radius: var(--border-radius-full);
       font-size: var(--fs-xs); font-weight: var(--fw-semibold);
@@ -367,15 +558,26 @@
       animation: float 4s ease-in-out infinite;
       box-shadow: 0 8px 24px rgba(0,0,0,0.35), 0 0 0 1px rgba(255,255,255,0.05);
     }
-    .hero__badge--tl { top: 6%;  left: -14%; animation-delay: 0s;    border-color: rgba(16,185,129,0.3); }
-    .hero__badge--tr { top: 6%;  right: -14%; animation-delay: 1s;   border-color: rgba(99,102,241,0.3); }
-    .hero__badge--bl { bottom: 10%; left: -14%; animation-delay: 2s; border-color: rgba(6,182,212,0.3); }
-    .hero__badge--br { bottom: 10%; right: -14%; animation-delay: 0.5s; border-color: rgba(236,72,153,0.3); }
+    .hero__badge--tl { top: 2%;   left: -4%;  animation-delay: 0s;    border-color: rgba(16,185,129,0.4); box-shadow: 0 0 20px rgba(16,185,129,0.15); }
+    .hero__badge--tr { top: 2%;   right: -4%; animation-delay: 1s;    border-color: rgba(99,102,241,0.4);  box-shadow: 0 0 20px rgba(99,102,241,0.15); }
+    .hero__badge--bl { bottom: 6%; left: -4%;  animation-delay: 2s;   border-color: rgba(6,182,212,0.4);   box-shadow: 0 0 20px rgba(6,182,212,0.15); }
+    .hero__badge--br { bottom: 6%; right: -4%; animation-delay: 0.5s; border-color: rgba(236,72,153,0.4);  box-shadow: 0 0 20px rgba(236,72,153,0.15); }
 
+    /* ── Scroll indicator ─────────────────────────────────────── */
     .hero__scroll { position: absolute; bottom: var(--space-8); left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: var(--space-2); }
     .hero__scroll-text { font-size: var(--fs-2xs); color: var(--text-faint); letter-spacing: var(--ls-widest); text-transform: uppercase; }
     .hero__scroll-line { width: 1px; height: 48px; background: linear-gradient(to bottom, var(--color-primary), transparent); animation: float 2s ease-in-out infinite; }
-    @media (max-width: 1024px) { .hero__layout { grid-template-columns: 1fr; text-align: center; } .hero__visual { display: none; } .hero__content { align-items: center; } .hero__desc { text-align: center; } .hero__stats { justify-content: center; } .hero__social { justify-content: center; } .hero__cta { justify-content: center; } }
+
+    /* ── Responsive ───────────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .hero__layout { grid-template-columns: 1fr; text-align: center; }
+      .hero__visual { display: none; }
+      .hero__content { align-items: center; }
+      .hero__desc { text-align: center; }
+      .hero__stats { justify-content: center; }
+      .hero__social { justify-content: center; }
+      .hero__cta { justify-content: center; }
+    }
   </style>
 </section>
 
@@ -1866,6 +2068,166 @@
       }
     }, 50);
   }, { once: true });
+})();
+</script>
+
+<!-- ── 3D Profile Carousel Script ─────────────────────────── -->
+<script>
+(function () {
+  'use strict';
+
+  /* ── config ── */
+  const TOTAL   = 6;
+  const INTERVAL = 3200; // ms per slide
+  const COLORS  = ['#2563eb','#7c3aed','#06b6d4','#ec4899','#10b981','#f59e0b'];
+
+  /* ── elements ── */
+  const carousel = document.getElementById('heroProfileCarousel');
+  if (!carousel) return;
+
+  const slides  = carousel.querySelectorAll('.hpc__slide');
+  const dots    = carousel.querySelectorAll('.hpc__dot');
+  const canvas  = document.getElementById('hpcCanvas');
+  const ctx     = canvas ? canvas.getContext('2d') : null;
+
+  let current   = 0;
+  let timer     = null;
+  let particles = [];
+  let rafId     = null;
+
+  /* ── canvas sizing ── */
+  function resizeCanvas() {
+    if (!canvas) return;
+    const r = carousel.getBoundingClientRect();
+    canvas.width  = r.width  + 120;
+    canvas.height = r.height + 120;
+  }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  /* ── particle class ── */
+  class Particle {
+    constructor(x, y, color) {
+      this.x = x; this.y = y;
+      this.color = color;
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 1.5 + Math.random() * 4;
+      this.vx = Math.cos(angle) * speed;
+      this.vy = Math.sin(angle) * speed;
+      this.life = 1;
+      this.decay = 0.018 + Math.random() * 0.025;
+      this.size  = 2.5 + Math.random() * 3;
+    }
+    update() {
+      this.x += this.vx;
+      this.y += this.vy;
+      this.vy += 0.08;           // gravity
+      this.vx *= 0.97;
+      this.life -= this.decay;
+    }
+    draw(ctx) {
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, this.life);
+      ctx.fillStyle   = this.color;
+      ctx.shadowColor = this.color;
+      ctx.shadowBlur  = 8;
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size * this.life, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  /* ── burst ── */
+  function burst(color) {
+    if (!canvas) return;
+    const cx = canvas.width  / 2;
+    const cy = canvas.height / 2;
+    for (let i = 0; i < 48; i++) {
+      particles.push(new Particle(cx, cy, color));
+    }
+    if (!rafId) animate();
+  }
+
+  /* ── animation loop ── */
+  function animate() {
+    if (!ctx) return;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles = particles.filter(p => p.life > 0);
+    particles.forEach(p => { p.update(); p.draw(ctx); });
+    if (particles.length > 0) {
+      rafId = requestAnimationFrame(animate);
+    } else {
+      rafId = null;
+    }
+  }
+
+  /* ── slide transition ── */
+  function goTo(index, dir) {
+    if (index === current) return;
+
+    const prev = current;
+    current    = index;
+
+    // set exit class on old slide
+    slides[prev].classList.remove('hpc__slide--active');
+    slides[prev].classList.add('hpc__slide--exit');
+
+    // slight delay so exit starts before enter
+    setTimeout(() => {
+      slides[index].classList.add('hpc__slide--active');
+      // remove exit after transition
+      setTimeout(() => {
+        slides[prev].classList.remove('hpc__slide--exit');
+      }, 750);
+    }, 60);
+
+    // dots
+    dots.forEach((d, i) => d.classList.toggle('hpc__dot--active', i === index));
+
+    // particle burst with the slide's colour
+    burst(COLORS[index]);
+  }
+
+  /* ── auto-advance ── */
+  function next() {
+    goTo((current + 1) % TOTAL);
+  }
+
+  function startAuto() {
+    clearInterval(timer);
+    timer = setInterval(next, INTERVAL);
+  }
+
+  /* ── dot click ── */
+  dots.forEach(dot => {
+    dot.addEventListener('click', () => {
+      const idx = parseInt(dot.dataset.idx, 10);
+      goTo(idx);
+      startAuto();         // reset timer
+    });
+  });
+
+  /* ── 3D tilt on mouse move ── */
+  carousel.addEventListener('mousemove', e => {
+    const rect = carousel.getBoundingClientRect();
+    const cx   = rect.left + rect.width  / 2;
+    const cy   = rect.top  + rect.height / 2;
+    const dx   = (e.clientX - cx) / (rect.width  / 2);   // -1 … +1
+    const dy   = (e.clientY - cy) / (rect.height / 2);
+    carousel.style.transform =
+      `perspective(900px) rotateY(${dx * 10}deg) rotateX(${-dy * 10}deg) translateY(var(--hpc-float-y, 0px))`;
+  });
+  carousel.addEventListener('mouseleave', () => {
+    carousel.style.transform = '';
+  });
+
+  /* ── pause on hover ── */
+  carousel.addEventListener('mouseenter', () => clearInterval(timer));
+  carousel.addEventListener('mouseleave', () => startAuto());
+
+  /* ── kick off ── */
+  startAuto();
 })();
 </script>
 

@@ -1,0 +1,239 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 580" width="1024" height="580">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#0d1117"/>
+      <stop offset="100%" style="stop-color:#161b22"/>
+    </linearGradient>
+    <linearGradient id="headerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#1a2332"/>
+      <stop offset="100%" style="stop-color:#1e2d40"/>
+    </linearGradient>
+    <linearGradient id="panelGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#161b22"/>
+      <stop offset="100%" style="stop-color:#0d1117"/>
+    </linearGradient>
+    <linearGradient id="roadGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#2d3748"/>
+      <stop offset="100%" style="stop-color:#1a202c"/>
+    </linearGradient>
+    <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#4a90d9"/>
+      <stop offset="100%" style="stop-color:#2d6fad"/>
+    </linearGradient>
+    <linearGradient id="graphDispGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#1a2332"/>
+      <stop offset="100%" style="stop-color:#1e2d3a"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1024" height="580" fill="url(#bgGrad)"/>
+
+  <!-- ═══ HEADER BAR ═══ -->
+  <rect x="0" y="0" width="1024" height="52" fill="url(#headerGrad)"/>
+  <text x="20" y="20" font-family="Inter, sans-serif" font-size="11" fill="#8b949e">🚗</text>
+  <text x="38" y="20" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#e6edf3">Suspension Simulator</text>
+  <text x="38" y="36" font-family="Inter, sans-serif" font-size="10" fill="#6e7681">⚙️ Quarter-Car Model · ⚡ Real-Time Physics</text>
+  <!-- Sim time -->
+  <text x="430" y="20" font-family="Inter, sans-serif" font-size="10" fill="#8b949e">🕐 Sim Time</text>
+  <text x="425" y="36" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" fill="#58a6ff">t = 4.32 s</text>
+  <!-- Status badge -->
+  <rect x="860" y="14" width="80" height="22" rx="11" fill="#1a3a1a" stroke="#2ea043" stroke-width="1"/>
+  <circle cx="874" cy="25" r="4" fill="#2ea043"/>
+  <text x="882" y="29" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#2ea043">RUNNING</text>
+  <!-- Theme toggle -->
+  <text x="960" y="20" font-family="Inter, sans-serif" font-size="14" fill="#8b949e">🌙</text>
+  <rect x="975" y="14" width="34" height="18" rx="9" fill="#30363d"/>
+  <circle cx="983" cy="23" r="6" fill="#8b949e"/>
+  <text x="975" y="41" font-family="Inter, sans-serif" font-size="9" fill="#6e7681">Dark</text>
+
+  <!-- ═══ LEFT PANEL ═══ -->
+  <rect x="0" y="52" width="200" height="528" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+
+  <!-- Vehicle section -->
+  <rect x="8" y="62" width="184" height="20" rx="4" fill="#161b22"/>
+  <text x="16" y="76" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#e6edf3">🚙 Vehicle</text>
+
+  <!-- Sliders -->
+  <text x="12" y="96" font-family="Inter, sans-serif" font-size="9" fill="#8b949e">⚖️ Body Mass (mₛ)</text>
+  <text x="155" y="96" font-family="Inter, sans-serif" font-size="9" fill="#58a6ff">350 kg</text>
+  <rect x="12" y="100" width="176" height="4" rx="2" fill="#30363d"/>
+  <rect x="12" y="100" width="90" height="4" rx="2" fill="#58a6ff"/>
+  <circle cx="102" cy="102" r="6" fill="#58a6ff"/>
+
+  <text x="12" y="120" font-family="Inter, sans-serif" font-size="9" fill="#8b949e">🌀 Spring (kₛ)</text>
+  <text x="145" y="120" font-family="Inter, sans-serif" font-size="9" fill="#58a6ff">15,000 N/m</text>
+  <rect x="12" y="124" width="176" height="4" rx="2" fill="#30363d"/>
+  <rect x="12" y="124" width="70" height="4" rx="2" fill="#58a6ff"/>
+  <circle cx="82" cy="126" r="6" fill="#58a6ff"/>
+
+  <text x="12" y="144" font-family="Inter, sans-serif" font-size="9" fill="#8b949e">🛢️ Damping (cₛ)</text>
+  <text x="145" y="144" font-family="Inter, sans-serif" font-size="9" fill="#58a6ff">1,500 N·s/m</text>
+  <rect x="12" y="148" width="176" height="4" rx="2" fill="#30363d"/>
+  <rect x="12" y="148" width="55" height="4" rx="2" fill="#a371f7"/>
+  <circle cx="67" cy="150" r="6" fill="#a371f7"/>
+
+  <!-- Road section -->
+  <rect x="8" y="168" width="184" height="20" rx="4" fill="#161b22"/>
+  <text x="16" y="182" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#e6edf3">🛣️ Road Profile</text>
+
+  <!-- Road type dropdown -->
+  <rect x="12" y="194" width="176" height="22" rx="4" fill="#21262d" stroke="#30363d" stroke-width="1"/>
+  <text x="20" y="209" font-family="Inter, sans-serif" font-size="10" fill="#e6edf3">〰️ Sinusoidal</text>
+  <text x="174" y="209" font-family="Inter, sans-serif" font-size="10" fill="#8b949e">▾</text>
+
+  <text x="12" y="230" font-family="Inter, sans-serif" font-size="9" fill="#8b949e">📏 Amplitude (A)</text>
+  <text x="155" y="230" font-family="Inter, sans-serif" font-size="9" fill="#58a6ff">0.050 m</text>
+  <rect x="12" y="234" width="176" height="4" rx="2" fill="#30363d"/>
+  <rect x="12" y="234" width="45" height="4" rx="2" fill="#58a6ff"/>
+  <circle cx="57" cy="236" r="6" fill="#58a6ff"/>
+
+  <text x="12" y="254" font-family="Inter, sans-serif" font-size="9" fill="#8b949e">💨 Speed (v)</text>
+  <text x="155" y="254" font-family="Inter, sans-serif" font-size="9" fill="#58a6ff">60 km/h</text>
+  <rect x="12" y="258" width="176" height="4" rx="2" fill="#30363d"/>
+  <rect x="12" y="258" width="100" height="4" rx="2" fill="#58a6ff"/>
+  <circle cx="112" cy="260" r="6" fill="#58a6ff"/>
+
+  <!-- ═══ MAIN CANVAS VIEWPORT ═══ -->
+  <rect x="200" y="52" width="624" height="230" fill="#0d1620" stroke="#30363d" stroke-width="1"/>
+  <rect x="200" y="52" width="624" height="28" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <text x="212" y="70" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#e6edf3">🎬 2D Suspension View</text>
+  <rect x="490" y="58" width="110" height="16" rx="8" fill="#1f2937"/>
+  <text x="498" y="69" font-family="Inter, sans-serif" font-size="8" fill="#6e7681">Quarter-Car Model</text>
+  <rect x="606" y="58" width="90" height="16" rx="8" fill="#1a1a3e"/>
+  <text x="614" y="69" font-family="Inter, sans-serif" font-size="8" fill="#a371f7">RK4 Integration</text>
+
+  <!-- Sky gradient in canvas -->
+  <rect x="200" y="80" width="624" height="202" fill="#0d1620"/>
+  <!-- Road -->
+  <rect x="200" y="234" width="624" height="48" fill="url(#roadGrad)"/>
+  <!-- Road markings -->
+  <line x1="240" y1="258" x2="280" y2="258" stroke="#374151" stroke-width="2" stroke-dasharray="20,15"/>
+  <line x1="320" y1="258" x2="360" y2="258" stroke="#374151" stroke-width="2" stroke-dasharray="20,15"/>
+  <line x1="400" y1="258" x2="440" y2="258" stroke="#374151" stroke-width="2" stroke-dasharray="20,15"/>
+  <line x1="480" y1="258" x2="520" y2="258" stroke="#374151" stroke-width="2" stroke-dasharray="20,15"/>
+  <line x1="560" y1="258" x2="600" y2="258" stroke="#374151" stroke-width="2" stroke-dasharray="20,15"/>
+  <!-- Sinusoidal road surface -->
+  <polyline points="200,234 220,232 240,228 260,224 280,222 300,224 320,228 340,232 360,234 380,232 400,228 420,224 440,222 460,224 480,228 500,232 520,234 540,232 560,228 580,224 600,222 620,224 640,228 660,232 680,234 700,232 720,228 740,224 760,222 780,224 800,228 824,234" fill="none" stroke="#4ade80" stroke-width="2"/>
+
+  <!-- Wheel -->
+  <circle cx="512" cy="224" r="30" fill="none" stroke="#6e7681" stroke-width="6"/>
+  <circle cx="512" cy="224" r="20" fill="none" stroke="#374151" stroke-width="4"/>
+  <circle cx="512" cy="224" r="6" fill="#8b949e"/>
+  <line x1="512" y1="194" x2="512" y2="214" stroke="#8b949e" stroke-width="2"/>
+  <line x1="512" y1="234" x2="512" y2="254" stroke="#8b949e" stroke-width="2"/>
+  <line x1="482" y1="224" x2="502" y2="224" stroke="#8b949e" stroke-width="2"/>
+  <line x1="522" y1="224" x2="542" y2="224" stroke="#8b949e" stroke-width="2"/>
+
+  <!-- Spring (coil) -->
+  <polyline points="512,194 508,188 516,182 508,176 516,170 508,164 516,158 512,152" fill="none" stroke="#a371f7" stroke-width="2.5"/>
+
+  <!-- Damper -->
+  <line x1="528" y1="194" x2="528" y2="168" stroke="#6e7681" stroke-width="3"/>
+  <rect x="522" y="162" width="12" height="6" rx="2" fill="#374151" stroke="#6e7681" stroke-width="1"/>
+  <line x1="528" y1="156" x2="528" y2="152" stroke="#6e7681" stroke-width="3"/>
+
+  <!-- Vehicle body -->
+  <rect x="460" y="118" width="104" height="34" rx="6" fill="url(#bodyGrad)" stroke="#58a6ff" stroke-width="1.5"/>
+  <rect x="472" y="96" width="80" height="22" rx="5" fill="#2d6fad" stroke="#58a6ff" stroke-width="1"/>
+  <!-- Windows -->
+  <rect x="478" y="100" width="30" height="14" rx="3" fill="#0d1620" opacity="0.7"/>
+  <rect x="514" y="100" width="30" height="14" rx="3" fill="#0d1620" opacity="0.7"/>
+
+  <!-- Force arrow (green = upward) -->
+  <line x1="512" y1="118" x2="512" y2="98" stroke="#2ea043" stroke-width="2.5"/>
+  <polygon points="512,92 507,102 517,102" fill="#2ea043"/>
+  <text x="518" y="108" font-family="JetBrains Mono, monospace" font-size="9" fill="#2ea043">+2.4 m/s²</text>
+
+  <!-- Labels -->
+  <text x="208" y="100" font-family="JetBrains Mono, monospace" font-size="9" fill="#58a6ff">xₛ = +0.012 m</text>
+  <text x="208" y="112" font-family="JetBrains Mono, monospace" font-size="9" fill="#3fb950">xᵤ = +0.008 m</text>
+  <text x="208" y="124" font-family="JetBrains Mono, monospace" font-size="9" fill="#f0c040">yᵣ = +0.050 m</text>
+
+  <!-- ═══ GRAPHS GRID ═══ -->
+  <!-- Graph 1: Displacement -->
+  <rect x="200" y="282" width="312" height="148" fill="url(#graphDispGrad)" stroke="#30363d" stroke-width="1"/>
+  <rect x="200" y="282" width="312" height="22" fill="#161b22"/>
+  <text x="210" y="296" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#e6edf3">📉 Displacement</text>
+  <circle cx="380" cy="292" r="4" fill="#58a6ff"/><text x="386" y="296" font-family="Inter, sans-serif" font-size="8" fill="#8b949e">Body</text>
+  <circle cx="410" cy="292" r="4" fill="#3fb950"/><text x="416" y="296" font-family="Inter, sans-serif" font-size="8" fill="#8b949e">Wheel</text>
+  <circle cx="446" cy="292" r="4" fill="#f0c040"/><text x="452" y="296" font-family="Inter, sans-serif" font-size="8" fill="#8b949e">Road</text>
+  <!-- Graph lines (displacement) -->
+  <polyline points="205,380 230,370 255,355 280,345 305,350 330,360 355,370 380,375 405,368 430,355 455,345 480,348 505,358" fill="none" stroke="#f0c040" stroke-width="1.5" opacity="0.7"/>
+  <polyline points="205,375 230,365 255,348 280,338 305,344 330,355 355,366 380,372 405,363 430,349 455,340 480,344 505,354" fill="none" stroke="#3fb950" stroke-width="1.5" opacity="0.9"/>
+  <polyline points="205,372 230,360 255,342 280,332 305,340 330,352 355,364 380,370 405,360 430,344 455,336 480,342 505,352" fill="none" stroke="#58a6ff" stroke-width="2"/>
+  <line x1="200" y1="356" x2="512" y2="356" stroke="#30363d" stroke-width="0.5" stroke-dasharray="4,4"/>
+
+  <!-- Graph 2: Velocity -->
+  <rect x="512" y="282" width="312" height="148" fill="url(#graphDispGrad)" stroke="#30363d" stroke-width="1"/>
+  <rect x="512" y="282" width="312" height="22" fill="#161b22"/>
+  <text x="522" y="296" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#e6edf3">🏎️ Velocity</text>
+  <circle cx="610" cy="292" r="4" fill="#58a6ff"/><text x="616" y="296" font-family="Inter, sans-serif" font-size="8" fill="#8b949e">Body</text>
+  <circle cx="646" cy="292" r="4" fill="#3fb950"/><text x="652" y="296" font-family="Inter, sans-serif" font-size="8" fill="#8b949e">Wheel</text>
+  <polyline points="517,356 542,340 567,330 592,338 617,352 642,360 667,350 692,335 717,330 742,340 767,354 792,362 817,350" fill="none" stroke="#3fb950" stroke-width="1.5" opacity="0.9"/>
+  <polyline points="517,354 542,336 567,326 592,335 617,350 642,358 667,347 692,332 717,328 742,338 767,352 792,360 817,348" fill="none" stroke="#58a6ff" stroke-width="2"/>
+  <line x1="512" y1="356" x2="824" y2="356" stroke="#30363d" stroke-width="0.5" stroke-dasharray="4,4"/>
+
+  <!-- Graph 3: Acceleration -->
+  <rect x="200" y="430" width="312" height="148" fill="url(#graphDispGrad)" stroke="#30363d" stroke-width="1"/>
+  <rect x="200" y="430" width="312" height="22" fill="#161b22"/>
+  <text x="210" y="444" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#e6edf3">📈 Body Acceleration</text>
+  <circle cx="390" cy="440" r="4" fill="#f97316"/><text x="396" y="444" font-family="Inter, sans-serif" font-size="8" fill="#8b949e">Accel.</text>
+  <polyline points="205,504 230,490 255,474 280,468 305,478 330,496 355,510 380,506 405,490 430,474 455,468 480,480 505,498" fill="none" stroke="#f97316" stroke-width="2"/>
+  <line x1="200" y1="504" x2="512" y2="504" stroke="#30363d" stroke-width="0.5" stroke-dasharray="4,4"/>
+
+  <!-- Graph 4: Forces -->
+  <rect x="512" y="430" width="312" height="148" fill="url(#graphDispGrad)" stroke="#30363d" stroke-width="1"/>
+  <rect x="512" y="430" width="312" height="22" fill="#161b22"/>
+  <text x="522" y="444" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#e6edf3">⚡ Spring &amp; Damper Forces</text>
+  <circle cx="666" cy="440" r="4" fill="#a371f7"/><text x="672" y="444" font-family="Inter, sans-serif" font-size="8" fill="#8b949e">Spring</text>
+  <circle cx="710" cy="440" r="4" fill="#f85149"/><text x="716" y="444" font-family="Inter, sans-serif" font-size="8" fill="#8b949e">Damper</text>
+  <polyline points="517,504 542,488 567,470 592,462 617,472 642,490 667,506 692,502 717,484 742,468 767,462 792,474 817,492" fill="none" stroke="#a371f7" stroke-width="2"/>
+  <polyline points="517,506 542,494 567,480 592,474 617,482 642,498 667,510 692,508 717,492 742,478 767,474 792,484 817,500" fill="none" stroke="#f85149" stroke-width="1.5" opacity="0.9"/>
+  <line x1="512" y1="504" x2="824" y2="504" stroke="#30363d" stroke-width="0.5" stroke-dasharray="4,4"/>
+
+  <!-- ═══ RIGHT PANEL ═══ -->
+  <rect x="824" y="52" width="200" height="528" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+
+  <!-- Controls -->
+  <rect x="832" y="62" width="184" height="20" rx="4" fill="#161b22"/>
+  <text x="840" y="76" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#e6edf3">🎮 Controls</text>
+  <rect x="832" y="88" width="56" height="26" rx="5" fill="#2ea043"/>
+  <text x="852" y="105" font-family="Inter, sans-serif" font-size="11" fill="white" text-anchor="middle">▶ Run</text>
+  <rect x="894" y="88" width="56" height="26" rx="5" fill="#21262d" stroke="#30363d" stroke-width="1"/>
+  <text x="922" y="105" font-family="Inter, sans-serif" font-size="11" fill="#8b949e" text-anchor="middle">⏸ Pause</text>
+  <rect x="956" y="88" width="56" height="26" rx="5" fill="#3d1a1a" stroke="#f85149" stroke-width="1"/>
+  <text x="984" y="105" font-family="Inter, sans-serif" font-size="11" fill="#f85149" text-anchor="middle">↺ Reset</text>
+
+  <!-- Live Metrics -->
+  <rect x="832" y="124" width="184" height="20" rx="4" fill="#161b22"/>
+  <text x="840" y="138" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#e6edf3">📊 Live Metrics</text>
+
+  <text x="836" y="158" font-family="Inter, sans-serif" font-size="9" fill="#6e7681">↕️ Body Disp.</text>
+  <text x="940" y="158" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#58a6ff">+0.0124 m</text>
+  <text x="836" y="174" font-family="Inter, sans-serif" font-size="9" fill="#6e7681">🔩 Wheel Disp.</text>
+  <text x="940" y="174" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#3fb950">+0.0082 m</text>
+  <text x="836" y="190" font-family="Inter, sans-serif" font-size="9" fill="#6e7681">📡 Body Accel.</text>
+  <text x="940" y="190" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#f97316">+2.41 m/s²</text>
+  <text x="836" y="206" font-family="Inter, sans-serif" font-size="9" fill="#6e7681">🌀 Spring Force</text>
+  <text x="940" y="206" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#a371f7">-630 N</text>
+  <text x="836" y="222" font-family="Inter, sans-serif" font-size="9" fill="#6e7681">🛢️ Damper Force</text>
+  <text x="940" y="222" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#f85149">-215 N</text>
+  <text x="836" y="238" font-family="Inter, sans-serif" font-size="9" fill="#6e7681">🛣️ Road Input</text>
+  <text x="940" y="238" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#f0c040">+0.0500 m</text>
+
+  <!-- System Properties -->
+  <rect x="832" y="252" width="184" height="20" rx="4" fill="#161b22"/>
+  <text x="840" y="266" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#e6edf3">🔬 System</text>
+
+  <text x="836" y="286" font-family="Inter, sans-serif" font-size="9" fill="#6e7681">🎯 Damping Ratio</text>
+  <text x="940" y="286" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#58a6ff">ζ = 0.327</text>
+  <text x="836" y="308" font-family="Inter, sans-serif" font-size="9" fill="#6e7681">📻 Natural Freq.</text>
+  <text x="940" y="308" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#a371f7">ωₙ = 6.55 rad/s</text>
+  <text x="836" y="330" font-family="Inter, sans-serif" font-size="9" fill="#6e7681">⏲️ Sim. Time</text>
+  <text x="935" y="330" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#2ea043">t = 4.32 s</text>
+</svg>

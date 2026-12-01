@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🚗 Automobile Suspension Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════════════
+       HEADER
+  ══════════════════════════════════════════════════ -->
+  <header class="app-header">
+    <div class="header-left">
+      <div class="app-logo">
+        <span class="logo-emoji">🚗</span>
+        <div class="logo-glow"></div>
+      </div>
+      <div class="header-title-block">
+        <h1>Suspension Simulator</h1>
+        <p>⚙️ Quarter-Car Model &nbsp;·&nbsp; ⚡ Real-Time Physics</p>
+      </div>
+    </div>
+    <div class="header-center">
+      <div class="header-stat">
+        <span class="header-stat-label">🕐 Sim Time</span>
+        <span id="sim-time" class="sim-time">t = 0.00 s</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <button id="theme-toggle" class="theme-toggle" title="Toggle light / dark mode" aria-label="Toggle theme">
+        <span class="theme-toggle-icon">🌙</span>
+        <span class="theme-toggle-track">
+          <span class="theme-toggle-thumb"></span>
+        </span>
+        <span class="theme-toggle-label">Dark</span>
+      </button>
+      <span id="sim-status" class="status-badge stopped">
+        <span class="status-dot"></span>
+        STOPPED
+      </span>
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════════════════════════
+       MAIN LAYOUT
+  ══════════════════════════════════════════════════ -->
+  <main class="app-main">
+
+    <!-- ── LEFT CONTROL PANEL ─────────────────────── -->
+    <aside class="control-panel">
+
+      <!-- Vehicle Parameters -->
+      <section class="panel-section">
+        <h2 class="section-title">
+          <span class="section-icon">🚙</span>
+          Vehicle
+        </h2>
+
+        <div class="param-row">
+          <label class="param-label">
+            <span class="param-name">⚖️ Body Mass (m<sub>s</sub>)</span>
+            <span id="val-mass" class="param-value">350 kg</span>
+          </label>
+          <input type="range" id="mass" min="100" max="1000" step="10" value="350" />
+        </div>
+
+        <div class="param-row">
+          <label class="param-label">
+            <span class="param-name">🔩 Wheel Mass (m<sub>u</sub>)</span>
+            <span id="val-wheel-mass" class="param-value">40 kg</span>
+          </label>
+          <input type="range" id="wheel-mass" min="10" max="150" step="5" value="40" />
+        </div>
+
+        <div class="param-row">
+          <label class="param-label">
+            <span class="param-name">🌀 Spring Stiffness (k<sub>s</sub>)</span>
+            <span id="val-spring" class="param-value">15,000 N/m</span>
+          </label>
+          <input type="range" id="spring" min="2000" max="60000" step="500" value="15000" />
+        </div>
+
+        <div class="param-row">
+          <label class="param-label">
+            <span class="param-name">🛢️ Damping (c<sub>s</sub>)</span>
+            <span id="val-damping" class="param-value">1500 N·s/m</span>
+          </label>
+          <input type="range" id="damping" min="100" max="8000" step="100" value="1500" />
+        </div>
+
+        <div class="param-row">
+          <label class="param-label">
+            <span class="param-name">🔧 Tyre Stiffness (k<sub>t</sub>)</span>
+            <span id="val-tyre" class="param-value">150,000 N/m</span>
+          </label>
+          <input type="range" id="tyre" min="50000" max="400000" step="5000" value="150000" />
+        </div>
+      </section>
+
+      <!-- Road Profile -->
+      <section class="panel-section">
+        <h2 class="section-title">
+          <span class="section-icon">🛣️</span>
+          Road Profile
+        </h2>
+
+        <label class="param-label" style="margin-bottom:6px;">
+          <span class="param-name">🗺️ Surface Type</span>
+        </label>
+        <div class="select-wrapper">
+          <select id="road-type">
+            <option value="flat">🟰 Flat Road</option>
+            <option value="sine" selected>〰️ Sinusoidal</option>
+            <option value="pothole">🕳️ Pothole</option>
+            <option value="step">🚧 Step / Speed Bump</option>
+            <option value="random">🪨 Random / Gravel</option>
+            <option value="chirp">📡 Frequency Sweep</option>
+          </select>
+          <span class="select-arrow">▾</span>
+        </div>
+
+        <div class="param-row">
+          <label class="param-label">
+            <span class="param-name">📏 Amplitude (A)</span>
+            <span id="val-amp" class="param-value">0.050 m</span>
+          </label>
+          <input type="range" id="amplitude" min="0.005" max="0.2" step="0.005" value="0.05" />
+        </div>
+
+        <div class="param-row">
+          <label class="param-label">
+            <span class="param-name">🔁 Frequency (f)</span>
+            <span id="val-freq" class="param-value">1.5 Hz</span>
+          </label>
+          <input type="range" id="frequency" min="0.2" max="10" step="0.1" value="1.5" />
+        </div>
+
+        <div class="param-row">
+          <label class="param-label">
+            <span class="param-name">💨 Vehicle Speed (v)</span>
+            <span id="val-speed" class="param-value">60 km/h</span>
+          </label>
+          <input type="range" id="speed" min="10" max="200" step="5" value="60" />
+        </div>
+      </section>
+
+      <!-- Simulation Settings -->
+      <section class="panel-section">
+        <h2 class="section-title">
+          <span class="section-icon">🖥️</span>
+          Simulation
+        </h2>
+
+        <div class="param-row">
+          <label class="param-label">
+            <span class="param-name">⏱️ Time Step (dt)</span>
+            <span id="val-dt" class="param-value">5 ms</span>
+          </label>
+          <input type="range" id="timestep" min="1" max="20" step="1" value="5" />
+        </div>
+
+        <div class="param-row">
+          <label class="param-label">
+            <span class="param-name">⏩ Playback Speed</span>
+            <span id="val-simspeed" class="param-value">1.0×</span>
+          </label>
+          <input type="range" id="sim-speed" min="0.1" max="4" step="0.1" value="1" />
+        </div>
+
+        <div class="param-row">
+          <label class="param-label">
+            <span class="param-name">🌍 Gravity (g)</span>
+            <span id="val-gravity" class="param-value">9.81 m/s²</span>
+          </label>
+          <input type="range" id="gravity" min="1" max="25" step="0.1" value="9.81" />
+        </div>
+      </section>
+
+    </aside>
+
+    <!-- ── CENTER CONTENT ─────────────────────────── -->
+    <div class="content-area">
+
+      <!-- 2D Animation Canvas -->
+      <div class="viewport-card">
+        <div class="card-header">
+          <span class="card-title">🎬 2D Suspension View</span>
+          <div class="card-header-badges">
+            <span class="hud-badge">Quarter-Car Model</span>
+            <span class="hud-badge accent">RK4 Integration</span>
+          </div>
+        </div>
+        <canvas id="sim-canvas" width="900" height="280"></canvas>
+      </div>
+
+      <!-- Graphs Grid -->
+      <div class="graphs-grid">
+
+        <div class="graph-card">
+          <div class="card-header">
+            <span class="card-title">📉 Displacement</span>
+            <span class="legend">
+              <span class="dot body"></span><span>Body</span>
+              <span class="dot wheel"></span><span>Wheel</span>
+              <span class="dot road"></span><span>Road</span>
+            </span>
+          </div>
+          <canvas id="graph-disp" width="440" height="180"></canvas>
+        </div>
+
+        <div class="graph-card">
+          <div class="card-header">
+            <span class="card-title">🏎️ Velocity</span>
+            <span class="legend">
+              <span class="dot body"></span><span>Body</span>
+              <span class="dot wheel"></span><span>Wheel</span>
+            </span>
+          </div>
+          <canvas id="graph-vel" width="440" height="180"></canvas>
+        </div>
+
+        <div class="graph-card">
+          <div class="card-header">
+            <span class="card-title">📈 Body Acceleration</span>
+            <span class="legend">
+              <span class="dot accel"></span><span>Accel.</span>
+            </span>
+          </div>
+          <canvas id="graph-accel" width="440" height="180"></canvas>
+        </div>
+
+        <div class="graph-card">
+          <div class="card-header">
+            <span class="card-title">⚡ Spring &amp; Damper Forces</span>
+            <span class="legend">
+              <span class="dot spring"></span><span>Spring</span>
+              <span class="dot damper"></span><span>Damper</span>
+            </span>
+          </div>
+          <canvas id="graph-force" width="440" height="180"></canvas>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── RIGHT PANEL ────────────────────────────── -->
+    <aside class="right-panel">
+
+      <!-- Simulation Controls -->
+      <section class="panel-section sim-controls">
+        <h2 class="section-title">
+          <span class="section-icon">🎮</span>
+          Controls
+        </h2>
+        <div class="btn-group">
+          <button id="btn-start" class="btn btn-primary">
+            <span class="btn-icon">▶</span>
+            <span class="btn-label">Start</span>
+          </button>
+          <button id="btn-pause" class="btn btn-secondary" disabled>
+            <span class="btn-icon">⏸</span>
+            <span class="btn-label">Pause</span>
+          </button>
+          <button id="btn-reset" class="btn btn-danger">
+            <span class="btn-icon">↺</span>
+            <span class="btn-label">Reset</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Live Metrics -->
+      <section class="panel-section">
+        <h2 class="section-title">
+          <span class="section-icon">📊</span>
+          Live Metrics
+        </h2>
+        <div class="metrics-grid">
+          <div class="metric">
+            <span class="metric-icon">↕️</span>
+            <div class="metric-body">
+              <span class="metric-label">Body Disp.</span>
+              <span id="m-body-disp" class="metric-value">0.0000 m</span>
+            </div>
+          </div>
+          <div class="metric">
+            <span class="metric-icon">🔩</span>
+            <div class="metric-body">
+              <span class="metric-label">Wheel Disp.</span>
+              <span id="m-wheel-disp" class="metric-value">0.0000 m</span>
+            </div>
+          </div>
+          <div class="metric">
+            <span class="metric-icon">📡</span>
+            <div class="metric-body">
+              <span class="metric-label">Body Accel.</span>
+              <span id="m-accel" class="metric-value">0.00 m/s²</span>
+            </div>
+          </div>
+          <div class="metric">
+            <span class="metric-icon">🌀</span>
+            <div class="metric-body">
+              <span class="metric-label">Spring Force</span>
+              <span id="m-spring-f" class="metric-value">0 N</span>
+            </div>
+          </div>
+          <div class="metric">
+            <span class="metric-icon">🛢️</span>
+            <div class="metric-body">
+              <span class="metric-label">Damper Force</span>
+              <span id="m-damp-f" class="metric-value">0 N</span>
+            </div>
+          </div>
+          <div class="metric">
+            <span class="metric-icon">🛣️</span>
+            <div class="metric-body">
+              <span class="metric-label">Road Input</span>
+              <span id="m-road" class="metric-value">0.0000 m</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- System Properties -->
+      <section class="panel-section">
+        <h2 class="section-title">
+          <span class="section-icon">🔬</span>
+          System
+        </h2>
+        <div class="sys-props">
+          <div class="sys-prop">
+            <span class="sys-prop-icon">🎯</span>
+            <div class="sys-prop-body">
+              <span class="sys-label">Damping Ratio</span>
+              <span id="damping-ratio-right" class="sys-value">ζ = —</span>
+            </div>
+          </div>
+          <div class="sys-prop">
+            <span class="sys-prop-icon">📻</span>
+            <div class="sys-prop-body">
+              <span class="sys-label">Natural Freq.</span>
+              <span id="nat-freq-right" class="sys-value">ωₙ = — rad/s</span>
+            </div>
+          </div>
+          <div class="sys-prop">
+            <span class="sys-prop-icon">⏲️</span>
+            <div class="sys-prop-body">
+              <span class="sys-label">Sim. Time</span>
+              <span id="sim-time-right" class="sys-value highlight">t = 0.00 s</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </aside>
+
+  </main>
+
+  <!-- ══════════════════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════════════════ -->
+  <footer class="app-footer">
+    <span>⚙️ Quarter-Car Two-DOF Model</span>
+    <span class="footer-sep">·</span>
+    <span>🔢 RK4 Numerical Integration</span>
+    <span class="footer-sep">·</span>
+    <span>🛣️ Velocity-Dependent Road Excitation</span>
+  </footer>
+
+  <script src="physics.js"></script>
+  <script src="roads.js"></script>
+  <script src="renderer.js"></script>
+  <script src="graphs.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

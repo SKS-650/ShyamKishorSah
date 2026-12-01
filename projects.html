@@ -140,7 +140,7 @@
       <div class="proj-hero__stats" data-aos="fade-up" data-aos-delay="400">
         <div class="card card--stat proj-hero__stat" data-tilt>
           <span style="font-size:1.8rem">&#x1F680;</span>
-          <span class="card__stat-number" data-counter="6" data-counter-suffix="">6</span>
+          <span class="card__stat-number" data-counter="7" data-counter-suffix="">7</span>
           <span class="card__stat-label">Total Projects</span>
         </div>
         <div class="card card--stat proj-hero__stat" data-tilt>
@@ -174,6 +174,7 @@
         <button class="btn btn--ghost btn--sm projects__filter" data-filter="research">&#x1F9EA; Research</button>
         <button class="btn btn--ghost btn--sm projects__filter" data-filter="django">&#x1F6CD;&#xFE0F; Django</button>
         <button class="btn btn--ghost btn--sm projects__filter" data-filter="tools">&#x1F9EE; Tools</button>
+        <button class="btn btn--ghost btn--sm projects__filter" data-filter="simulation">&#x1F697; Simulation</button>
       </div>
     </div>
   </section>
@@ -401,6 +402,49 @@
                   <i class="fa-solid fa-calculator"></i> Live Demo
                 </a>
                 <button class="btn btn--outline btn--sm" data-modal-open="modal-gatecalc">View Details &#x2192;</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- -- Project 7: Automobile Suspension Simulator -- -->
+        <article class="card card--project proj-card" data-category="web tools simulation" data-tilt>
+          <div class="card__image-wrap">
+            <img src="assets/images/projects/suspension-simulator.svg" alt="Automobile Suspension Simulator" loading="lazy"
+                 onerror="this.parentElement.innerHTML='<div class=\'proj-img-ph\'><span>&#x1F697;</span><p>Suspension Simulator</p></div>'"/>
+            <div class="card__image-overlay">
+              <button class="btn btn--primary btn--sm" data-modal-open="modal-suspension">
+                <i class="fa-solid fa-eye"></i> Details
+              </button>
+              <a href="https://shyamkishorsah.com.np/assets/project/AutomobileSuspensionSimulator/index.html" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">
+                <i class="fa-solid fa-car"></i> Live Demo
+              </a>
+            </div>
+            <span class="proj-card__badge badge--web">&#x2699;&#xFE0F; Simulation</span>
+            <span class="proj-card__year">2025</span>
+          </div>
+          <div class="card__body">
+            <div class="tags">
+              <span class="tag tag--primary">HTML5</span>
+              <span class="tag tag--secondary">CSS3</span>
+              <span class="tag tag--accent">JavaScript</span>
+              <span class="tag">Canvas API</span>
+              <span class="tag">RK4 Physics</span>
+            </div>
+            <h2 class="card__title">Automobile Suspension Simulator</h2>
+            <p class="card__desc">A real-time, browser-based engineering simulator modelling a Quarter-Car two-DOF suspension system. Solves coupled differential equations using 4th-order Runge-Kutta integration, with live graphs, 6 road profiles, and fully adjustable vehicle parameters.</p>
+            <div class="proj-card__highlights">
+              <div class="proj-card__highlight"><i class="fa-solid fa-check-circle"></i> Real-time RK4 physics — 4 steps per frame at 60 fps</div>
+              <div class="proj-card__highlight"><i class="fa-solid fa-check-circle"></i> 6 road profiles: sine, pothole, bump, gravel, chirp sweep</div>
+              <div class="proj-card__highlight"><i class="fa-solid fa-check-circle"></i> Live scrolling graphs for displacement, velocity, acceleration &amp; forces</div>
+            </div>
+            <div class="card__footer">
+              <div class="tags"><span class="tag tag--success">Live</span><span class="tag tag--warning">Engineering</span></div>
+              <div style="display:flex;gap:var(--space-2);flex-wrap:wrap">
+                <a href="https://shyamkishorsah.com.np/assets/project/AutomobileSuspensionSimulator/index.html" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm magnetic">
+                  <i class="fa-solid fa-car"></i> Live Demo
+                </a>
+                <button class="btn btn--outline btn--sm" data-modal-open="modal-suspension">View Details &#x2192;</button>
               </div>
             </div>
           </div>
@@ -841,6 +885,116 @@
           <a href="https://shyamkishorsah.com.np/assets/project/GateVirtualCalculator/index.html"
              target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--lg magnetic">
             <i class="fa-solid fa-calculator"></i> Open Calculator
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Automobile Suspension Simulator -->
+  <div class="modal-backdrop" id="modal-suspension" role="dialog" aria-modal="true" aria-label="Automobile Suspension Simulator details">
+    <div class="modal">
+      <button class="modal__close" data-modal-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal__header">
+        <span class="eyebrow"><i class="fa-solid fa-car"></i> Engineering Simulation &middot; Pure HTML/CSS/JS</span>
+        <h2 style="font-size:var(--fs-2xl);font-weight:var(--fw-bold);margin-top:var(--space-2)">&#x1F697; Automobile Suspension Simulator</h2>
+        <p style="font-size:var(--fs-sm);color:var(--text-muted);margin-top:var(--space-2)">
+          Quarter-Car Two-DOF Model &nbsp;&middot;&nbsp; RK4 Numerical Integration &nbsp;&middot;&nbsp; Real-Time Physics
+        </p>
+      </div>
+      <div class="modal__body">
+
+        <div class="modal__section">
+          <h3 class="modal__section-title">&#x1F4CB; Overview</h3>
+          <p class="modal__text">
+            A real-time, browser-based engineering simulator that accurately models vehicle suspension dynamics using the <strong>Quarter-Car Two-DOF mathematical model</strong>. Every visual element — spring compression, wheel hop, body sway, graph values — is driven directly by numerical solutions of coupled ordinary differential equations, not hand-coded animations. Inspired by MATLAB Simulink, MSC Adams, and CarSim.
+          </p>
+        </div>
+
+        <div class="modal__section">
+          <h3 class="modal__section-title">&#x2699;&#xFE0F; Physics Engine</h3>
+          <div style="background:var(--bg-elevated);border-radius:var(--border-radius-sm);padding:var(--space-4);font-family:monospace;font-size:var(--fs-xs);color:var(--text-muted);line-height:1.9;border:1px solid var(--border-subtle)">
+            m&#x209B; &middot; ẍ&#x209B; = &minus;k&#x209B;(x&#x209B;&minus;x&#x1D64;) &minus; c&#x209B;(ẋ&#x209B;&minus;ẋ&#x1D64;) &nbsp;&nbsp;&nbsp; <span style="color:var(--color-accent)">&larr; Body (sprung mass)</span><br/>
+            m&#x1D64; &middot; ẍ&#x1D64; = +k&#x209B;(x&#x209B;&minus;x&#x1D64;) + c&#x209B;(ẋ&#x209B;&minus;ẋ&#x1D64;) &minus; k&#x209C;(x&#x1D64;&minus;y&#x1D63;) &nbsp;&nbsp;&nbsp; <span style="color:var(--color-accent)">&larr; Wheel (unsprung mass)</span><br/><br/>
+            Solved with <strong style="color:var(--text-primary)">4th-Order Runge-Kutta (RK4)</strong> &mdash; 4 steps per frame &times; 60 fps
+          </div>
+        </div>
+
+        <div class="modal__section">
+          <h3 class="modal__section-title">&#x2728; Key Features</h3>
+          <ul class="modal__list">
+            <li><strong>Real-Time RK4 Solver</strong> &mdash; 4 physics steps per animation frame, ~240 state updates per second</li>
+            <li><strong>Live Parameter Adjustment</strong> &mdash; change mass, spring stiffness, or damping mid-simulation; physics responds instantly</li>
+            <li><strong>6 Road Profiles</strong> &mdash; Flat, Sinusoidal, Pothole (Gaussian), Speed Bump (Haversine), Random/Gravel (ISO 8608), Frequency Sweep (Chirp)</li>
+            <li><strong>4 Real-Time Scrolling Graphs</strong> &mdash; Displacement, Velocity, Body Acceleration, Spring &amp; Damper Forces</li>
+            <li><strong>Live Metrics Panel</strong> &mdash; Body/wheel displacement, acceleration, spring force, damper force, road input</li>
+            <li><strong>System Properties</strong> &mdash; Damping ratio (ζ) and natural frequency (ω&#x2099;) computed live from slider values</li>
+            <li><strong>2D Animated Canvas</strong> &mdash; Coil spring, shock absorber, rotating wheel, force arrows all physics-driven</li>
+            <li><strong>Light / Dark Theme</strong> &mdash; Toggle persisted to localStorage</li>
+            <li><strong>Playback Speed Control</strong> &mdash; 0.1× to 4× realtime</li>
+          </ul>
+        </div>
+
+        <div class="modal__section">
+          <h3 class="modal__section-title">&#x1F6E3;&#xFE0F; Road Profiles</h3>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-3)">
+            <div style="background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:var(--border-radius-sm);padding:var(--space-3);text-align:center">
+              <p style="font-size:var(--fs-xs);font-weight:var(--fw-bold);color:var(--text-primary)">〰️ Sinusoidal</p>
+              <p style="font-size:var(--fs-2xs);color:var(--text-faint);margin-top:4px">A·sin(2πft)</p>
+            </div>
+            <div style="background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:var(--border-radius-sm);padding:var(--space-3);text-align:center">
+              <p style="font-size:var(--fs-xs);font-weight:var(--fw-bold);color:var(--text-primary)">🕳️ Pothole</p>
+              <p style="font-size:var(--fs-2xs);color:var(--text-faint);margin-top:4px">Gaussian dip</p>
+            </div>
+            <div style="background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:var(--border-radius-sm);padding:var(--space-3);text-align:center">
+              <p style="font-size:var(--fs-xs);font-weight:var(--fw-bold);color:var(--text-primary)">🚧 Speed Bump</p>
+              <p style="font-size:var(--fs-2xs);color:var(--text-faint);margin-top:4px">Haversine profile</p>
+            </div>
+            <div style="background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:var(--border-radius-sm);padding:var(--space-3);text-align:center">
+              <p style="font-size:var(--fs-xs);font-weight:var(--fw-bold);color:var(--text-primary)">🪨 Gravel</p>
+              <p style="font-size:var(--fs-2xs);color:var(--text-faint);margin-top:4px">ISO 8608 multi-harmonic</p>
+            </div>
+            <div style="background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:var(--border-radius-sm);padding:var(--space-3);text-align:center">
+              <p style="font-size:var(--fs-xs);font-weight:var(--fw-bold);color:var(--text-primary)">📡 Chirp Sweep</p>
+              <p style="font-size:var(--fs-2xs);color:var(--text-faint);margin-top:4px">0.1 → 10 Hz linear sweep</p>
+            </div>
+            <div style="background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:var(--border-radius-sm);padding:var(--space-3);text-align:center">
+              <p style="font-size:var(--fs-xs);font-weight:var(--fw-bold);color:var(--text-primary)">🟰 Flat Road</p>
+              <p style="font-size:var(--fs-2xs);color:var(--text-faint);margin-top:4px">Baseline / stability test</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal__section">
+          <h3 class="modal__section-title">&#x1F6E0;&#xFE0F; Tech Stack</h3>
+          <div class="tags">
+            <span class="tag tag--primary">HTML5</span>
+            <span class="tag tag--secondary">CSS3</span>
+            <span class="tag tag--accent">JavaScript ES6</span>
+            <span class="tag">Canvas 2D API</span>
+            <span class="tag">RK4 Integration</span>
+            <span class="tag">requestAnimationFrame</span>
+            <span class="tag">CSS Custom Properties</span>
+            <span class="tag">localStorage</span>
+          </div>
+        </div>
+
+        <div class="modal__section">
+          <h3 class="modal__section-title">&#x1F4C1; Architecture</h3>
+          <div style="background:var(--bg-elevated);border-radius:var(--border-radius-sm);padding:var(--space-4);font-size:var(--fs-xs);color:var(--text-muted);font-family:monospace;line-height:1.8;border:1px solid var(--border-subtle)">
+            physics.js &nbsp;&nbsp;&nbsp;&#x2192; ODE solver, RK4 engine, state management<br/>
+            roads.js &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#x2192; Road profile generators (pure functions)<br/>
+            renderer.js &nbsp;&nbsp;&#x2192; Canvas 2D animation (reads physics, draws only)<br/>
+            graphs.js &nbsp;&nbsp;&nbsp;&nbsp;&#x2192; Real-time scrolling plots, auto-scaling Y axis<br/>
+            app.js &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#x2192; Controller: RAF loop, DOM events, module wiring
+          </div>
+        </div>
+
+        <div style="display:flex;gap:var(--space-3);margin-top:var(--space-6);flex-wrap:wrap">
+          <a href="https://shyamkishorsah.com.np/assets/project/AutomobileSuspensionSimulator/index.html"
+             target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--lg magnetic">
+            <i class="fa-solid fa-car"></i> Open Simulator
           </a>
         </div>
 

@@ -241,28 +241,10 @@ class CustomCursor {
 
   /* ── Magnetic Pull Effect ──────────────────────────────── */
   initMagnetic() {
-    document.querySelectorAll('.magnetic, .btn--primary, .btn--gradient').forEach(el => {
-      el.addEventListener('mousemove', (e) => {
-        const rect   = el.getBoundingClientRect();
-        const cx     = rect.left + rect.width  / 2;
-        const cy     = rect.top  + rect.height / 2;
-        const dx     = e.clientX - cx;
-        const dy     = e.clientY - cy;
-        const dist   = Math.sqrt(dx * dx + dy * dy);
-        const maxPull = 18;
-        const pull   = Math.min(maxPull, maxPull * (1 - dist / 120));
-
-        el.style.transform = `translate(${(dx / dist) * pull}px, ${(dy / dist) * pull}px)`;
-      });
-
-      el.addEventListener('mouseleave', () => {
-        el.style.transform = '';
-        el.style.transition = 'transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1)';
-        setTimeout(() => { el.style.transition = ''; }, 500);
-      });
-    });
+    // Disabled: physically translating elements causes the button to move
+    // away from the cursor, firing mouseleave and creating a flicker loop.
+    // All hover feedback is handled purely by CSS (shadow, filter, background).
   }
-
   /* ── Init ──────────────────────────────────────────────── */
   init() {
     this.createElements();

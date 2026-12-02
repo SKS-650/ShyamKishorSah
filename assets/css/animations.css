@@ -216,7 +216,7 @@
 
 /* ── Hover Effects ───────────────────────────────────────── */
 .hover-lift  { transition: transform var(--duration-base) var(--ease-spring); }
-.hover-lift:hover { transform: translateY(-6px); }
+.hover-lift:hover { transform: scale(1.03); box-shadow: var(--shadow-md); }
 
 .hover-scale { transition: transform var(--duration-base) var(--ease-spring); }
 .hover-scale:hover { transform: scale(1.05); }
@@ -261,3 +261,23 @@
 .reveal-hidden--left  { transform: translateX(-40px); }
 .reveal-hidden--right { transform: translateX(40px); }
 .reveal-hidden--scale { transform: scale(0.9); }
+
+/* ── Card IntersectionObserver Reveal ───────────────────── */
+/* Cards start visible — only hidden when JS marks them pending */
+.card--reveal-pending {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+
+.card--revealed {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+
+/* Ensure cards with no JS class applied are always visible */
+.card:not(.card--reveal-pending) {
+  opacity: 1;
+  transform: none;
+}

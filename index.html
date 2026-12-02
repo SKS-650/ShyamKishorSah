@@ -1895,62 +1895,191 @@
 <!--  FOOTER                                             -->
 <!-- ════════════════════════════════════════════════════ -->
 <footer class="footer" role="contentinfo" aria-label="Site footer">
-  <div class="gradient-line" aria-hidden="true"></div>
-  <div class="container">
+
+  <!-- Ambient background glows -->
+  <div class="footer__bg" aria-hidden="true">
+    <div class="footer__bg-glow footer__bg-glow--a"></div>
+    <div class="footer__bg-glow footer__bg-glow--b"></div>
+    <div class="footer__bg-glow footer__bg-glow--c"></div>
+    <div class="footer__bg-grid"></div>
+  </div>
+
+  <!-- Top gradient separator -->
+  <div class="footer__separator" aria-hidden="true">
+    <div class="footer__separator-line"></div>
+    <div class="footer__separator-orb"></div>
+  </div>
+
+  <div class="container footer__container">
+
+    <!-- ── CTA Banner ─────────────────────────────────────── -->
+    <div class="footer__cta-banner">
+      <div class="footer__cta-banner-glow" aria-hidden="true"></div>
+      <div class="footer__cta-banner-content">
+        <div class="footer__cta-banner-label">
+          <span class="footer__cta-banner-dot"></span>
+          Open to Opportunities
+        </div>
+        <h2 class="footer__cta-banner-heading">Let's build something <span class="text-gradient">extraordinary</span> together.</h2>
+        <p class="footer__cta-banner-sub">From AI systems to full-stack apps — I turn ideas into polished products.</p>
+      </div>
+      <div class="footer__cta-banner-actions">
+        <a href="contact.html" class="btn btn--primary btn--lg footer__cta-btn">
+          <i class="fa-solid fa-paper-plane"></i> Get in Touch
+        </a>
+        <a href="assets/resume/resume.png" target="_blank" rel="noopener" class="btn btn--glass btn--lg footer__cta-btn">
+          <i class="fa-solid fa-file-arrow-down"></i> Resume
+        </a>
+      </div>
+    </div>
+
+    <!-- ── Main Grid ──────────────────────────────────────── -->
     <div class="footer__grid">
+
+      <!-- Brand column -->
       <div class="footer__brand">
-        <a href="index.html" class="navbar__logo" aria-label="Shyam home">
-          <div class="navbar__logo-mark"><img src="assets/images/icons/favicon-img.jpg" alt="Shyam" /></div>
-          <span class="navbar__logo-text">Shyam</span>
+        <a href="index.html" class="footer__logo" aria-label="Shyam home">
+          <div class="footer__logo-mark">
+            <img src="assets/images/icons/favicon-img.jpg" alt="Shyam" />
+            <div class="footer__logo-ring" aria-hidden="true"></div>
+          </div>
+          <div class="footer__logo-text-wrap">
+            <span class="footer__logo-name">Shyam</span>
+            <span class="footer__logo-role">AI · Full Stack</span>
+          </div>
         </a>
         <p class="footer__brand-desc">
-          Full Stack Developer &amp; AI/ML Enthusiast from Nepal. Final year BE Computer Engineering at NCIT, Pokhara University.
+          Building intelligent systems and beautiful products from Nepal. Final year BE Computer Engineering at NCIT, Pokhara University.
         </p>
+
+        <!-- Tech stack pills -->
+        <div class="footer__tech-pills" aria-label="Core technologies">
+          <span class="footer__tech-pill"><i class="fa-brands fa-python"></i> Python</span>
+          <span class="footer__tech-pill"><i class="fa-brands fa-js"></i> JS</span>
+          <span class="footer__tech-pill"><i class="fa-solid fa-brain"></i> AI/ML</span>
+          <span class="footer__tech-pill"><i class="fa-solid fa-eye"></i> CV</span>
+        </div>
+
+        <!-- Social links -->
         <div class="footer__social" aria-label="Social links">
-          <a href="https://github.com/SKS-650" target="_blank" rel="noopener" class="btn btn--social" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-          <a href="https://www.linkedin.com/in/shyamkishorsah789/" target="_blank" rel="noopener" class="btn btn--social" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-          <a href="https://www.youtube.com/@ShyamKishorSah789" target="_blank" rel="noopener" class="btn btn--social" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
-          <a href="https://www.instagram.com/shyamkishorsah789" target="_blank" rel="noopener" class="btn btn--social" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-          <a href="https://www.facebook.com/ShyamKishorSah650" target="_blank" rel="noopener" class="btn btn--social" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="https://github.com/SKS-650" target="_blank" rel="noopener" class="footer__social-btn" aria-label="GitHub">
+            <i class="fa-brands fa-github"></i>
+            <span class="footer__social-tooltip">GitHub</span>
+          </a>
+          <a href="https://www.linkedin.com/in/shyamkishorsah789/" target="_blank" rel="noopener" class="footer__social-btn footer__social-btn--linkedin" aria-label="LinkedIn">
+            <i class="fa-brands fa-linkedin-in"></i>
+            <span class="footer__social-tooltip">LinkedIn</span>
+          </a>
+          <a href="https://www.youtube.com/@ShyamKishorSah789" target="_blank" rel="noopener" class="footer__social-btn footer__social-btn--youtube" aria-label="YouTube">
+            <i class="fa-brands fa-youtube"></i>
+            <span class="footer__social-tooltip">YouTube</span>
+          </a>
+          <a href="https://www.instagram.com/shyamkishorsah789" target="_blank" rel="noopener" class="footer__social-btn footer__social-btn--instagram" aria-label="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+            <span class="footer__social-tooltip">Instagram</span>
+          </a>
+          <a href="https://www.facebook.com/ShyamKishorSah650" target="_blank" rel="noopener" class="footer__social-btn footer__social-btn--facebook" aria-label="Facebook">
+            <i class="fa-brands fa-facebook-f"></i>
+            <span class="footer__social-tooltip">Facebook</span>
+          </a>
         </div>
       </div>
+
+      <!-- Navigate column -->
       <div class="footer__col">
-        <h3 class="footer__col-title">Navigate</h3>
+        <h3 class="footer__col-title">
+          <span class="footer__col-title-icon"><i class="fa-solid fa-compass"></i></span>
+          Navigate
+        </h3>
         <ul class="footer__links" role="list">
-          <li><a href="index.html" class="footer__link"><i class="fa-solid fa-chevron-right fa-xs"></i>Home</a></li>
-          <li><a href="index.html#about" class="footer__link"><i class="fa-solid fa-chevron-right fa-xs"></i>About</a></li>
-          <li><a href="index.html#skills" class="footer__link"><i class="fa-solid fa-chevron-right fa-xs"></i>Skills</a></li>
-          <li><a href="projects.html" class="footer__link"><i class="fa-solid fa-chevron-right fa-xs"></i>Projects</a></li>
-          <li><a href="experience.html" class="footer__link"><i class="fa-solid fa-chevron-right fa-xs"></i>Experience</a></li>
-          <li><a href="gallery.html" class="footer__link"><i class="fa-solid fa-chevron-right fa-xs"></i>Gallery</a></li>
+          <li><a href="index.html"        class="footer__link"><span class="footer__link-arrow">→</span>Home</a></li>
+          <li><a href="index.html#about"  class="footer__link"><span class="footer__link-arrow">→</span>About</a></li>
+          <li><a href="index.html#skills" class="footer__link"><span class="footer__link-arrow">→</span>Skills</a></li>
+          <li><a href="projects.html"     class="footer__link"><span class="footer__link-arrow">→</span>Projects</a></li>
+          <li><a href="experience.html"   class="footer__link"><span class="footer__link-arrow">→</span>Experience</a></li>
+          <li><a href="gallery.html"      class="footer__link"><span class="footer__link-arrow">→</span>Gallery</a></li>
         </ul>
       </div>
+
+      <!-- Explore column -->
       <div class="footer__col">
-        <h3 class="footer__col-title">Explore</h3>
+        <h3 class="footer__col-title">
+          <span class="footer__col-title-icon"><i class="fa-solid fa-sparkles"></i></span>
+          Explore
+        </h3>
         <ul class="footer__links" role="list">
-          <li><a href="certificates.html" class="footer__link"><i class="fa-solid fa-chevron-right fa-xs"></i>Certificates</a></li>
-          <li><a href="contact.html" class="footer__link"><i class="fa-solid fa-chevron-right fa-xs"></i>Contact</a></li>
-          <li><a href="index.html#research" class="footer__link"><i class="fa-solid fa-chevron-right fa-xs"></i>Research</a></li>
-          <li><a href="index.html#blog" class="footer__link"><i class="fa-solid fa-chevron-right fa-xs"></i>Blog</a></li>
-          <li><a href="assets/resume/resume.png" target="_blank" rel="noopener" class="footer__link"><i class="fa-solid fa-file-pdf fa-xs"></i>Resume</a></li>
+          <li><a href="certificates.html" class="footer__link"><span class="footer__link-arrow">→</span>Certificates</a></li>
+          <li><a href="contact.html"      class="footer__link"><span class="footer__link-arrow">→</span>Contact</a></li>
+          <li><a href="notes.html"        class="footer__link"><span class="footer__link-arrow">→</span>Notes</a></li>
+          <li><a href="index.html#research" class="footer__link"><span class="footer__link-arrow">→</span>Research</a></li>
+          <li><a href="assets/resume/resume.png" target="_blank" rel="noopener" class="footer__link footer__link--highlight"><span class="footer__link-arrow">→</span>Resume <i class="fa-solid fa-arrow-up-right-from-square fa-2xs"></i></a></li>
         </ul>
       </div>
+
+      <!-- Contact column -->
       <div class="footer__col">
-        <h3 class="footer__col-title">&#x1F4E7; Contact</h3>
-        <ul class="footer__links" role="list">
-          <li><a href="mailto:shyamkishrsah@gmail.com" class="footer__link">&#x1F4E7;shyamkishrsah@gmail.com</a></li>
-          <li><span class="footer__link" style="cursor:default"><i class="fa-solid fa-location-dot fa-xs"></i>Balkumari, Lalitpur, Nepal</span></li>
-          <li><span class="footer__link" style="cursor:default"><i class="fa-solid fa-circle fa-xs" style="color:var(--color-success)"></i>Available for opportunities</span></li>
-          <li><span class="footer__link" style="cursor:default"><i class="fa-solid fa-university fa-xs"></i>NCIT, Pokhara University</span></li>
+        <h3 class="footer__col-title">
+          <span class="footer__col-title-icon"><i class="fa-solid fa-satellite-dish"></i></span>
+          Contact
+        </h3>
+        <ul class="footer__contact-list" role="list">
+          <li class="footer__contact-item">
+            <span class="footer__contact-icon footer__contact-icon--email"><i class="fa-solid fa-envelope"></i></span>
+            <div>
+              <span class="footer__contact-label">Email</span>
+              <a href="mailto:shyamkishrsah@gmail.com" class="footer__contact-value footer__contact-value--link">shyamkishrsah@gmail.com</a>
+            </div>
+          </li>
+          <li class="footer__contact-item">
+            <span class="footer__contact-icon footer__contact-icon--location"><i class="fa-solid fa-location-dot"></i></span>
+            <div>
+              <span class="footer__contact-label">Location</span>
+              <span class="footer__contact-value">Balkumari, Lalitpur, Nepal</span>
+            </div>
+          </li>
+          <li class="footer__contact-item">
+            <span class="footer__contact-icon footer__contact-icon--status"><i class="fa-solid fa-circle-dot"></i></span>
+            <div>
+              <span class="footer__contact-label">Status</span>
+              <span class="footer__contact-value footer__contact-value--available">
+                <span class="footer__status-pulse"></span>Available for work
+              </span>
+            </div>
+          </li>
+          <li class="footer__contact-item">
+            <span class="footer__contact-icon footer__contact-icon--edu"><i class="fa-solid fa-graduation-cap"></i></span>
+            <div>
+              <span class="footer__contact-label">Education</span>
+              <span class="footer__contact-value">NCIT, Pokhara University</span>
+            </div>
+          </li>
         </ul>
       </div>
     </div>
+
+    <!-- ── Bottom bar ──────────────────────────────────────── -->
     <div class="footer__bottom">
-      <p class="footer__copy">&copy; <span id="footer-year">2025</span> Shyam Kishor Sah. Crafted with <span style="color:var(--color-danger)">&#x1F4DA;</span> in Nepal</p>
-      <a href="#home" class="footer__back-top" aria-label="Back to top" title="Back to top">
-        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
-      </a>
+      <div class="footer__bottom-left">
+        <p class="footer__copy">
+          &copy; <span id="footer-year">2025</span> <strong>Shyam Kishor Sah</strong>. Crafted with <span class="footer__heart">♥</span> in Nepal.
+        </p>
+        <div class="footer__bottom-badges">
+          <span class="footer__bottom-badge"><i class="fa-brands fa-html5"></i> HTML5</span>
+          <span class="footer__bottom-badge"><i class="fa-brands fa-css3-alt"></i> CSS3</span>
+          <span class="footer__bottom-badge"><i class="fa-brands fa-js"></i> JS</span>
+        </div>
+      </div>
+      <div class="footer__bottom-right">
+        <span class="footer__bottom-uptime">
+          <span class="footer__status-pulse footer__status-pulse--sm"></span> All systems operational
+        </span>
+        <a href="#home" class="footer__back-top" aria-label="Back to top" title="Back to top">
+          <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+          <span class="footer__back-top-ring" aria-hidden="true"></span>
+        </a>
+      </div>
     </div>
+
   </div>
 </footer>
 

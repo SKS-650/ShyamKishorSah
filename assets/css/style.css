@@ -1018,7 +1018,6 @@ input, textarea, select {
   overflow: visible;
 }
 .footer__social-btn:hover {
-  transform: translateY(-4px) scale(1.1);
   color: #fff;
   box-shadow: var(--shadow-primary);
   background: var(--gradient-primary);
@@ -1278,7 +1277,6 @@ input, textarea, select {
   transition: opacity 0.3s;
 }
 .footer__back-top:hover {
-  transform: translateY(-5px);
   background: var(--gradient-primary);
   border-color: transparent;
   color: #fff;
@@ -1539,9 +1537,7 @@ hr {
 }
 
 /* ── Button active press depth ───────────────────────────── */
-.btn:active {
-  transform: translateY(1px) scale(0.98) !important;
-}
+
 
 /* ── Smooth page wrapper entrance ────────────────────────── */
 #page-wrapper {

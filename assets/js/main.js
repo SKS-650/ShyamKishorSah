@@ -468,3 +468,15 @@ window.addEventListener('load', () => {
   // Re-init tilt after images and fonts load
   setTimeout(initTilt, 400);
 });
+
+/* ── Safety Reveal: force any stuck card--reveal-pending visible ── */
+function safetyRevealCards() {
+  document.querySelectorAll('.card--reveal-pending, [data-aos]').forEach(el => {
+    el.classList.remove('card--reveal-pending');
+    el.classList.add('card--revealed', 'aos-animate');
+    el.style.opacity   = '1';
+    el.style.transform = 'none';
+  });
+}
+setTimeout(safetyRevealCards, 1500);
+setTimeout(safetyRevealCards, 3500);

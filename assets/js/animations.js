@@ -97,7 +97,7 @@ class AnimationSystem {
       const tl = this.gsap.timeline({
         scrollTrigger: {
           trigger: el,
-          start: 'top 85%',
+          start: 'top 92%',
           toggleActions: 'play none none none',
         }
       });
@@ -204,55 +204,123 @@ class AnimationSystem {
 
   /* ── Stagger Grids (cards, chips, tags) ─────────────────── */
   setupStaggerGrids() {
-    if (!this.ScrollTrigger) return;
+    // Strategy: use IntersectionObserver instead of GSAP from().
+    // GSAP from() immediately sets opacity:0 on ALL matching elements
+    // then relies on ScrollTrigger to restore them — if ScrollTrigger
+    // misfires the cards stay invisible forever.
+    // IntersectionObserver only animates elements as they enter the
+    // viewport, so elements already in view are never hidden.
 
-    const staggerGroups = [
-      { selector: '.grid-2 .card',   stagger: 0.10 },
-      { selector: '.grid-3 .card',   stagger: 0.08 },
-      { selector: '.grid-4 .card',   stagger: 0.06 },
-      { selector: '.grid-auto .card',stagger: 0.07 },
-      { selector: '.skill-chip',     stagger: 0.04 },
-      { selector: '.timeline-card',  stagger: 0.12 },
+    const cardSelectors = [
+      '.grid-2 > .card',
+      '.grid-3 > .card',
+      '.grid-4 > .card',
+      '.grid-auto > .card',
+      '.achievements__grid > .card',
+      '.services__grid > .card',
+      '.research__grid > .card',
+      '.coding-profiles__grid > .card',
+      '.cert-preview__grid > .card',
+      '.github__repos > .card',
     ];
 
-    staggerGroups.forEach(({ selector, stagger }) => {
-      const els = document.querySelectorAll(selector);
-      if (!els.length) return;
+    const allCards = new Set();
+    cardSelectors.forEach(sel => {
+      document.querySelectorAll(sel).forEach(el => allCards.add(el));
+    });
 
-      // Group by parent container
-      const parents = new Set([...els].map(el => el.parentElement));
-      parents.forEach(parent => {
-        const children = parent.querySelectorAll(selector.split(' ').pop());
-        if (!children.length) return;
+    if (!allCards.size) return;
 
-        this.gsap.from(children, {
+    // Add the hidden class ONLY to cards not yet in viewport
+    const viewH = window.innerHeight;
+    allCards.forEach(card => {
+      const rect = card.getBoundingClientRect();
+      // If already fully in viewport on load — show immediately
+      if (rect.top < viewH && rect.bottom > 0) {
+        card.classList.add('card--revealed');
+      } else {
+        card.classList.add('card--reveal-pending');
+      }
+    });
+
+    // Observe pending cards
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          const card = entry.target;
+          // Small stagger based on sibling index
+          const siblings = Array.from(card.parentElement.children);
+          const idx = siblings.indexOf(card);
+          const delay = Math.min(idx * 70, 350); // max 350ms stagger
+          setTimeout(() => {
+            card.classList.remove('card--reveal-pending');
+            card.classList.add('card--revealed');
+          }, delay);
+          observer.unobserve(card);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    allCards.forEach(card => {
+      if (card.classList.contains('card--reveal-pending')) {
+        observer.observe(card);
+      }
+    });
+
+    // Hard fallback: after 3s reveal everything regardless
+    setTimeout(() => {
+      allCards.forEach(card => {
+        card.classList.remove('card--reveal-pending');
+        card.classList.add('card--revealed');
+      });
+    }, 3000);
+
+    // Also animate skill chips with GSAP if available (they are small
+    // and always below fold so safe to use from())
+    if (this.ScrollTrigger) {
+      const chipGroups = new Set(
+        [...document.querySelectorAll('.skill-chip')].map(c => c.parentElement)
+      );
+      chipGroups.forEach(parent => {
+        const chips = parent.querySelectorAll('.skill-chip');
+        if (!chips.length) return;
+        this.gsap.from(chips, {
           opacity: 0,
-          y: 32,
-          duration: 0.6,
-          stagger,
-          ease: 'power3.out',
+          y: 16,
+          duration: 0.4,
+          stagger: 0.03,
+          ease: 'power2.out',
           scrollTrigger: {
             trigger: parent,
-            start: 'top 85%',
+            start: 'top 90%',
             toggleActions: 'play none none none',
           }
         });
       });
-    });
+    }
   }
-
   /* ── AOS Init ──────────────────────────────────────────── */
   initAOS() {
     if (typeof AOS === 'undefined') return;
 
     AOS.init({
-      duration:   700,
-      easing:     'ease-out-cubic',
-      once:       true,
-      offset:     60,
-      delay:      0,
+      duration:        650,
+      easing:          'ease-out-cubic',
+      once:            true,
+      offset:          20,          // trigger much earlier (was 60)
+      delay:           0,
       anchorPlacement: 'top-bottom',
+      startEvent:      'DOMContentLoaded',
     });
+
+    // Refresh AOS after a short delay to catch elements that
+    // were already in the viewport on first paint
+    setTimeout(() => {
+      if (typeof AOS !== 'undefined') AOS.refresh();
+    }, 400);
+    setTimeout(() => {
+      if (typeof AOS !== 'undefined') AOS.refresh();
+    }, 1200);
 
     this.aosReady = true;
   }

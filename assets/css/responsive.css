@@ -36,6 +36,11 @@
     display: flex;
   }
 
+  /* Music toggle on sub-pages */
+  .navbar__actions .btn--ghost:not([data-theme-toggle]):not(.navbar__hamburger) {
+    display: inline-flex;
+  }
+
   /* Grids */
   .grid-3 {
     grid-template-columns: repeat(2, 1fr);

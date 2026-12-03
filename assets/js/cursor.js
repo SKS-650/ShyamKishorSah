@@ -24,20 +24,25 @@ class CustomCursor {
 
   /* ── Build DOM ─────────────────────────────────────────── */
   createElements() {
-    // Main dot cursor
-    this.cursor = document.createElement('div');
-    this.cursor.id = 'cursor';
+    // Reuse existing elements if already in HTML, otherwise create them
+    this.cursor = document.getElementById('cursor');
+    if (!this.cursor) {
+      this.cursor = document.createElement('div');
+      this.cursor.id = 'cursor';
+      document.body.appendChild(this.cursor);
+    }
     this.cursor.setAttribute('aria-hidden', 'true');
     this.cursor.innerHTML = `<div class="cursor__dot"></div>`;
 
     // Larger trailing ring
-    this.follower = document.createElement('div');
-    this.follower.id = 'cursor-follower';
+    this.follower = document.getElementById('cursor-follower');
+    if (!this.follower) {
+      this.follower = document.createElement('div');
+      this.follower.id = 'cursor-follower';
+      document.body.appendChild(this.follower);
+    }
     this.follower.setAttribute('aria-hidden', 'true');
     this.follower.innerHTML = `<div class="cursor__ring"></div>`;
-
-    document.body.appendChild(this.cursor);
-    document.body.appendChild(this.follower);
 
     this.injectStyles();
   }

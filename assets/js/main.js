@@ -444,6 +444,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initGalleryLightbox();
   initModals();
   initPreloader(); // start preloader timeout on DOM ready
+  initTypedHero();
 });
 
 /* ── Utility: debounce ────────────────────────────────────── */
@@ -463,6 +464,70 @@ window.throttle = (fn, limit = 100) => {
     if (now - last >= limit) { last = now; fn(...args); }
   };
 };
+
+/* ── Hero Typed Text ──────────────────────────────────────── */
+function initTypedHero() {
+  const el = document.getElementById('hero-typed');
+  if (!el) return;
+
+  // Use Typed.js if available (loaded via CDN in index.html)
+  if (typeof Typed !== 'undefined') {
+    new Typed('#hero-typed', {
+      strings: [
+        'Full Stack Developer',
+        'AI / ML Engineer',
+        'Computer Vision Enthusiast',
+        'Robotics Explorer',
+        'Deep Learning Developer',
+        'Problem Solver',
+        'Open Source Contributor',
+      ],
+      typeSpeed:    55,
+      backSpeed:    30,
+      backDelay:    1800,
+      startDelay:   600,
+      loop:         true,
+      showCursor:   true,
+      cursorChar:   '|',
+      smartBackspace: true,
+    });
+    return;
+  }
+
+  // Fallback: manual typewriter if Typed.js not loaded
+  const phrases = [
+    'Full Stack Developer',
+    'AI / ML Engineer',
+    'Computer Vision Enthusiast',
+    'Robotics Explorer',
+    'Problem Solver',
+    'Open Source Contributor',
+  ];
+
+  let phraseIdx = 0, charIdx = 0, deleting = false;
+
+  function tick() {
+    const phrase = phrases[phraseIdx];
+    if (!deleting) {
+      el.textContent = phrase.slice(0, ++charIdx);
+      if (charIdx === phrase.length) {
+        deleting = true;
+        setTimeout(tick, 1800);
+        return;
+      }
+      setTimeout(tick, 55);
+    } else {
+      el.textContent = phrase.slice(0, --charIdx);
+      if (charIdx === 0) {
+        deleting = false;
+        phraseIdx = (phraseIdx + 1) % phrases.length;
+      }
+      setTimeout(tick, deleting ? 30 : 55);
+    }
+  }
+
+  setTimeout(tick, 600);
+}
 
 window.addEventListener('load', () => {
   // Re-init tilt after images and fonts load

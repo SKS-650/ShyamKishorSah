@@ -1,4 +1,4 @@
-/* ============================================================
+﻿/* ============================================================
    COMPONENTS — Reusable UI Design System
    Portfolio | AI Engineer & Full Stack Developer
    ============================================================ */
@@ -445,7 +445,17 @@
 .badge--primary   { background: var(--gradient-primary);  color: #fff; }
 .badge--secondary { background: var(--gradient-accent);   color: #fff; }
 .badge--outline   { border: 1px solid var(--border-primary); color: var(--color-primary-light); background: transparent; }
-.badge--glow      { background: var(--gradient-primary); color: #fff; box-shadow: var(--shadow-primary); }
+.badge--glow {
+  background: rgba(37,99,235,0.15);
+  border: 1px solid rgba(37,99,235,0.4);
+  color: var(--color-primary-light);
+  box-shadow: 0 0 10px rgba(37,99,235,0.3);
+}
+.badge--ai {
+  background: rgba(124,58,237,0.15);
+  border: 1px solid rgba(124,58,237,0.4);
+  color: var(--color-secondary-light);
+}
 
 /* Status Dot */
 .status-dot {
@@ -465,6 +475,17 @@
   background: var(--color-success);
   box-shadow: 0 0 8px var(--color-success);
   animation: pulse 2s ease-in-out infinite;
+}
+
+/* Standalone status dot element (use <span class="status-dot--dot"> or similar) */
+.status-dot--dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--color-success);
+  box-shadow: 0 0 8px var(--color-success);
+  animation: pulse 2s ease-in-out infinite;
+  display: inline-block;
+  flex-shrink: 0;
 }
 
 /* ── TAG GROUP ───────────────────────────────────────────── */
@@ -519,14 +540,29 @@
   align-items: center;
   gap: var(--space-2);
   font-size: var(--fs-xs);
-  font-weight: var(--fw-bold);
+  font-weight: var(--fw-semibold);
   letter-spacing: var(--ls-widest);
   text-transform: uppercase;
   color: var(--color-accent);
   padding: var(--space-2) var(--space-4);
-  background: rgba(6,182,212,0.08);
-  border: 1px solid rgba(6,182,212,0.2);
+  background: rgba(6, 182, 212, 0.10);
+  border: 1px solid rgba(6, 182, 212, 0.25);
   border-radius: var(--border-radius-full);
+}
+
+/* ── animate-wave ────────────────────────────────────────── */
+.animate-wave {
+  display: inline-block;
+  animation: wave 2.5s ease-in-out infinite;
+  transform-origin: 70% 70%;
+}
+@keyframes wave {
+  0%, 100% { transform: rotate(0deg); }
+  15%  { transform: rotate(14deg); }
+  30%  { transform: rotate(-8deg); }
+  45%  { transform: rotate(14deg); }
+  60%  { transform: rotate(-4deg); }
+  75%  { transform: rotate(10deg); }
 }
 
 /* ── INPUTS & FORM ELEMENTS ──────────────────────────────── */
@@ -1091,4 +1127,14 @@ select:focus-visible {
     transition: opacity 0.2s ease !important;
     transform: none !important;
   }
+}
+
+/* ── Hover Lift ──────────────────────────────────────────── */
+.hover-lift {
+  transition: transform var(--duration-base) var(--ease-spring),
+              box-shadow var(--duration-base) var(--ease-out);
+}
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
 }

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
@@ -9,9 +9,9 @@
   <meta name="keywords" content="Shyam Kishor Sah, Full Stack Developer, AI ML Enthusiast, Computer Vision, Robotics, Nepal, NCIT, Portfolio" />
   <meta name="author" content="Shyam Kishor Sah" />
   <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://yourportfolio.com/" />
+  <link rel="canonical" href="https://shyamkishorsah.com.np/" />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://yourportfolio.com/" />
+  <meta property="og:url" content="https://shyamkishorsah.com.np/" />
   <meta property="og:title" content="Shyam Kishor Sah | Full Stack Developer & AI/ML Enthusiast" />
   <meta property="og:description" content="Building intelligent systems and beautiful products from Nepal." />
   <meta property="og:image" content="assets/images/profile/og-image.svg" />
@@ -77,7 +77,7 @@
 </div>
 <div class="light-rays" aria-hidden="true"></div>
 <div class="bg-noise" aria-hidden="true"></div>
-
+<div id="cursor" aria-hidden="true"></div><div id="cursor-follower" aria-hidden="true"></div>
 <!-- NAVBAR -->
 <header class="navbar" role="banner">
   <div class="navbar__inner">
@@ -152,7 +152,7 @@
 
         <div class="hero__typed-wrap" aria-live="polite">
           <span class="hero__typed-prefix">I am a </span>
-          <span id="hero-typed" class="text-gradient"></span>
+          <span id="hero-typed"></span>
         </div>
 
         <p class="hero__desc">
@@ -303,8 +303,24 @@
     .hero__content { display: flex; flex-direction: column; gap: var(--space-5); }
     .hero__heading { font-size: var(--fs-6xl); font-weight: var(--fw-black); line-height: 1.05; letter-spacing: var(--ls-tight); }
     .hero__heading-line { display: block; }
-    .hero__typed-wrap { font-size: var(--fs-2xl); font-weight: var(--fw-semibold); font-family: var(--font-heading); min-height: 1.4em; }
-    .hero__typed-prefix { color: var(--text-muted); }
+    .hero__typed-wrap { font-size: var(--fs-2xl); font-weight: var(--fw-semibold); font-family: var(--font-heading); min-height: 1.4em; display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.3em; }
+    .hero__typed-prefix { color: var(--text-muted); white-space: nowrap; }
+    /* Typed.js injects a .typed-cursor span — keep it visible and styled */
+    .typed-cursor {
+      color: var(--color-primary-light);
+      -webkit-text-fill-color: var(--color-primary-light);
+      animation: typedBlink 0.75s step-end infinite;
+      font-weight: 300;
+    }
+    @keyframes typedBlink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+    /* The gradient span must not clip the cursor sibling */
+    #hero-typed {
+      background: var(--gradient-text-vivid);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline;
+    }
     .hero__desc { font-size: var(--fs-lg); color: var(--text-muted); max-width: 52ch; line-height: var(--lh-relaxed); }
     .hero__desc strong { color: var(--color-primary-light); font-weight: var(--fw-semibold); }
     .hero__cta    { display: flex; gap: var(--space-3); flex-wrap: wrap; }
@@ -704,7 +720,7 @@
           <div class="about__info-item"><i class="fa-solid fa-code"></i><span>Python · Java · JavaScript · C · C++ · Dart</span></div>
           <div class="about__info-item"><i class="fa-solid fa-globe"></i><span>Building impactful AI solutions for real-world problems</span></div>
           <div class="about__info-item"><i class="fa-solid fa-envelope"></i>
-            <a href="mailto:shyamkishrsah@gmail.com" style="color:var(--color-primary-light)">shyamkishrsah@gmail.com</a>
+            <a href="mailto:shyamkishorsah@gmail.com" style="color:var(--color-primary-light)">shyamkishorsah@gmail.com</a>
           </div>
         </div>
 
@@ -1176,6 +1192,78 @@
           </div>
         </div>
       </div>
+
+      <!-- Project 6: Automobile Suspension Simulation -->
+      <div class="card card--project proj-card" data-aos="fade-up" data-aos-delay="400" data-tilt>
+        <div class="card__image-wrap">
+          <img src="assets/images/projects/automobile-suspension.svg"
+               alt="Automobile Suspension System Simulation"
+               loading="lazy"
+               onerror="this.parentElement.innerHTML='<div class=\'proj-img-ph\'><span>&#x1F697;</span><p>Automobile Suspension Simulation</p></div>'" />
+          <div class="card__image-overlay">
+            <a href="projects.html" class="btn btn--primary btn--sm" data-transition>
+              <i class="fa-solid fa-eye"></i> View
+            </a>
+            <a href="https://github.com/SKS-650" target="_blank" rel="noopener" class="btn btn--ghost btn--sm" aria-label="View on GitHub">
+              <i class="fa-brands fa-github"></i>
+            </a>
+          </div>
+          <span class="proj-card__category-badge">&#x1F697; Simulation</span>
+        </div>
+        <div class="card__body">
+          <div class="tags">
+            <span class="tag tag--primary">Python</span>
+            <span class="tag tag--secondary">NumPy</span>
+            <span class="tag tag--accent">Matplotlib</span>
+            <span class="tag">Physics</span>
+            <span class="tag">ODE</span>
+          </div>
+          <h3 class="card__title">Automobile Suspension System Simulation</h3>
+          <p class="card__desc">Physics-based simulation of an automobile suspension system using Python. Models a quarter-car suspension dynamics with ODE solvers, visualizes displacement and velocity over time for bump response analysis.</p>
+          <div class="card__footer">
+            <div class="proj-card__meta">
+              <i class="fa-solid fa-calendar fa-xs"></i><span>2024</span>
+            </div>
+            <a href="projects.html" class="btn btn--outline btn--sm" data-transition>Details &#x2192;</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 7: Gate Virtual Calculator -->
+      <div class="card card--project proj-card" data-aos="fade-up" data-aos-delay="480" data-tilt>
+        <div class="card__image-wrap">
+          <img src="assets/images/projects/gate-calculator.svg"
+               alt="Gate Virtual Calculator"
+               loading="lazy"
+               onerror="this.parentElement.innerHTML='<div class=\'proj-img-ph\'><span>&#x1F9EE;</span><p>Gate Virtual Calculator</p></div>'" />
+          <div class="card__image-overlay">
+            <a href="projects.html" class="btn btn--primary btn--sm" data-transition>
+              <i class="fa-solid fa-eye"></i> View
+            </a>
+            <a href="https://github.com/SKS-650" target="_blank" rel="noopener" class="btn btn--ghost btn--sm" aria-label="View on GitHub">
+              <i class="fa-brands fa-github"></i>
+            </a>
+          </div>
+          <span class="proj-card__category-badge">&#x1F9EE; Tools</span>
+        </div>
+        <div class="card__body">
+          <div class="tags">
+            <span class="tag tag--primary">Python</span>
+            <span class="tag tag--secondary">Tkinter</span>
+            <span class="tag tag--accent">GUI</span>
+            <span class="tag">Logic Gates</span>
+          </div>
+          <h3 class="card__title">Gate Virtual Calculator</h3>
+          <p class="card__desc">A virtual calculator application that simulates digital logic gates (AND, OR, NOT, NAND, NOR, XOR, XNOR). Built with Python and Tkinter for intuitive Boolean expression evaluation and circuit education.</p>
+          <div class="card__footer">
+            <div class="proj-card__meta">
+              <i class="fa-solid fa-calendar fa-xs"></i><span>2024</span>
+            </div>
+            <a href="projects.html" class="btn btn--outline btn--sm" data-transition>Details &#x2192;</a>
+          </div>
+        </div>
+      </div>
+
     </div>
 
     <div style="text-align:center;margin-top:var(--space-12)" data-aos="fade-up">
@@ -1186,12 +1274,13 @@
   </div>
 
   <style>
-    .projects-preview__grid { display: grid; grid-template-columns: repeat(2,1fr); gap: var(--space-8); }
+    .projects-preview__grid { display: grid; grid-template-columns: repeat(3,1fr); gap: var(--space-6); }
     .proj-card__category-badge { position:absolute; top:var(--space-3); left:var(--space-3); padding:4px 12px; font-size:var(--fs-2xs); font-weight:var(--fw-bold); border-radius:var(--border-radius-full); background:var(--glass-bg-strong); backdrop-filter:var(--glass-blur); border:1px solid var(--glass-border); color:var(--text-primary); letter-spacing:var(--ls-wide); }
-    .proj-card__img-placeholder { width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:var(--space-3); background:var(--bg-elevated); font-size:var(--fs-xs); color:var(--text-faint); font-weight:var(--fw-medium); }
-    .proj-card__img-placeholder span:first-child { font-size:3rem; }
+    .proj-card__img-placeholder, .proj-img-ph { width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:var(--space-3); background:var(--bg-elevated); font-size:var(--fs-xs); color:var(--text-faint); font-weight:var(--fw-medium); }
+    .proj-card__img-placeholder span:first-child, .proj-img-ph span:first-child { font-size:3rem; }
     .proj-card__meta { display:flex; align-items:center; gap:var(--space-2); font-size:var(--fs-xs); color:var(--text-faint); }
-    @media(max-width:768px) { .projects-preview__grid { grid-template-columns:1fr; } }
+    @media(max-width:1024px) { .projects-preview__grid { grid-template-columns: repeat(2,1fr); } }
+    @media(max-width:640px) { .projects-preview__grid { grid-template-columns:1fr; } }
   </style>
 </section>
 
@@ -1303,7 +1392,7 @@
       <div class="card card--glass achieve-card" data-aos="fade-up" data-aos-delay="160" data-tilt>
         <div class="achieve-card__icon">&#x1F4DC;</div>
         <h3 class="achieve-card__title">12+ Verified Certifications</h3>
-        <p class="achieve-card__desc">Credentials from Coursera, DeepLearning.AI, Kaggle, Udemy and Google spanning AI, Deep Learning, Cloud, Web, and Flutter development.</p>
+        <p class="achieve-card__desc">Academic GPA awards, Django &amp; Git certifications from Udemy &amp; Simplilearn, Hardware Fellowships, National AI Hackathon, TEDx, Elocution award, and Full Municipality Scholarship.</p>
         <div class="achieve-card__meta"><span class="tag tag--accent">Verified</span></div>
       </div>
       <div class="card card--glass achieve-card" data-aos="fade-up" data-aos-delay="0" data-tilt>
@@ -1581,47 +1670,86 @@
     <div class="section__header" data-aos="fade-up">
       <span class="eyebrow"><i class="fa-solid fa-award" aria-hidden="true"></i> Credentials</span>
       <h2 class="section__title">&#x1F4DC; Certifications &amp; <span class="text-gradient">Learning</span></h2>
-      <p class="section__subtitle">Verified credentials across AI, ML, Cloud, Web, and more from top platforms worldwide.</p>
+      <p class="section__subtitle">12 verified credentials — academic excellence, web development, hardware, competitions, and community recognition.</p>
       <div class="divider"></div>
     </div>
 
-    <div class="grid-auto cert-preview__grid" data-aos="fade-up" data-aos-delay="100">
+    <div class="cert-preview__grid" data-aos="fade-up" data-aos-delay="100">
+
+      <!-- Academic Excellence — 3 GPA certificates -->
       <div class="card card--glass cert-preview-card" data-tilt>
-        <div class="cert-preview-card__icon" style="background:linear-gradient(135deg,rgba(37,99,235,0.2),rgba(124,58,237,0.1))">&#x1F916;</div>
-        <h3 class="cert-preview-card__title">AI &amp; Machine Learning</h3>
-        <p class="cert-preview-card__count text-gradient">5+ Certificates</p>
-        <p class="cert-preview-card__platforms">Coursera · DeepLearning.AI · Kaggle</p>
+        <div class="cert-preview-card__icon" style="background:linear-gradient(135deg,rgba(37,99,235,0.22),rgba(124,58,237,0.12))">&#x1F393;</div>
+        <h3 class="cert-preview-card__title">Academic Excellence</h3>
+        <p class="cert-preview-card__count text-gradient">3 Certificates</p>
+        <div class="cert-preview-card__list">
+          <span class="cert-preview-card__item"><i class="fa-solid fa-star fa-xs"></i> 4.0 GPA — 4th Semester</span>
+          <span class="cert-preview-card__item"><i class="fa-solid fa-star fa-xs"></i> 3.95 GPA — 2nd Semester</span>
+          <span class="cert-preview-card__item"><i class="fa-solid fa-star fa-xs"></i> 3.87 GPA — 1st Semester</span>
+        </div>
+        <p class="cert-preview-card__platforms">NCIT · Pokhara University</p>
       </div>
+
+      <!-- Web Development — Django + Git -->
       <div class="card card--glass cert-preview-card" data-tilt>
-        <div class="cert-preview-card__icon" style="background:linear-gradient(135deg,rgba(6,182,212,0.2),rgba(37,99,235,0.1))">&#x1F30A;</div>
-        <h3 class="cert-preview-card__title">Deep Learning</h3>
-        <p class="cert-preview-card__count text-gradient">3+ Certificates</p>
-        <p class="cert-preview-card__platforms">DeepLearning.AI · Fast.ai</p>
-      </div>
-      <div class="card card--glass cert-preview-card" data-tilt>
-        <div class="cert-preview-card__icon" style="background:linear-gradient(135deg,rgba(16,185,129,0.2),rgba(6,182,212,0.1))">&#x1F310;</div>
+        <div class="cert-preview-card__icon" style="background:linear-gradient(135deg,rgba(16,185,129,0.22),rgba(6,182,212,0.12))">&#x1F310;</div>
         <h3 class="cert-preview-card__title">Web Development</h3>
-        <p class="cert-preview-card__count text-gradient">3+ Certificates</p>
-        <p class="cert-preview-card__platforms">Udemy · freeCodeCamp</p>
+        <p class="cert-preview-card__count text-gradient">2 Certificates</p>
+        <div class="cert-preview-card__list">
+          <span class="cert-preview-card__item"><i class="fa-brands fa-python fa-xs"></i> Django Web Development</span>
+          <span class="cert-preview-card__item"><i class="fa-brands fa-git-alt fa-xs"></i> Git &amp; GitHub</span>
+        </div>
+        <p class="cert-preview-card__platforms">Udemy · Simplilearn</p>
       </div>
+
+      <!-- Hardware Fellowship — 2 -->
       <div class="card card--glass cert-preview-card" data-tilt>
-        <div class="cert-preview-card__icon" style="background:linear-gradient(135deg,rgba(245,158,11,0.2),rgba(239,68,68,0.1))">&#x1F52D;</div>
-        <h3 class="cert-preview-card__title">Cloud &amp; DevOps</h3>
-        <p class="cert-preview-card__count text-gradient">2+ Certificates</p>
-        <p class="cert-preview-card__platforms">Google · AWS · Azure</p>
+        <div class="cert-preview-card__icon" style="background:linear-gradient(135deg,rgba(245,158,11,0.22),rgba(239,68,68,0.12))">&#x1F527;</div>
+        <h3 class="cert-preview-card__title">Hardware Fellowship</h3>
+        <p class="cert-preview-card__count text-gradient">2 Certificates</p>
+        <div class="cert-preview-card__list">
+          <span class="cert-preview-card__item"><i class="fa-solid fa-microchip fa-xs"></i> Hardware Fellowship — NCIT</span>
+          <span class="cert-preview-card__item"><i class="fa-solid fa-microchip fa-xs"></i> Hardware Fellowship — Pulchowk</span>
+        </div>
+        <p class="cert-preview-card__platforms">NCIT · Pulchowk Campus</p>
       </div>
+
+      <!-- Competition & Events — Hackathon + TEDx + Elocution -->
       <div class="card card--glass cert-preview-card" data-tilt>
-        <div class="cert-preview-card__icon" style="background:linear-gradient(135deg,rgba(124,58,237,0.2),rgba(37,99,235,0.1))">&#x1F4F1;</div>
-        <h3 class="cert-preview-card__title">Flutter &amp; Mobile</h3>
-        <p class="cert-preview-card__count text-gradient">2+ Certificates</p>
-        <p class="cert-preview-card__platforms">Udemy · Google</p>
+        <div class="cert-preview-card__icon" style="background:linear-gradient(135deg,rgba(124,58,237,0.22),rgba(37,99,235,0.12))">&#x1F3C6;</div>
+        <h3 class="cert-preview-card__title">Events &amp; Competitions</h3>
+        <p class="cert-preview-card__count text-gradient">3 Certificates</p>
+        <div class="cert-preview-card__list">
+          <span class="cert-preview-card__item"><i class="fa-solid fa-robot fa-xs"></i> National AI Hackathon 2026</span>
+          <span class="cert-preview-card__item"><i class="fa-solid fa-microphone fa-xs"></i> TEDx NCIT</span>
+          <span class="cert-preview-card__item"><i class="fa-solid fa-trophy fa-xs"></i> 3rd Position — Elocution</span>
+        </div>
+        <p class="cert-preview-card__platforms">National Level · NCIT</p>
       </div>
+
+      <!-- Scholarship & Recognition -->
       <div class="card card--glass cert-preview-card" data-tilt>
-        <div class="cert-preview-card__icon" style="background:linear-gradient(135deg,rgba(239,68,68,0.2),rgba(124,58,237,0.1))">&#x1F4CC;</div>
-        <h3 class="cert-preview-card__title">Cybersecurity</h3>
-        <p class="cert-preview-card__count text-gradient">1+ Certificate</p>
-        <p class="cert-preview-card__platforms">Cisco · Google</p>
+        <div class="cert-preview-card__icon" style="background:linear-gradient(135deg,rgba(16,185,129,0.22),rgba(37,99,235,0.12))">&#x1F4DC;</div>
+        <h3 class="cert-preview-card__title">Scholarship &amp; Recognition</h3>
+        <p class="cert-preview-card__count text-gradient">1 Certificate</p>
+        <div class="cert-preview-card__list">
+          <span class="cert-preview-card__item"><i class="fa-solid fa-medal fa-xs"></i> Samman Patra — Full Scholarship</span>
+          <span class="cert-preview-card__item" style="color:var(--text-faint);font-style:italic">BE Computer Engineering</span>
+        </div>
+        <p class="cert-preview-card__platforms">Municipality · Nepal</p>
       </div>
+
+      <!-- Skills — Typing -->
+      <div class="card card--glass cert-preview-card" data-tilt>
+        <div class="cert-preview-card__icon" style="background:linear-gradient(135deg,rgba(6,182,212,0.22),rgba(124,58,237,0.12))">&#x2328;&#xFE0F;</div>
+        <h3 class="cert-preview-card__title">Skills Certification</h3>
+        <p class="cert-preview-card__count text-gradient">1 Certificate</p>
+        <div class="cert-preview-card__list">
+          <span class="cert-preview-card__item"><i class="fa-solid fa-keyboard fa-xs"></i> 52 WPM Typing Speed</span>
+          <span class="cert-preview-card__item" style="color:var(--text-faint);font-style:italic">Verified typing proficiency</span>
+        </div>
+        <p class="cert-preview-card__platforms">Typing Certification</p>
+      </div>
+
     </div>
 
     <div style="text-align:center;margin-top:var(--space-12)" data-aos="fade-up">
@@ -1631,11 +1759,17 @@
     </div>
   </div>
   <style>
+    .cert-preview__grid { display:grid; grid-template-columns:repeat(3,1fr); gap:var(--space-6); }
     .cert-preview-card { display:flex; flex-direction:column; align-items:center; gap:var(--space-3); padding:var(--space-6); text-align:center; }
-    .cert-preview-card__icon { width:56px; height:56px; border-radius:var(--border-radius-md); display:flex; align-items:center; justify-content:center; font-size:1.8rem; }
+    .cert-preview-card__icon { width:56px; height:56px; border-radius:var(--border-radius-md); display:flex; align-items:center; justify-content:center; font-size:1.8rem; flex-shrink:0; }
     .cert-preview-card__title { font-size:var(--fs-sm); font-weight:var(--fw-semibold); color:var(--text-primary); }
     .cert-preview-card__count { font-family:var(--font-heading); font-size:var(--fs-xl); font-weight:var(--fw-black); }
-    .cert-preview-card__platforms { font-size:var(--fs-2xs); color:var(--text-faint); }
+    .cert-preview-card__list { display:flex; flex-direction:column; gap:5px; width:100%; text-align:left; margin-top:var(--space-1); }
+    .cert-preview-card__item { font-size:var(--fs-2xs); color:var(--text-muted); display:flex; align-items:center; gap:5px; }
+    .cert-preview-card__item i { color:var(--color-primary); flex-shrink:0; }
+    .cert-preview-card__platforms { font-size:var(--fs-2xs); color:var(--text-faint); margin-top:auto; padding-top:var(--space-2); border-top:1px solid var(--border-subtle); width:100%; text-align:center; }
+    @media(max-width:1024px) { .cert-preview__grid { grid-template-columns:repeat(2,1fr); } }
+    @media(max-width:640px)  { .cert-preview__grid { grid-template-columns:1fr; } }
   </style>
 </section>
 
@@ -1751,7 +1885,7 @@
       </details>
       <details class="faq__item card card--glass">
         <summary class="faq__question"><span>&#x1F4E7; How can I contact you?</span><i class="fa-solid fa-chevron-down faq__chevron"></i></summary>
-        <p class="faq__answer">The best way to reach me is via email at <a href="mailto:shyamkishrsah@gmail.com" style="color:var(--color-primary-light)">shyamkishrsah@gmail.com</a>. You can also connect on LinkedIn or GitHub. I typically respond within 24 hours.</p>
+        <p class="faq__answer">The best way to reach me is via email at <a href="mailto:shyamkishorsah@gmail.com" style="color:var(--color-primary-light)">shyamkishorsah@gmail.com</a>. You can also connect on LinkedIn or GitHub. I typically respond within 24 hours.</p>
       </details>
     </div>
   </div>
@@ -1798,7 +1932,7 @@
         <a href="https://www.youtube.com/@ShyamKishorSah789" target="_blank" rel="noopener" class="btn btn--social" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
         <a href="https://www.instagram.com/shyamkishorsah789" target="_blank" rel="noopener" class="btn btn--social" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
         <a href="https://www.facebook.com/ShyamKishorSah650" target="_blank" rel="noopener" class="btn btn--social" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-        <a href="mailto:shyamkishrsah@gmail.com" class="btn btn--social" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+        <a href="mailto:shyamkishorsah@gmail.com" class="btn btn--social" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
       </div>
     </div>
   </div>
@@ -1946,7 +2080,7 @@
             <span class="footer__contact-icon footer__contact-icon--email"><i class="fa-solid fa-envelope"></i></span>
             <div>
               <span class="footer__contact-label">Email</span>
-              <a href="mailto:shyamkishrsah@gmail.com" class="footer__contact-value footer__contact-value--link">shyamkishrsah@gmail.com</a>
+              <a href="mailto:shyamkishorsah@gmail.com" class="footer__contact-value footer__contact-value--link">shyamkishorsah@gmail.com</a>
             </div>
           </li>
           <li class="footer__contact-item">
@@ -1980,13 +2114,9 @@
     <div class="footer__bottom">
       <div class="footer__bottom-left">
         <p class="footer__copy">
-          &copy; <span id="footer-year">2025</span> <strong>Shyam Kishor Sah</strong>. Crafted with <span class="footer__heart">♥</span> in Nepal.
+          &copy; <span id="footer-year" class="footer-year-js">2025</span> <strong>Shyam Kishor Sah</strong>. Crafted with <span class="footer__heart">♥</span> in Nepal.
         </p>
-        <div class="footer__bottom-badges">
-          <span class="footer__bottom-badge"><i class="fa-brands fa-html5"></i> HTML5</span>
-          <span class="footer__bottom-badge"><i class="fa-brands fa-css3-alt"></i> CSS3</span>
-          <span class="footer__bottom-badge"><i class="fa-brands fa-js"></i> JS</span>
-        </div>
+
       </div>
       <div class="footer__bottom-right">
         <span class="footer__bottom-uptime">
@@ -2023,22 +2153,9 @@
 
 <script>
   document.getElementById('footer-year').textContent = new Date().getFullYear();
+  document.querySelectorAll('.footer-year-js').forEach(function(el){el.textContent=new Date().getFullYear();});
 
   document.addEventListener('DOMContentLoaded', () => {
-    // Typed.js — hero roles
-    if (window.initTyped) {
-      window.initTyped('#hero-typed', [
-        'Full Stack Developer &#x1F4BB;',
-        'AI/ML Enthusiast &#x1F916;',
-        'AI/ML Researcher &#x1F9EA;',
-        'Computer Vision Engineer &#x1F4F7;',
-        'Robotics Enthusiast &#x1F916;',
-        'Deep Learning Developer &#x1F30A;',
-        'Problem Solver &#x1F9BE;',
-      ]);
-    }
-
-    // Generate GitHub contribution grid placeholder
     const grid = document.querySelector('.github__contrib-grid');
     if (grid) {
       let html = '';

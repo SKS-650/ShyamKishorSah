@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
@@ -8,9 +8,9 @@
   <meta name="keywords" content="Gallery, Hackathon, Events, AI Engineer, Nepal, NCIT, Portfolio Photos, Shyam Kishor Sah" />
   <meta name="author" content="Shyam Kishor Sah" />
   <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://yourportfolio.com/gallery.html" />
+  <link rel="canonical" href="https://shyamkishorsah.com.np/gallery.html" />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://yourportfolio.com/gallery.html" />
+  <meta property="og:url" content="https://shyamkishorsah.com.np/gallery.html" />
   <meta property="og:title" content="Gallery | Shyam Kishor Sah" />
   <meta property="og:description" content="Moments from hackathons, events, projects, and life behind the screen." />
   <meta property="og:image" content="assets/images/profile/og-image.jpg" />
@@ -63,7 +63,22 @@
   <div class="loader__corner loader__corner--tr"></div>
   <div class="loader__corner loader__corner--bl"></div>
   <div class="loader__corner loader__corner--br"></div>
-</div><!-- NAVBAR -->
+</div>
+<!-- Scroll Progress -->
+<div id="scroll-progress" aria-hidden="true"></div>
+<!-- Background Layers -->
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+<canvas id="particles-canvas" aria-hidden="true"></canvas>
+<div class="bg-blobs" aria-hidden="true">
+  <div class="bg-blob bg-blob--1"></div>
+  <div class="bg-blob bg-blob--2"></div>
+  <div class="bg-blob bg-blob--3"></div>
+</div>
+<div class="light-rays" aria-hidden="true"></div>
+<div class="bg-noise" aria-hidden="true"></div>
+<div id="cursor" aria-hidden="true"></div>
+<div id="cursor-follower" aria-hidden="true"></div>
+<!-- NAVBAR -->
 <header class="navbar" role="banner">
   <div class="navbar__inner">
     <a href="index.html" class="navbar__logo" aria-label="Shyam home">
@@ -78,22 +93,26 @@
       <a href="certificates.html" class="navbar__link" data-transition>&#x1F4DC; Certificates</a>
       <a href="experience.html"   class="navbar__link" data-transition>&#x1F4BC; Experience</a>
       <a href="gallery.html"      class="navbar__link active" aria-current="page">&#x1F5BC;&#xFE0F; Gallery</a>
+      <a href="notes.html"        class="navbar__link" data-transition>&#x1F4D3; Notes</a>
       <a href="contact.html"      class="navbar__link" data-transition>&#x1F4E7; Contact</a>
     </nav>
     <div class="navbar__actions">
+      <button class="btn btn--ghost btn--icon" id="music-toggle" aria-label="Play background music" title="Background music (off)" aria-pressed="false">
+        <i class="fa-solid fa-volume-xmark" id="music-icon" aria-hidden="true"></i>
+      </button>
       <button class="btn btn--ghost btn--icon" data-theme-toggle aria-label="Toggle theme">
         <i class="fa-solid fa-sun  theme-icon--light" aria-hidden="true"></i>
         <i class="fa-solid fa-moon theme-icon--dark hidden" aria-hidden="true"></i>
       </button>
-      <a href="assets/resume/resume.pdf" target="_blank" rel="noopener" class="btn btn--resume">
+      <a href="assets/resume/resume.png" target="_blank" rel="noopener" class="btn btn--resume">
         <i class="fa-solid fa-download"></i> Resume
       </a>
-      <button class="navbar__hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <button class="navbar__hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-nav">
         <span></span><span></span><span></span>
       </button>
     </div>
   </div>
-  <nav class="navbar__mobile" aria-label="Mobile navigation">
+  <nav class="navbar__mobile" id="mobile-nav" aria-label="Mobile navigation">
     <a href="index.html"        class="navbar__link">&#x1F3E0; Home</a>
     <a href="index.html#about"  class="navbar__link">&#x1F464; About</a>
     <a href="index.html#skills" class="navbar__link">&#x1F9E0; Skills</a>
@@ -101,8 +120,9 @@
     <a href="certificates.html" class="navbar__link">&#x1F4DC; Certificates</a>
     <a href="experience.html"   class="navbar__link">&#x1F4BC; Experience</a>
     <a href="gallery.html"      class="navbar__link active">&#x1F5BC;&#xFE0F; Gallery</a>
+    <a href="notes.html"        class="navbar__link">&#x1F4D3; Notes</a>
     <a href="contact.html"      class="navbar__link">&#x1F4E7; Contact</a>
-    <a href="assets/resume/resume.pdf" target="_blank" rel="noopener"
+    <a href="assets/resume/resume.png" target="_blank" rel="noopener"
        class="btn btn--primary btn--sm" style="margin-top:8px">
       <i class="fa-solid fa-download"></i> Download Resume
     </a>
@@ -252,7 +272,7 @@
                    onerror="this.parentElement.classList.add('gallery-slide-ph');this.style.display='none'"/>
               <div class="gallery-slide-label">
                 <span class="gallery-slide-label__tag"><i class="fa-solid fa-microphone"></i> Event</span>
-                <span class="gallery-slide-label__title">Organizer &amp; Speaker — CITC</span>
+                <span class="gallery-slide-label__title">Organizer &amp; Speaker � CITC</span>
               </div>
             </div>
           </div>
@@ -310,7 +330,7 @@
         </button>
       </div>
 
-      <!-- Masonry Grid — 33 images total -->
+      <!-- Masonry Grid � 33 images total -->
       <div class="gallery-masonry" id="gallery-masonry" data-aos="fade-up" data-aos-delay="100">
 
         <!-- SPECIAL EVENTS (5 new images) -->
@@ -801,7 +821,7 @@
           </div>
           <div class="gallery-caption">
             <span class="gallery-caption__tag"><i class="fa-solid fa-microphone fa-xs"></i> Event</span>
-            <span class="gallery-caption__title">Organizer &amp; Speaker — CITC</span>
+            <span class="gallery-caption__title">Organizer &amp; Speaker � CITC</span>
           </div>
         </div>
 
@@ -878,89 +898,149 @@
 </main>
 
 <!-- FOOTER -->
-<footer class="footer" role="contentinfo">
-  <div class="gradient-line" aria-hidden="true"></div>
-  <div class="container">
+<!-- ---------------------------------------------------- -->
+<!--  FOOTER                                             -->
+<!-- ---------------------------------------------------- -->
+<footer class="footer" role="contentinfo" aria-label="Site footer">
+
+  <!-- Ambient background -->
+  <div class="footer__bg" aria-hidden="true">
+    <div class="footer__bg-glow footer__bg-glow--a"></div>
+    <div class="footer__bg-glow footer__bg-glow--b"></div>
+    <div class="footer__bg-glow footer__bg-glow--c"></div>
+    <div class="footer__bg-grid"></div>
+  </div>
+
+  <!-- Top separator -->
+  <div class="footer__separator" aria-hidden="true">
+    <div class="footer__separator-line"></div>
+    <div class="footer__separator-orb"></div>
+  </div>
+
+  <div class="container footer__container">
+
     <div class="footer__grid">
+
+      <!-- Brand column -->
       <div class="footer__brand">
-        <a href="index.html" class="navbar__logo">
-          <div class="navbar__logo-mark"><img src="assets/images/icons/favicon-img.jpg" alt="Shyam" /></div>
-          <span class="navbar__logo-text">Shyam</span>
+        <a href="index.html" class="footer__logo" aria-label="Shyam home">
+          <div class="footer__logo-mark">
+            <img src="assets/images/icons/favicon-img.jpg" alt="Shyam" />
+            <div class="footer__logo-ring" aria-hidden="true"></div>
+          </div>
+          <div class="footer__logo-text-wrap">
+            <span class="footer__logo-name">Shyam</span>
+            <span class="footer__logo-role">AI � Full Stack</span>
+          </div>
         </a>
-        <p class="footer__brand-desc">Full Stack Developer &amp; AI/ML Enthusiast from Nepal. NCIT, Pokhara University.</p>
-        <div class="footer__social">
-          <a href="#" target="_blank" rel="noopener" class="btn btn--social" aria-label="GitHub">
-            <i class="fa-brands fa-github"></i>
-          </a>
-          <a href="#" target="_blank" rel="noopener" class="btn btn--social" aria-label="LinkedIn">
-            <i class="fa-brands fa-linkedin-in"></i>
-          </a>
-          <a href="#" target="_blank" rel="noopener" class="btn btn--social" aria-label="YouTube">
-            <i class="fa-brands fa-youtube"></i>
-          </a>
-          <a href="#" target="_blank" rel="noopener" class="btn btn--social" aria-label="Instagram">
-            <i class="fa-brands fa-instagram"></i>
-          </a>
-          <a href="#" target="_blank" rel="noopener" class="btn btn--social" aria-label="Facebook">
-            <i class="fa-brands fa-facebook-f"></i>
-          </a>
+        <p class="footer__brand-desc">Building intelligent systems and beautiful products from Nepal. Final year BE Computer Engineering at NCIT, Pokhara University.</p>
+        <div class="footer__tech-pills" aria-label="Core technologies">
+          <span class="footer__tech-pill"><i class="fa-brands fa-python"></i> Python</span>
+          <span class="footer__tech-pill"><i class="fa-brands fa-js"></i> JS</span>
+          <span class="footer__tech-pill"><i class="fa-solid fa-brain"></i> AI/ML</span>
+          <span class="footer__tech-pill"><i class="fa-solid fa-eye"></i> CV</span>
+        </div>
+        <div class="footer__social" aria-label="Social links">
+          <a href="https://github.com/SKS-650" target="_blank" rel="noopener" class="footer__social-btn" aria-label="GitHub"><i class="fa-brands fa-github"></i><span class="footer__social-tooltip">GitHub</span></a>
+          <a href="https://www.linkedin.com/in/shyamkishorsah789/" target="_blank" rel="noopener" class="footer__social-btn footer__social-btn--linkedin" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i><span class="footer__social-tooltip">LinkedIn</span></a>
+          <a href="https://www.youtube.com/@ShyamKishorSah789" target="_blank" rel="noopener" class="footer__social-btn footer__social-btn--youtube" aria-label="YouTube"><i class="fa-brands fa-youtube"></i><span class="footer__social-tooltip">YouTube</span></a>
+          <a href="https://www.instagram.com/shyamkishorsah789" target="_blank" rel="noopener" class="footer__social-btn footer__social-btn--instagram" aria-label="Instagram"><i class="fa-brands fa-instagram"></i><span class="footer__social-tooltip">Instagram</span></a>
+          <a href="https://www.facebook.com/ShyamKishorSah650" target="_blank" rel="noopener" class="footer__social-btn footer__social-btn--facebook" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i><span class="footer__social-tooltip">Facebook</span></a>
         </div>
       </div>
+
+      <!-- Navigate column -->
       <div class="footer__col">
-        <h3 class="footer__col-title">Navigate</h3>
-        <ul class="footer__links">
-          <li><a href="index.html"        class="footer__link"><i class="fa-solid fa-chevron-right fa-xs"></i> Home</a></li>
-          <li><a href="projects.html"     class="footer__link"><i class="fa-solid fa-chevron-right fa-xs"></i> Projects</a></li>
-          <li><a href="certificates.html" class="footer__link"><i class="fa-solid fa-chevron-right fa-xs"></i> Certificates</a></li>
-          <li><a href="experience.html"   class="footer__link"><i class="fa-solid fa-chevron-right fa-xs"></i> Experience</a></li>
-          <li><a href="gallery.html"      class="footer__link"><i class="fa-solid fa-chevron-right fa-xs"></i> Gallery</a></li>
-          <li><a href="notes.html"         class="footer__link"><i class="fa-solid fa-chevron-right fa-xs"></i> Notes</a></li>
+        <h3 class="footer__col-title">
+          <span class="footer__col-title-icon"><i class="fa-solid fa-compass"></i></span>
+          Navigate
+        </h3>
+        <ul class="footer__links" role="list">
+          <li><a href="index.html"        class="footer__link"><span class="footer__link-arrow">�</span> Home</a></li>
+          <li><a href="index.html#about"  class="footer__link"><span class="footer__link-arrow">�</span> About</a></li>
+          <li><a href="index.html#skills" class="footer__link"><span class="footer__link-arrow">�</span> Skills</a></li>
+          <li><a href="projects.html"     class="footer__link"><span class="footer__link-arrow">�</span> Projects</a></li>
+          <li><a href="experience.html"   class="footer__link"><span class="footer__link-arrow">�</span> Experience</a></li>
+          <li><a href="gallery.html"      class="footer__link"><span class="footer__link-arrow">�</span> Gallery</a></li>
         </ul>
       </div>
+
+      <!-- Explore column -->
       <div class="footer__col">
-        <h3 class="footer__col-title">More</h3>
-        <ul class="footer__links">
-          <li><a href="index.html#about"  class="footer__link"><i class="fa-solid fa-chevron-right fa-xs"></i> About</a></li>
-          <li><a href="index.html#skills" class="footer__link"><i class="fa-solid fa-chevron-right fa-xs"></i> Skills</a></li>
-          <li><a href="contact.html"      class="footer__link"><i class="fa-solid fa-chevron-right fa-xs"></i> Contact</a></li>
-          <li><a href="assets/resume/resume.pdf" target="_blank" rel="noopener"
-                 class="footer__link"><i class="fa-solid fa-file-pdf fa-xs"></i> Resume</a></li>
+        <h3 class="footer__col-title">
+          <span class="footer__col-title-icon"><i class="fa-solid fa-sparkles"></i></span>
+          Explore
+        </h3>
+        <ul class="footer__links" role="list">
+          <li><a href="certificates.html"    class="footer__link"><span class="footer__link-arrow">�</span> Certificates</a></li>
+          <li><a href="contact.html"         class="footer__link"><span class="footer__link-arrow">�</span> Contact</a></li>
+          <li><a href="notes.html"           class="footer__link"><span class="footer__link-arrow">�</span> Notes</a></li>
+          <li><a href="index.html#research"  class="footer__link"><span class="footer__link-arrow">�</span> Research</a></li>
+          <li><a href="assets/resume/resume.png" target="_blank" rel="noopener" class="footer__link footer__link--highlight"><span class="footer__link-arrow">�</span> Resume <i class="fa-solid fa-arrow-up-right-from-square fa-2xs"></i></a></li>
         </ul>
       </div>
+
+      <!-- Contact column -->
       <div class="footer__col">
-        <h3 class="footer__col-title">Contact</h3>
-        <ul class="footer__links">
-          <li>
-            <a href="mailto:shyamkishorsah43@gmail.com" class="footer__link">
-              &#x1F4E7; shyamkishorsah43@gmail.com
-            </a>
+        <h3 class="footer__col-title">
+          <span class="footer__col-title-icon"><i class="fa-solid fa-satellite-dish"></i></span>
+          Contact
+        </h3>
+        <ul class="footer__contact-list" role="list">
+          <li class="footer__contact-item">
+            <span class="footer__contact-icon footer__contact-icon--email"><i class="fa-solid fa-envelope"></i></span>
+            <div>
+              <span class="footer__contact-label">Email</span>
+              <a href="mailto:shyamkishorsah@gmail.com" class="footer__contact-value footer__contact-value--link">shyamkishorsah@gmail.com</a>
+            </div>
           </li>
-          <li>
-            <span class="footer__link" style="cursor:default">
-              <i class="fa-solid fa-location-dot fa-xs"></i> Balkumari, Lalitpur, Nepal
-            </span>
+          <li class="footer__contact-item">
+            <span class="footer__contact-icon footer__contact-icon--location"><i class="fa-solid fa-location-dot"></i></span>
+            <div>
+              <span class="footer__contact-label">Location</span>
+              <span class="footer__contact-value">Balkumari, Lalitpur, Nepal</span>
+            </div>
           </li>
-          <li>
-            <span class="footer__link" style="cursor:default">
-              <i class="fa-solid fa-university fa-xs"></i> NCIT, Pokhara University
-            </span>
+          <li class="footer__contact-item">
+            <span class="footer__contact-icon footer__contact-icon--status"><i class="fa-solid fa-circle-dot"></i></span>
+            <div>
+              <span class="footer__contact-label">Status</span>
+              <span class="footer__contact-value footer__contact-value--available">
+                <span class="footer__status-pulse"></span>Available for work
+              </span>
+            </div>
           </li>
-          <li>
-            <span class="footer__link" style="cursor:default">
-              <i class="fa-solid fa-circle fa-xs" style="color:var(--color-success)"></i> Available for opportunities
-            </span>
+          <li class="footer__contact-item">
+            <span class="footer__contact-icon footer__contact-icon--edu"><i class="fa-solid fa-graduation-cap"></i></span>
+            <div>
+              <span class="footer__contact-label">Education</span>
+              <span class="footer__contact-value">NCIT, Pokhara University</span>
+            </div>
           </li>
         </ul>
       </div>
     </div>
+
+    <!-- Bottom bar -->
     <div class="footer__bottom">
-      <p class="footer__copy">&copy; <span id="footer-year">2025</span> Shyam Kishor Sah. Crafted with
-        &#x1F4DA; in Nepal</p>
-      <p class="footer__copy" style="color:var(--text-faint)">Built with HTML &middot; CSS &middot; JavaScript &middot; GSAP &middot; Three.js</p>
-      <a href="#" class="footer__back-top" aria-label="Back to top">
-        <i class="fa-solid fa-arrow-up"></i>
-      </a>
+      <div class="footer__bottom-left">
+        <p class="footer__copy">
+          &copy; <span class="footer-year-js">2025</span> <strong>Shyam Kishor Sah</strong>. Crafted with <span class="footer__heart">?</span> in Nepal.
+        </p>
+
+
+      </div>
+      <div class="footer__bottom-right">
+        <span class="footer__bottom-uptime">
+          <span class="footer__status-pulse footer__status-pulse--sm"></span> All systems operational
+        </span>
+        <a href="#" class="footer__back-top" aria-label="Back to top" title="Back to top">
+          <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+          <span class="footer__back-top-ring" aria-hidden="true"></span>
+        </a>
+      </div>
     </div>
+
   </div>
 </footer>
 
@@ -980,7 +1060,6 @@
 <script src="assets/js/animations.js"></script>
 <script src="assets/js/main.js"></script>
 <script>
-  document.getElementById('footer-year').textContent = new Date().getFullYear();
 
   document.addEventListener('DOMContentLoaded', function () {
 
@@ -1152,7 +1231,7 @@
   @media (max-width: 640px)  { .gallery-masonry { columns: 2 150px; } }
   @media (max-width: 400px)  { .gallery-masonry { columns: 2 120px; } }
 
-  /* ── Hover overlay (clickable expand icon) ───────────────────────── */
+  /* -- Hover overlay (clickable expand icon) ------------------------- */
   .gallery-item-overlay {
     position: absolute;
     inset: 0;
@@ -1177,7 +1256,7 @@
   }
   .gallery-item:hover .gallery-item-icon { transform: scale(1); }
 
-  /* ── Lightbox ────────────────────────────────────────────────────── */
+  /* -- Lightbox ------------------------------------------------------ */
   #gallery-lightbox {
     display: none;
     position: fixed;
@@ -1284,7 +1363,7 @@
   }
 </style>
 
-<!-- ── Lightbox HTML ──────────────────────────────────────────────── -->
+<!-- -- Lightbox HTML ------------------------------------------------ -->
 <div id="gallery-lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
   <span class="lb-counter" id="lb-counter">1 / 29</span>
   <button class="lb-arrow lb-arrow--prev" id="lb-prev" aria-label="Previous image">
@@ -1379,5 +1458,11 @@
 })();
 </script>
 
-</body>
+<audio id="bg-music" loop preload="none">
+  <source src="assets/BackgroundMusic/bg_music.mp3" type="audio/mpeg" />
+</audio>
+<script>
+(function(){var btn=document.getElementById('music-toggle'),audio=document.getElementById('bg-music');if(!btn||!audio)return;var bars=document.createElement('span');bars.className='music-bars';bars.setAttribute('aria-hidden','true');bars.innerHTML='<span></span><span></span><span></span><span></span><span></span>';btn.appendChild(bars);var playing=false;function setPlaying(on){playing=on;if(on){audio.volume=0.35;audio.play().catch(function(){});btn.classList.add('music-on');btn.setAttribute('aria-pressed','true');}else{audio.pause();btn.classList.remove('music-on');btn.setAttribute('aria-pressed','false');}}btn.addEventListener('click',function(){setPlaying(!playing);});})();
+</script>
+<script>document.querySelectorAll('.footer-year-js').forEach(function(el){el.textContent=new Date().getFullYear();});</script></body>
 </html>

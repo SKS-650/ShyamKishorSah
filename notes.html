@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Handwritten Notes | Shyam Kishor Sah — BE Computer Engineering, NCIT</title>
-  <meta name="description" content="Handwritten BE Computer Engineering notes by Shyam Kishor Sah — 5th and 6th semester subjects from NCIT, Pokhara University. Free PDF download via Google Drive." />
-  <meta name="keywords" content="Handwritten Notes, BE Computer Engineering, NCIT, 5th Sem, 6th Sem, AI Notes, Compiler Design, Embedded Systems, Nepal" />
+  <title>Handwritten Notes | Shyam Kishor Sah &mdash; BE Computer Engineering, NCIT</title>
+  <meta name="description" content="Handwritten BE Computer Engineering notes by Shyam Kishor Sah � 5th, 6th and 7th semester subjects from NCIT, Pokhara University. Free PDF download via Google Drive." />
+  <meta name="keywords" content="Handwritten Notes, BE Computer Engineering, NCIT, 5th Sem, 6th Sem, 7th Sem, CCV, DSAA, Engineering Economics, EPP, NCS, Oracle, Cloud Computing, Data Science, Nepal" />
   <meta name="author" content="Shyam Kishor Sah" />
   <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://yourportfolio.com/notes.html" />
+  <link rel="canonical" href="https://shyamkishorsah.com.np/notes.html" />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://yourportfolio.com/notes.html" />
+  <meta property="og:url" content="https://shyamkishorsah.com.np/notes.html" />
   <meta property="og:title" content="Handwritten Notes | Shyam Kishor Sah" />
-  <meta property="og:description" content="Free handwritten BE Computer Engineering notes — 5th &amp; 6th semester, NCIT Pokhara University." />
+  <meta property="og:description" content="Free handwritten BE Computer Engineering notes � 5th &amp; 6th semester, NCIT Pokhara University." />
   <meta property="og:image" content="assets/images/profile/og-image.svg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="assets/images/icons/favicon-img.jpg" type="image/svg+xml" />
@@ -72,7 +72,7 @@
 <!-- NAVBAR -->
 <header class="navbar" role="banner">
   <div class="navbar__inner">
-    <a href="index.html" class="navbar__logo" aria-label="Shyam — Home">
+    <a href="index.html" class="navbar__logo" aria-label="Shyam � Home">
       <div class="navbar__logo-mark"><img src="assets/images/icons/favicon-img.jpg" alt="Shyam" /></div>
       <span class="navbar__logo-text">Shyam</span>
     </a>
@@ -88,6 +88,9 @@
       <a href="contact.html" class="navbar__link" data-transition>&#x1F4E7; Contact</a>
     </nav>
     <div class="navbar__actions">
+      <button class="btn btn--ghost btn--icon" id="music-toggle" aria-label="Play background music" title="Background music (off)" aria-pressed="false">
+        <i class="fa-solid fa-volume-xmark" id="music-icon" aria-hidden="true"></i>
+      </button>
       <button class="btn btn--ghost btn--icon" data-theme-toggle aria-label="Switch to light mode" title="Toggle theme">
         <i class="fa-solid fa-sun theme-icon--light" aria-hidden="true"></i>
         <i class="fa-solid fa-moon theme-icon--dark hidden" aria-hidden="true"></i>
@@ -118,7 +121,7 @@
 
 <main id="page-wrapper" role="main">
 
-  <!-- ══════════════ HERO ══════════════ -->
+  <!-- -------------- HERO -------------- -->
   <section class="n-hero section" aria-label="Notes hero">
     <div class="container">
       <div class="n-hero__wrap">
@@ -134,12 +137,13 @@
           </h1>
           <p class="n-hero__sub">
             Real, handwritten notes from my <strong>BE Computer Engineering</strong> journey at
-            <span class="n-accent">NCIT, Pokhara University</span> — covering 5th &amp; 6th semester subjects.
+            <span class="n-accent">NCIT, Pokhara University</span> � covering 5th &amp; 6th semester subjects.
             Scanned to PDF and shared freely so fellow students can benefit.
           </p>
           <div class="n-hero__meta">
             <span class="n-meta-pill"><i class="fa-solid fa-graduation-cap"></i> NCIT, Pokhara University</span>
             <span class="n-meta-pill"><i class="fa-solid fa-book"></i> BE Computer Engineering</span>
+            <span class="n-meta-pill"><i class="fa-solid fa-layer-group"></i> 5th, 6th &amp; 7th Semester</span>
             <span class="n-meta-pill n-meta-pill--green"><i class="fa-solid fa-lock-open"></i> Free Access</span>
           </div>
           <a href="https://drive.google.com/drive/folders/1Jq6xomvAcvLMFmsgkmutO4Ye6jcjli2M?usp=sharing"
@@ -170,7 +174,7 @@
               </div>
               <div class="n-notebook__label">
                 <span>Shyam Kishor Sah</span>
-                <span class="n-notebook__sub">BE Comp. Engg · NCIT</span>
+                <span class="n-notebook__sub">BE Comp. Engg � NCIT</span>
               </div>
             </div>
             <!-- Floating badges -->
@@ -184,7 +188,7 @@
     </div>
   </section>
 
-  <!-- ══════════════ SEMESTER TABS + CARDS ══════════════ -->
+  <!-- -------------- SEMESTER TABS + CARDS -------------- -->
   <section id="notes-grid" class="section n-grid-section" aria-label="Notes by semester">
     <div class="container">
 
@@ -192,7 +196,7 @@
         <span class="eyebrow"><i class="fa-solid fa-folder-open"></i>&nbsp; Browse by Semester</span>
         <h2 class="section__title">Handwritten <span class="text-gradient">Notes</span></h2>
         <p class="section__subtitle">
-          All notes are my personal handwritten PDFs — scanned and uploaded to Google Drive.
+          All notes are my personal handwritten PDFs � scanned and uploaded to Google Drive.
           Click any card to open that file directly.
         </p>
       </div>
@@ -207,9 +211,13 @@
           <i class="fa-solid fa-6"></i> 6th Semester
           <span class="n-tab__count">8 subjects</span>
         </button>
+        <button class="n-tab" data-sem="7">
+          <i class="fa-solid fa-7"></i> 7th Semester
+          <span class="n-tab__count">6 subjects</span>
+        </button>
       </div>
 
-      <!-- ── 5TH SEM ── -->
+      <!-- -- 5TH SEM -- -->
       <div class="n-cards-wrap" id="sem-5" data-aos="fade-up" data-aos-delay="120">
 
         <!-- AI / ML -->
@@ -328,7 +336,7 @@
 
       </div><!-- /sem-5 -->
 
-      <!-- ── 6TH SEM ── -->
+      <!-- -- 6TH SEM -- -->
       <div class="n-cards-wrap n-cards-wrap--hidden" id="sem-6">
 
         <!-- Compiler Design -->
@@ -485,10 +493,129 @@
 
       </div><!-- /sem-6 -->
 
+      <!-- -- 7TH SEM -- -->
+      <div class="n-cards-wrap n-cards-wrap--hidden" id="sem-7">
+
+        <!-- CCV — Cloud Computing & Virtualization -->
+        <a href="https://drive.google.com/drive/folders/1Jq6xomvAcvLMFmsgkmutO4Ye6jcjli2M?usp=sharing"
+           target="_blank" rel="noopener" class="n-card n-card--blue">
+          <div class="n-card__shine"></div>
+          <div class="n-card__top">
+            <div class="n-card__icon"><i class="fa-solid fa-cloud"></i></div>
+            <div class="n-card__sem-badge n-card__sem-badge--7">7th Sem</div>
+          </div>
+          <h3 class="n-card__title">Cloud Computing &amp; Virtualization (CCV)</h3>
+          <p class="n-card__desc">Cloud service models (IaaS, PaaS, SaaS), virtualization technologies, container orchestration, AWS/GCP fundamentals and cloud deployment strategies.</p>
+          <div class="n-card__tags">
+            <span>Cloud</span><span>Virtualization</span><span>AWS</span>
+          </div>
+          <div class="n-card__footer">
+            <span class="n-card__pdf"><i class="fa-solid fa-file-pdf"></i> Handwritten PDF</span>
+            <span class="n-card__open"><i class="fa-brands fa-google-drive"></i> Open <i class="fa-solid fa-arrow-up-right-from-square fa-2xs"></i></span>
+          </div>
+        </a>
+
+        <!-- DSAA — Data Science & Analytics -->
+        <a href="https://drive.google.com/drive/folders/1Jq6xomvAcvLMFmsgkmutO4Ye6jcjli2M?usp=sharing"
+           target="_blank" rel="noopener" class="n-card n-card--purple">
+          <div class="n-card__shine"></div>
+          <div class="n-card__top">
+            <div class="n-card__icon"><i class="fa-solid fa-chart-pie"></i></div>
+            <div class="n-card__sem-badge n-card__sem-badge--7">7th Sem</div>
+          </div>
+          <h3 class="n-card__title">Data Science &amp; Analytics (DSAA)</h3>
+          <p class="n-card__desc">Data collection & preprocessing, exploratory data analysis, statistical modeling, data visualization, machine learning pipelines and big data tools.</p>
+          <div class="n-card__tags">
+            <span>Data Science</span><span>Analytics</span><span>Visualization</span>
+          </div>
+          <div class="n-card__footer">
+            <span class="n-card__pdf"><i class="fa-solid fa-file-pdf"></i> Handwritten PDF</span>
+            <span class="n-card__open"><i class="fa-brands fa-google-drive"></i> Open <i class="fa-solid fa-arrow-up-right-from-square fa-2xs"></i></span>
+          </div>
+        </a>
+
+        <!-- Engineering Economics -->
+        <a href="https://drive.google.com/drive/folders/1Jq6xomvAcvLMFmsgkmutO4Ye6jcjli2M?usp=sharing"
+           target="_blank" rel="noopener" class="n-card n-card--green">
+          <div class="n-card__shine"></div>
+          <div class="n-card__top">
+            <div class="n-card__icon"><i class="fa-solid fa-chart-line"></i></div>
+            <div class="n-card__sem-badge n-card__sem-badge--7">7th Sem</div>
+          </div>
+          <h3 class="n-card__title">Engineering Economics</h3>
+          <p class="n-card__desc">Time value of money, present worth analysis, annual worth, rate of return, depreciation, break-even analysis and economic decision making.</p>
+          <div class="n-card__tags">
+            <span>Economics</span><span>IRR</span><span>Depreciation</span>
+          </div>
+          <div class="n-card__footer">
+            <span class="n-card__pdf"><i class="fa-solid fa-file-pdf"></i> Handwritten PDF</span>
+            <span class="n-card__open"><i class="fa-brands fa-google-drive"></i> Open <i class="fa-solid fa-arrow-up-right-from-square fa-2xs"></i></span>
+          </div>
+        </a>
+
+        <!-- EPP — Engineering Professional Practice -->
+        <a href="https://drive.google.com/drive/folders/1Jq6xomvAcvLMFmsgkmutO4Ye6jcjli2M?usp=sharing"
+           target="_blank" rel="noopener" class="n-card n-card--orange">
+          <div class="n-card__shine"></div>
+          <div class="n-card__top">
+            <div class="n-card__icon"><i class="fa-solid fa-scale-balanced"></i></div>
+            <div class="n-card__sem-badge n-card__sem-badge--7">7th Sem</div>
+          </div>
+          <h3 class="n-card__title">Engineering Professional Practice (EPP)</h3>
+          <p class="n-card__desc">Engineering ethics, intellectual property, professional codes of conduct, legal frameworks, project management and report writing standards.</p>
+          <div class="n-card__tags">
+            <span>Ethics</span><span>IP</span><span>Professional</span>
+          </div>
+          <div class="n-card__footer">
+            <span class="n-card__pdf"><i class="fa-solid fa-file-pdf"></i> Handwritten PDF</span>
+            <span class="n-card__open"><i class="fa-brands fa-google-drive"></i> Open <i class="fa-solid fa-arrow-up-right-from-square fa-2xs"></i></span>
+          </div>
+        </a>
+
+        <!-- NCS — Network &amp; Cyber Security -->
+        <a href="https://drive.google.com/drive/folders/1Jq6xomvAcvLMFmsgkmutO4Ye6jcjli2M?usp=sharing"
+           target="_blank" rel="noopener" class="n-card n-card--pink">
+          <div class="n-card__shine"></div>
+          <div class="n-card__top">
+            <div class="n-card__icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <div class="n-card__sem-badge n-card__sem-badge--7">7th Sem</div>
+          </div>
+          <h3 class="n-card__title">Network &amp; Cyber Security (NCS)</h3>
+          <p class="n-card__desc">Cryptographic algorithms, public-key infrastructure, network attacks & defenses, firewalls, intrusion detection, and security protocols.</p>
+          <div class="n-card__tags">
+            <span>Cryptography</span><span>Firewalls</span><span>IDS</span>
+          </div>
+          <div class="n-card__footer">
+            <span class="n-card__pdf"><i class="fa-solid fa-file-pdf"></i> Handwritten PDF</span>
+            <span class="n-card__open"><i class="fa-brands fa-google-drive"></i> Open <i class="fa-solid fa-arrow-up-right-from-square fa-2xs"></i></span>
+          </div>
+        </a>
+
+        <!-- Oracle Elective -->
+        <a href="https://drive.google.com/drive/folders/1Jq6xomvAcvLMFmsgkmutO4Ye6jcjli2M?usp=sharing"
+           target="_blank" rel="noopener" class="n-card n-card--cyan">
+          <div class="n-card__shine"></div>
+          <div class="n-card__top">
+            <div class="n-card__icon"><i class="fa-solid fa-database"></i></div>
+            <div class="n-card__sem-badge n-card__sem-badge--7">7th Sem</div>
+          </div>
+          <h3 class="n-card__title">Oracle (Elective)</h3>
+          <p class="n-card__desc">Oracle Database fundamentals, PL/SQL programming, stored procedures, triggers, cursors, Oracle Forms and advanced SQL concepts.</p>
+          <div class="n-card__tags">
+            <span>Oracle DB</span><span>PL/SQL</span><span>Triggers</span>
+          </div>
+          <div class="n-card__footer">
+            <span class="n-card__pdf"><i class="fa-solid fa-file-pdf"></i> Handwritten PDF</span>
+            <span class="n-card__open"><i class="fa-brands fa-google-drive"></i> Open <i class="fa-solid fa-arrow-up-right-from-square fa-2xs"></i></span>
+          </div>
+        </a>
+
+      </div><!-- /sem-7 -->
+
     </div>
   </section>
 
-  <!-- ══════════════ DRIVE CTA BANNER ══════════════ -->
+  <!-- -------------- DRIVE CTA BANNER -------------- -->
   <section class="section n-cta-section" aria-label="Drive CTA">
     <div class="container">
       <div class="n-cta-banner" data-aos="fade-up">
@@ -500,7 +627,7 @@
           <div>
             <h2 class="n-cta-banner__title">All files are on Google Drive</h2>
             <p class="n-cta-banner__sub">
-              Every handwritten PDF — both 5th and 6th semester — is in one shared Drive folder.
+              Every handwritten PDF &mdash; 5th, 6th and 7th semester &mdash; is in one shared Drive folder.
               No sign-in needed. Just open and download.
             </p>
           </div>
@@ -519,58 +646,149 @@
 </main>
 
 <!-- FOOTER -->
-<footer class="footer" role="contentinfo">
-  <div class="gradient-line" aria-hidden="true"></div>
-  <div class="container">
+<!-- ---------------------------------------------------- -->
+<!--  FOOTER                                             -->
+<!-- ---------------------------------------------------- -->
+<footer class="footer" role="contentinfo" aria-label="Site footer">
+
+  <!-- Ambient background -->
+  <div class="footer__bg" aria-hidden="true">
+    <div class="footer__bg-glow footer__bg-glow--a"></div>
+    <div class="footer__bg-glow footer__bg-glow--b"></div>
+    <div class="footer__bg-glow footer__bg-glow--c"></div>
+    <div class="footer__bg-grid"></div>
+  </div>
+
+  <!-- Top separator -->
+  <div class="footer__separator" aria-hidden="true">
+    <div class="footer__separator-line"></div>
+    <div class="footer__separator-orb"></div>
+  </div>
+
+  <div class="container footer__container">
+
     <div class="footer__grid">
+
+      <!-- Brand column -->
       <div class="footer__brand">
-        <a href="index.html" class="navbar__logo" aria-label="Shyam home">
-          <div class="navbar__logo-mark"><img src="assets/images/icons/favicon-img.jpg" alt="Shyam" /></div>
-          <span class="navbar__logo-text">Shyam</span>
+        <a href="index.html" class="footer__logo" aria-label="Shyam home">
+          <div class="footer__logo-mark">
+            <img src="assets/images/icons/favicon-img.jpg" alt="Shyam" />
+            <div class="footer__logo-ring" aria-hidden="true"></div>
+          </div>
+          <div class="footer__logo-text-wrap">
+            <span class="footer__logo-name">Shyam</span>
+            <span class="footer__logo-role">AI � Full Stack</span>
+          </div>
         </a>
-        <p class="footer__brand-desc">Full Stack Developer &amp; AI/ML Enthusiast from Nepal. NCIT, Pokhara University.</p>
-        <div class="footer__social">
-          <a href="https://github.com/SKS-650" target="_blank" rel="noopener" class="btn btn--social" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-          <a href="https://www.linkedin.com/in/shyamkishorsah789/" target="_blank" rel="noopener" class="btn btn--social" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-          <a href="https://www.youtube.com/@ShyamKishorSah789" target="_blank" rel="noopener" class="btn btn--social" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
-          <a href="https://www.instagram.com/shyamkishorsah789" target="_blank" rel="noopener" class="btn btn--social" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-          <a href="https://www.facebook.com/ShyamKishorSah650" target="_blank" rel="noopener" class="btn btn--social" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <p class="footer__brand-desc">Building intelligent systems and beautiful products from Nepal. Final year BE Computer Engineering at NCIT, Pokhara University.</p>
+        <div class="footer__tech-pills" aria-label="Core technologies">
+          <span class="footer__tech-pill"><i class="fa-brands fa-python"></i> Python</span>
+          <span class="footer__tech-pill"><i class="fa-brands fa-js"></i> JS</span>
+          <span class="footer__tech-pill"><i class="fa-solid fa-brain"></i> AI/ML</span>
+          <span class="footer__tech-pill"><i class="fa-solid fa-eye"></i> CV</span>
+        </div>
+        <div class="footer__social" aria-label="Social links">
+          <a href="https://github.com/SKS-650" target="_blank" rel="noopener" class="footer__social-btn" aria-label="GitHub"><i class="fa-brands fa-github"></i><span class="footer__social-tooltip">GitHub</span></a>
+          <a href="https://www.linkedin.com/in/shyamkishorsah789/" target="_blank" rel="noopener" class="footer__social-btn footer__social-btn--linkedin" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i><span class="footer__social-tooltip">LinkedIn</span></a>
+          <a href="https://www.youtube.com/@ShyamKishorSah789" target="_blank" rel="noopener" class="footer__social-btn footer__social-btn--youtube" aria-label="YouTube"><i class="fa-brands fa-youtube"></i><span class="footer__social-tooltip">YouTube</span></a>
+          <a href="https://www.instagram.com/shyamkishorsah789" target="_blank" rel="noopener" class="footer__social-btn footer__social-btn--instagram" aria-label="Instagram"><i class="fa-brands fa-instagram"></i><span class="footer__social-tooltip">Instagram</span></a>
+          <a href="https://www.facebook.com/ShyamKishorSah650" target="_blank" rel="noopener" class="footer__social-btn footer__social-btn--facebook" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i><span class="footer__social-tooltip">Facebook</span></a>
         </div>
       </div>
+
+      <!-- Navigate column -->
       <div class="footer__col">
-        <h3 class="footer__col-title">Navigate</h3>
-        <ul class="footer__links">
-          <li><a href="index.html"        class="footer__link"><i class="fa-solid fa-chevron-right fa-xs"></i> Home</a></li>
-          <li><a href="projects.html"     class="footer__link"><i class="fa-solid fa-chevron-right fa-xs"></i> Projects</a></li>
-          <li><a href="certificates.html" class="footer__link"><i class="fa-solid fa-chevron-right fa-xs"></i> Certificates</a></li>
-          <li><a href="experience.html"   class="footer__link"><i class="fa-solid fa-chevron-right fa-xs"></i> Experience</a></li>
-          <li><a href="gallery.html"      class="footer__link"><i class="fa-solid fa-chevron-right fa-xs"></i> Gallery</a></li>
-          <li><a href="notes.html"        class="footer__link"><i class="fa-solid fa-chevron-right fa-xs"></i> Notes</a></li>
+        <h3 class="footer__col-title">
+          <span class="footer__col-title-icon"><i class="fa-solid fa-compass"></i></span>
+          Navigate
+        </h3>
+        <ul class="footer__links" role="list">
+          <li><a href="index.html"        class="footer__link"><span class="footer__link-arrow">�</span> Home</a></li>
+          <li><a href="index.html#about"  class="footer__link"><span class="footer__link-arrow">�</span> About</a></li>
+          <li><a href="index.html#skills" class="footer__link"><span class="footer__link-arrow">�</span> Skills</a></li>
+          <li><a href="projects.html"     class="footer__link"><span class="footer__link-arrow">�</span> Projects</a></li>
+          <li><a href="experience.html"   class="footer__link"><span class="footer__link-arrow">�</span> Experience</a></li>
+          <li><a href="gallery.html"      class="footer__link"><span class="footer__link-arrow">�</span> Gallery</a></li>
         </ul>
       </div>
+
+      <!-- Explore column -->
       <div class="footer__col">
-        <h3 class="footer__col-title">More</h3>
-        <ul class="footer__links">
-          <li><a href="index.html#about"  class="footer__link"><i class="fa-solid fa-chevron-right fa-xs"></i> About</a></li>
-          <li><a href="index.html#skills" class="footer__link"><i class="fa-solid fa-chevron-right fa-xs"></i> Skills</a></li>
-          <li><a href="contact.html"      class="footer__link"><i class="fa-solid fa-chevron-right fa-xs"></i> Contact</a></li>
-          <li><a href="assets/resume/resume.pdf" target="_blank" rel="noopener" class="footer__link"><i class="fa-solid fa-file-pdf fa-xs"></i> Resume</a></li>
+        <h3 class="footer__col-title">
+          <span class="footer__col-title-icon"><i class="fa-solid fa-sparkles"></i></span>
+          Explore
+        </h3>
+        <ul class="footer__links" role="list">
+          <li><a href="certificates.html"    class="footer__link"><span class="footer__link-arrow">�</span> Certificates</a></li>
+          <li><a href="contact.html"         class="footer__link"><span class="footer__link-arrow">�</span> Contact</a></li>
+          <li><a href="notes.html"           class="footer__link"><span class="footer__link-arrow">�</span> Notes</a></li>
+          <li><a href="index.html#research"  class="footer__link"><span class="footer__link-arrow">�</span> Research</a></li>
+          <li><a href="assets/resume/resume.png" target="_blank" rel="noopener" class="footer__link footer__link--highlight"><span class="footer__link-arrow">�</span> Resume <i class="fa-solid fa-arrow-up-right-from-square fa-2xs"></i></a></li>
         </ul>
       </div>
+
+      <!-- Contact column -->
       <div class="footer__col">
-        <h3 class="footer__col-title">Info</h3>
-        <ul class="footer__links">
-          <li><span class="footer__link" style="cursor:default"><i class="fa-solid fa-location-dot fa-xs"></i> Balkumari, Lalitpur, Nepal</span></li>
-          <li><span class="footer__link" style="cursor:default"><i class="fa-solid fa-university fa-xs"></i> NCIT, Pokhara University</span></li>
-          <li><span class="footer__link" style="cursor:default"><i class="fa-solid fa-circle fa-xs" style="color:var(--color-success)"></i> Available for opportunities</span></li>
+        <h3 class="footer__col-title">
+          <span class="footer__col-title-icon"><i class="fa-solid fa-satellite-dish"></i></span>
+          Contact
+        </h3>
+        <ul class="footer__contact-list" role="list">
+          <li class="footer__contact-item">
+            <span class="footer__contact-icon footer__contact-icon--email"><i class="fa-solid fa-envelope"></i></span>
+            <div>
+              <span class="footer__contact-label">Email</span>
+              <a href="mailto:shyamkishorsah@gmail.com" class="footer__contact-value footer__contact-value--link">shyamkishorsah@gmail.com</a>
+            </div>
+          </li>
+          <li class="footer__contact-item">
+            <span class="footer__contact-icon footer__contact-icon--location"><i class="fa-solid fa-location-dot"></i></span>
+            <div>
+              <span class="footer__contact-label">Location</span>
+              <span class="footer__contact-value">Balkumari, Lalitpur, Nepal</span>
+            </div>
+          </li>
+          <li class="footer__contact-item">
+            <span class="footer__contact-icon footer__contact-icon--status"><i class="fa-solid fa-circle-dot"></i></span>
+            <div>
+              <span class="footer__contact-label">Status</span>
+              <span class="footer__contact-value footer__contact-value--available">
+                <span class="footer__status-pulse"></span>Available for work
+              </span>
+            </div>
+          </li>
+          <li class="footer__contact-item">
+            <span class="footer__contact-icon footer__contact-icon--edu"><i class="fa-solid fa-graduation-cap"></i></span>
+            <div>
+              <span class="footer__contact-label">Education</span>
+              <span class="footer__contact-value">NCIT, Pokhara University</span>
+            </div>
+          </li>
         </ul>
       </div>
     </div>
+
+    <!-- Bottom bar -->
     <div class="footer__bottom">
-      <p class="footer__copy">&copy; <span id="footer-year">2025</span> Shyam Kishor Sah. Crafted with &#x1F4DA; in Nepal</p>
-      <p class="footer__copy" style="color:var(--text-faint)">Built with HTML &middot; CSS &middot; JavaScript &middot; Three.js</p>
-      <a href="#" class="footer__back-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
+      <div class="footer__bottom-left">
+        <p class="footer__copy">
+          &copy; <span class="footer-year-js">2025</span> <strong>Shyam Kishor Sah</strong>. Crafted with <span class="footer__heart">?</span> in Nepal.
+        </p>
+
+
+      </div>
+      <div class="footer__bottom-right">
+        <span class="footer__bottom-uptime">
+          <span class="footer__status-pulse footer__status-pulse--sm"></span> All systems operational
+        </span>
+        <a href="#" class="footer__back-top" aria-label="Back to top" title="Back to top">
+          <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+          <span class="footer__back-top-ring" aria-hidden="true"></span>
+        </a>
+      </div>
     </div>
+
   </div>
 </footer>
 
@@ -589,7 +807,6 @@
 <script src="assets/js/animations.js"></script>
 <script src="assets/js/main.js"></script>
 <script>
-  document.getElementById('footer-year').textContent = new Date().getFullYear();
 
   /* Semester tab switcher */
   document.querySelectorAll('.n-tab').forEach(btn => {
@@ -621,11 +838,11 @@
 </script>
 
 <style>
-/* ════════════════════════════════════════════════
-   NOTES PAGE — page-scoped styles
-   ════════════════════════════════════════════════ */
+/* ------------------------------------------------
+   NOTES PAGE � page-scoped styles
+   ------------------------------------------------ */
 
-/* ── Hero ──────────────────────────────────────── */
+/* -- Hero ---------------------------------------- */
 .n-hero { padding-top: calc(var(--navbar-height,72px) + 5rem); padding-bottom: 4rem; }
 .n-hero__wrap {
   display: grid;
@@ -677,7 +894,7 @@
 }
 .n-hero__cta:hover { transform: translateY(-2px); box-shadow: 0 0 44px rgba(66,133,244,0.55); }
 
-/* ── Notebook illustration ─────────────────────── */
+/* -- Notebook illustration ----------------------- */
 .n-hero__visual { display: flex; align-items: center; justify-content: center; }
 .n-notebook {
   position: relative;
@@ -759,7 +976,7 @@
   50% { transform: translateY(-8px); }
 }
 
-/* ── Semester tabs ─────────────────────────────── */
+/* -- Semester tabs ------------------------------- */
 .n-tabs {
   display: flex; gap: 12px;
   margin-top: 2.5rem; margin-bottom: 2rem;
@@ -800,7 +1017,7 @@
 }
 .n-tab.active .n-tab__count { background: rgba(99,102,241,0.2); color: #a5b4fc; }
 
-/* ── Cards grid ────────────────────────────────── */
+/* -- Cards grid ---------------------------------- */
 .n-cards-wrap {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
@@ -808,7 +1025,7 @@
 }
 .n-cards-wrap--hidden { display: none; }
 
-/* ── Individual card ───────────────────────────── */
+/* -- Individual card ----------------------------- */
 .n-card {
   position: relative;
   display: flex; flex-direction: column; gap: 1rem;
@@ -826,7 +1043,7 @@
 .n-card--in { opacity: 1; transform: translateY(0); }
 .n-card:hover { transform: translateY(-4px); }
 
-/* colour variants — border + hover shadow */
+/* colour variants � border + hover shadow */
 .n-card--purple:hover { border-color: rgba(139,92,246,0.5); box-shadow: 0 16px 48px rgba(139,92,246,0.15); }
 .n-card--blue:hover   { border-color: rgba(37,99,235,0.5);  box-shadow: 0 16px 48px rgba(37,99,235,0.15); }
 .n-card--cyan:hover   { border-color: rgba(6,182,212,0.5);  box-shadow: 0 16px 48px rgba(6,182,212,0.15); }
@@ -868,6 +1085,10 @@
 .n-card__sem-badge--6 {
   background: rgba(6,182,212,0.12); color: #22d3ee;
   border-color: rgba(6,182,212,0.25);
+}
+.n-card__sem-badge--7 {
+  background: rgba(16,185,129,0.12); color: #34d399;
+  border-color: rgba(16,185,129,0.25);
 }
 
 /* body */
@@ -911,7 +1132,7 @@
 }
 .n-card:hover .n-card__open { gap: 7px; }
 
-/* ── CTA Banner ────────────────────────────────── */
+/* -- CTA Banner ---------------------------------- */
 .n-cta-section { padding-bottom: 5rem; }
 .n-cta-banner {
   position: relative;
@@ -957,5 +1178,11 @@
   .n-cta-banner__btn { width: 100%; justify-content: center; }
 }
 </style>
-</body>
+<audio id="bg-music" loop preload="none">
+  <source src="assets/BackgroundMusic/bg_music.mp3" type="audio/mpeg" />
+</audio>
+<script>
+(function(){var btn=document.getElementById('music-toggle'),audio=document.getElementById('bg-music');if(!btn||!audio)return;var bars=document.createElement('span');bars.className='music-bars';bars.setAttribute('aria-hidden','true');bars.innerHTML='<span></span><span></span><span></span><span></span><span></span>';btn.appendChild(bars);var playing=false;function setPlaying(on){playing=on;if(on){audio.volume=0.35;audio.play().catch(function(){});btn.classList.add('music-on');btn.setAttribute('aria-pressed','true');}else{audio.pause();btn.classList.remove('music-on');btn.setAttribute('aria-pressed','false');}}btn.addEventListener('click',function(){setPlaying(!playing);});})();
+</script>
+<script>document.querySelectorAll('.footer-year-js').forEach(function(el){el.textContent=new Date().getFullYear();});</script></body>
 </html>

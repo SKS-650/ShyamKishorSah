@@ -488,69 +488,125 @@ input, textarea, select {
 [data-theme="light"] #page-loader { background: #05070f; }
 
 /* ══════════════════════════════════════════════════════════════
-   LOADER — MOBILE / PORTRAIT OVERRIDES
-   On narrow screens the 3D scene fills the whole canvas and the
-   text panel sits as an overlay at the bottom, identical to desktop.
+   LOADER — GPU COMPOSITING + MOBILE OVERRIDES
    ══════════════════════════════════════════════════════════════ */
-@media (max-width: 767px) {
 
-  /* Deepen the bottom fade so text is always legible */
+/* ── Compositor hints — all viewports ──────────────────────── */
+#page-loader {
+  isolation: isolate;
+  contain: strict;
+}
+#loader-canvas {
+  will-change: transform;
+  transform: translateZ(0);
+}
+.loader__panel,
+.loader__name,
+.loader__title-line,
+.loader__bar-wrap,
+.loader__status {
+  will-change: opacity, transform;
+  transform: translateZ(0);
+}
+.loader__letter {
+  will-change: opacity, transform;
+}
+
+/* ── Smoother letter-reveal keyframe (replaces spring one) ─── */
+@keyframes loaderLetterIn {
+  0%   { opacity: 0; transform: translateY(20px) scale(0.75); }
+  60%  { opacity: 1; transform: translateY(-3px)  scale(1.04); }
+  100% { opacity: 1; transform: translateY(0)     scale(1);    }
+}
+
+/* ── Status text — compositor-safe transition ──────────────── */
+.loader__status-text {
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+/* ── CSS-only fallback background (Tier 0 / no WebGL) ──────── */
+.loader--css-only {
+  background:
+    radial-gradient(ellipse at 30% 40%, rgba(99,102,241,0.25) 0%, transparent 60%),
+    radial-gradient(ellipse at 70% 60%, rgba(6,182,212,0.18)  0%, transparent 60%),
+    #05070f !important;
+}
+.loader--css-only::after { display: none; }
+.loader--css-only .loader__panel::before {
+  content: '';
+  position: absolute;
+  inset: -40px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(99,102,241,0.18) 0%, transparent 70%);
+  animation: cssOrbPulse 2.4s ease-in-out infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+@keyframes cssOrbPulse {
+  0%, 100% { transform: scale(1);    opacity: 0.6; }
+  50%       { transform: scale(1.18); opacity: 1;   }
+}
+
+/* ── Mobile overrides (< 768 px) ───────────────────────────── */
+@media (max-width: 767px) {
   #page-loader::after {
-    height: 50%;
+    height: 55%;
     background: linear-gradient(to bottom,
       transparent 0%,
-      rgba(5,7,15,0.6) 30%,
-      rgba(5,7,15,0.97) 100%);
+      rgba(5,7,15,0.55) 25%,
+      rgba(5,7,15,0.92) 65%,
+      rgba(5,7,15,0.99) 100%);
   }
-
-  /* Panel: more bottom padding for mobile browser chrome */
   .loader__panel {
-    padding-bottom: clamp(40px, 8vh, 72px);
-    gap: 8px;
+    padding-bottom: clamp(44px, 9vh, 80px);
+    gap: 10px;
   }
-
-  /* Name: larger floor so letters are legible on 390px wide */
   .loader__name {
-    gap: clamp(6px, 3vw, 16px);
+    gap: clamp(6px, 3.5vw, 18px);
+    flex-wrap: nowrap;
+  }
+  .loader__letter {
+    animation-duration: 0.65s;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
   .loader__name-first  .loader__letter,
   .loader__name-last   .loader__letter {
-    font-size: clamp(2rem, 10vw, 3rem);
-    text-shadow: 0 0 20px rgba(129,140,248,1), 0 0 40px rgba(99,102,241,0.6);
+    font-size: clamp(1.9rem, 10.5vw, 3.2rem);
   }
-  .loader__name-first  .loader__letter { text-shadow: 0 0 20px rgba(129,140,248,1), 0 0 40px rgba(99,102,241,0.6); }
-  .loader__name-last   .loader__letter { text-shadow: 0 0 20px rgba(34,211,238,1),  0 0 40px rgba(6,182,212,0.6); }
-  .loader__name-middle .loader__letter { font-size: clamp(0.9rem, 4.5vw, 1.4rem); }
-
-  /* Subtitle: use a fixed small size, stay on one line */
-  .loader__title-text {
-    font-size: 0.58rem;
-    letter-spacing: 0.18em;
+  .loader__name-first  .loader__letter {
+    text-shadow: 0 0 18px rgba(129,140,248,1), 0 0 36px rgba(99,102,241,0.55);
   }
-
-  /* Progress bar: full-width friendly */
-  .loader__bar {
-    width: clamp(200px, 70vw, 320px);
+  .loader__name-last   .loader__letter {
+    text-shadow: 0 0 18px rgba(34,211,238,1),  0 0 36px rgba(6,182,212,0.55);
   }
-
-  /* Status text */
-  .loader__status-text {
-    font-size: 0.58rem;
-    letter-spacing: 0.14em;
+  .loader__name-middle .loader__letter {
+    font-size: clamp(0.85rem, 4.8vw, 1.4rem);
   }
-
-  /* Corners: smaller on mobile */
-  .loader__corner { width: 16px; height: 16px; }
+  .loader__title-line  { animation-delay: 1.2s; }
+  .loader__title-text  { font-size: 0.56rem; letter-spacing: 0.17em; }
+  .loader__bar-wrap    { animation-delay: 1.45s; }
+  .loader__bar         { width: clamp(210px, 72vw, 340px); }
+  .loader__status      { animation-delay: 1.7s; }
+  .loader__status-text { font-size: 0.56rem; letter-spacing: 0.13em; }
+  .loader__corner              { width: 16px; height: 16px; }
   .loader__corner--tl,
-  .loader__corner--tr { top: 14px; }
+  .loader__corner--tr          { top: 14px; }
   .loader__corner--bl,
-  .loader__corner--br { bottom: 14px; }
+  .loader__corner--br          { bottom: 14px; }
   .loader__corner--tl,
-  .loader__corner--bl { left: 14px; }
+  .loader__corner--bl          { left: 14px; }
   .loader__corner--tr,
-  .loader__corner--br { right: 14px; }
+  .loader__corner--br          { right: 14px; }
 }
 
+/* ── Extra-small phones (< 400 px) ─────────────────────────── */
+@media (max-width: 399px) {
+  .loader__name-first  .loader__letter,
+  .loader__name-last   .loader__letter { font-size: clamp(1.6rem, 11vw, 2.4rem); }
+  .loader__name-middle .loader__letter { font-size: clamp(0.72rem, 4.2vw, 1.1rem); }
+  .loader__title-text  { font-size: 0.5rem; letter-spacing: 0.13em; }
+  .loader__bar         { width: clamp(180px, 78vw, 300px); }
+}
 /* ── Navbar ──────────────────────────────────────────────── */
 .navbar {
   position: fixed;

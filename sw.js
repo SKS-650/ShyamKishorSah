@@ -6,7 +6,7 @@
              graceful offline fallback.
    ============================================================ */
 
-const CACHE_NAME    = 'shyam-portfolio-v1';
+const CACHE_NAME    = 'shyam-portfolio-v2';
 const OFFLINE_PAGE  = '/index.html';
 
 /* ── Pre-cache manifest ──────────────────────────────────────
@@ -50,6 +50,8 @@ const PRECACHE_ASSETS = [
   /* ── Icons ────────────────────────────────────────────── */
   '/assets/images/icons/icon-192.png',
   '/assets/images/icons/icon-512.png',
+  '/assets/images/icons/icon-192-maskable.png',
+  '/assets/images/icons/icon-512-maskable.png',
   '/assets/images/icons/favicon.svg',
   '/assets/images/icons/favicon-img.jpg',
   '/assets/images/icons/apple-touch-icon.svg',

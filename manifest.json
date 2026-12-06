@@ -1,0 +1,51 @@
+{
+  "name": "Shyam Kishor Sah | Full Stack Developer & AI/ML Engineer",
+  "short_name": "Shyam Portfolio",
+  "description": "Portfolio of Shyam Kishor Sah — Full Stack Developer, AI/ML Researcher, and Computer Engineering student at NCIT.",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#050816",
+  "theme_color": "#2563EB",
+  "lang": "en",
+  "categories": ["portfolio", "education", "technology"],
+  "icons": [
+    {
+      "src": "assets/images/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/images/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "assets/images/profile/og-image.svg",
+      "sizes": "1200x630",
+      "type": "image/svg+xml",
+      "label": "Shyam Kishor Sah Portfolio Homepage"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Projects",
+      "short_name": "Projects",
+      "description": "View all projects",
+      "url": "/projects.html",
+      "icons": [{ "src": "assets/images/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Contact",
+      "short_name": "Contact",
+      "description": "Get in touch",
+      "url": "/contact.html",
+      "icons": [{ "src": "assets/images/icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

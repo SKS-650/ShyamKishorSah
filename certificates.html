@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8" />
@@ -13,8 +13,15 @@
 <meta property="og:title" content="Certificates | Shyam Kishor Sah" />
 <meta property="og:description" content="Verified credentials in AI, ML, Deep Learning, Cloud, Web Dev, Flutter, Computer Vision and more." />
 <meta property="og:image" content="assets/images/profile/og-image.svg" />
-<link rel="icon" href="assets/images/icons/favicon-img.jpg" type="image/svg+xml" />
-<link rel="apple-touch-icon" href="assets/images/icons/apple-touch-icon.svg" />
+<link rel="icon" href="assets/images/icons/favicon-img.jpg" type="image/jpeg" />
+<link rel="apple-touch-icon" href="assets/images/icons/icon-192.png" />
+<!-- PWA -->
+<link rel="manifest" href="/manifest.json" />
+<meta name="theme-color" content="#2563EB" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Shyam Portfolio" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -1101,7 +1108,10 @@ display: flex; gap: 1rem; flex-wrap: wrap; position: relative;
 <script>
 (function(){var btn=document.getElementById('music-toggle'),audio=document.getElementById('bg-music');if(!btn||!audio)return;var bars=document.createElement('span');bars.className='music-bars';bars.setAttribute('aria-hidden','true');bars.innerHTML='<span></span><span></span><span></span><span></span><span></span>';btn.appendChild(bars);var playing=false;function setPlaying(on){playing=on;if(on){audio.volume=0.35;audio.play().catch(function(){});btn.classList.add('music-on');btn.setAttribute('aria-pressed','true');}else{audio.pause();btn.classList.remove('music-on');btn.setAttribute('aria-pressed','false');}}btn.addEventListener('click',function(){setPlaying(!playing);});})();
 </script>
-<script>document.querySelectorAll('.footer-year-js').forEach(function(el){el.textContent=new Date().getFullYear();});</script></body>
+<script>document.querySelectorAll('.footer-year-js').forEach(function(el){el.textContent=new Date().getFullYear();});</script>
+  <!-- PWA: Service Worker + Install Prompt -->
+  <script src="assets/js/pwa.js" defer></script>
+</body>
 </html>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js" crossorigin="anonymous"></script>
@@ -1159,5 +1169,8 @@ autoplay: { delay: 3500, disableOnInteraction: false },
 <script>
 (function(){var btn=document.getElementById('music-toggle'),audio=document.getElementById('bg-music');if(!btn||!audio)return;var bars=document.createElement('span');bars.className='music-bars';bars.setAttribute('aria-hidden','true');bars.innerHTML='<span></span><span></span><span></span><span></span><span></span>';btn.appendChild(bars);var playing=false;function setPlaying(on){playing=on;if(on){audio.volume=0.35;audio.play().catch(function(){});btn.classList.add('music-on');btn.setAttribute('aria-pressed','true');}else{audio.pause();btn.classList.remove('music-on');btn.setAttribute('aria-pressed','false');}}btn.addEventListener('click',function(){setPlaying(!playing);});})();
 </script>
-<script>document.querySelectorAll('.footer-year-js').forEach(function(el){el.textContent=new Date().getFullYear();});</script></body>
+<script>document.querySelectorAll('.footer-year-js').forEach(function(el){el.textContent=new Date().getFullYear();});</script>
+  <!-- PWA: Service Worker + Install Prompt -->
+  <script src="assets/js/pwa.js" defer></script>
+</body>
 </html>

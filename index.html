@@ -19,8 +19,15 @@
   <meta name="twitter:title" content="Shyam Kishor Sah | Full Stack Developer & AI/ML Enthusiast" />
   <meta name="twitter:description" content="Building intelligent systems and beautiful products from Nepal." />
   <meta name="twitter:image" content="assets/images/profile/og-image.svg" />
-  <link rel="icon" href="assets/images/icons/favicon-img.jpg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="assets/images/icons/apple-touch-icon.svg" />
+  <link rel="icon" href="assets/images/icons/favicon-img.jpg" type="image/jpeg" />
+  <link rel="apple-touch-icon" href="assets/images/icons/icon-192.png" />
+  <!-- PWA -->
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#2563EB" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Shyam Portfolio" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -107,6 +114,17 @@
       <a href="assets/resume/resume.png" target="_blank" rel="noopener noreferrer" download="Shyam-Kishor-Sah-Resume.png" class="btn btn--resume" aria-label="Download Resume">
         <i class="fa-solid fa-download" aria-hidden="true"></i> Resume
       </a>
+      <button
+        id="pwa-install-btn"
+        class="btn btn--ghost btn--icon pwa-install-btn--hidden"
+        onclick="triggerPwaInstall()"
+        aria-label="Install Portfolio App"
+        aria-hidden="true"
+        title="Install as app"
+        style="display:flex"
+      >
+        <i class="fa-solid fa-download" aria-hidden="true"></i>
+      </button>
       <button class="navbar__hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-nav">
         <span></span><span></span><span></span>
       </button>
@@ -2423,6 +2441,27 @@
   startAuto();
 })();
 </script>
+
+<!-- PWA: Service Worker + Install Prompt -->
+<script src="assets/js/pwa.js" defer></script>
+
+<!-- PWA Install Button styles (injected once here to avoid an extra CSS file) -->
+<style>
+  .pwa-install-btn--hidden { display: none !important; }
+
+  #pwa-install-btn {
+    position: relative;
+    color: var(--color-primary-light);
+    border-color: rgba(37, 99, 235, 0.4);
+    transition: var(--transition-base);
+  }
+  #pwa-install-btn:hover {
+    background: rgba(37, 99, 235, 0.15);
+    border-color: var(--color-primary-light);
+    box-shadow: var(--shadow-primary);
+  }
+  #pwa-install-btn i { pointer-events: none; }
+</style>
 
 </body>
 </html>

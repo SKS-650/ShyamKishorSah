@@ -47,6 +47,71 @@
 <div id="page-loader" aria-hidden="true">
   <!-- Full-screen 3-D canvas (behind everything) -->
   <canvas id="loader-canvas"></canvas>
+
+  <!-- ═══ MOBILE SPLASH LAYER (hidden on desktop via CSS) ═══ -->
+  <div class="ldr-m" aria-hidden="true">
+
+    <!-- Animated background orbs -->
+    <div class="ldr-m__orb ldr-m__orb--1"></div>
+    <div class="ldr-m__orb ldr-m__orb--2"></div>
+    <div class="ldr-m__orb ldr-m__orb--3"></div>
+
+    <!-- Spinning conic rings -->
+    <div class="ldr-m__ring ldr-m__ring--1"></div>
+    <div class="ldr-m__ring ldr-m__ring--2"></div>
+    <div class="ldr-m__ring ldr-m__ring--3"></div>
+
+    <!-- Cyber grid floor -->
+    <div class="ldr-m__grid"></div>
+
+    <!-- Floating particles (pure CSS) -->
+    <div class="ldr-m__particles">
+      <span class="ldr-m__pt" style="--x:12%;--y:18%;--d:2.1s;--s:3px;--c:#818cf8"></span>
+      <span class="ldr-m__pt" style="--x:82%;--y:12%;--d:1.4s;--s:2px;--c:#22d3ee"></span>
+      <span class="ldr-m__pt" style="--x:28%;--y:72%;--d:2.8s;--s:4px;--c:#c084fc"></span>
+      <span class="ldr-m__pt" style="--x:68%;--y:65%;--d:1.9s;--s:2px;--c:#818cf8"></span>
+      <span class="ldr-m__pt" style="--x:50%;--y:28%;--d:3.2s;--s:3px;--c:#22d3ee"></span>
+      <span class="ldr-m__pt" style="--x:90%;--y:44%;--d:2.4s;--s:2px;--c:#f0abfc"></span>
+      <span class="ldr-m__pt" style="--x:8%;--y:52%;--d:1.7s;--s:3px;--c:#22d3ee"></span>
+      <span class="ldr-m__pt" style="--x:38%;--y:88%;--d:2.6s;--s:2px;--c:#818cf8"></span>
+      <span class="ldr-m__pt" style="--x:74%;--y:82%;--d:1.3s;--s:4px;--c:#c084fc"></span>
+      <span class="ldr-m__pt" style="--x:55%;--y:8%;--d:3.0s;--s:2px;--c:#f0abfc"></span>
+      <span class="ldr-m__pt" style="--x:18%;--y:38%;--d:2.2s;--s:3px;--c:#22d3ee"></span>
+      <span class="ldr-m__pt" style="--x:92%;--y:76%;--d:1.6s;--s:2px;--c:#818cf8"></span>
+    </div>
+
+    <!-- Central avatar glow + icon -->
+    <div class="ldr-m__avatar">
+      <div class="ldr-m__avatar-ring ldr-m__avatar-ring--1"></div>
+      <div class="ldr-m__avatar-ring ldr-m__avatar-ring--2"></div>
+      <div class="ldr-m__avatar-ring ldr-m__avatar-ring--3"></div>
+      <div class="ldr-m__avatar-core">
+        <img src="assets/images/icons/favicon-img.jpg" alt="" class="ldr-m__avatar-img" />
+        <div class="ldr-m__avatar-shine"></div>
+      </div>
+      <!-- Orbiting dot -->
+      <div class="ldr-m__orbit-track">
+        <div class="ldr-m__orbit-dot"></div>
+      </div>
+    </div>
+
+    <!-- Floating tech tags -->
+    <div class="ldr-m__tags">
+      <span class="ldr-m__tag ldr-m__tag--1">🐍 Python</span>
+      <span class="ldr-m__tag ldr-m__tag--2">🤖 AI / ML</span>
+      <span class="ldr-m__tag ldr-m__tag--3">📷 CV</span>
+      <span class="ldr-m__tag ldr-m__tag--4">⚡ FastAPI</span>
+    </div>
+
+    <!-- Data-stream lines -->
+    <div class="ldr-m__streams">
+      <div class="ldr-m__stream ldr-m__stream--1"></div>
+      <div class="ldr-m__stream ldr-m__stream--2"></div>
+      <div class="ldr-m__stream ldr-m__stream--3"></div>
+    </div>
+  </div>
+  <!-- ═══ END MOBILE SPLASH LAYER ═══ -->
+
   <!-- Text / UI panel (absolute overlay at bottom) -->
   <div class="loader__panel">
     <div class="loader__name">
@@ -738,7 +803,7 @@
           <div class="about__info-item"><i class="fa-solid fa-code"></i><span>Python · Java · JavaScript · C · C++ · Dart</span></div>
           <div class="about__info-item"><i class="fa-solid fa-globe"></i><span>Building impactful AI solutions for real-world problems</span></div>
           <div class="about__info-item"><i class="fa-solid fa-envelope"></i>
-            <a href="mailto:shyamkishorsah@gmail.com" style="color:var(--color-primary-light)">shyamkishorsah@gmail.com</a>
+            <a href="mailto:shyamkishorsah950@gmail.com" style="color:var(--color-primary-light)">shyamkishorsah950@gmail.com</a>
           </div>
         </div>
 
@@ -1903,7 +1968,7 @@
       </details>
       <details class="faq__item card card--glass">
         <summary class="faq__question"><span>&#x1F4E7; How can I contact you?</span><i class="fa-solid fa-chevron-down faq__chevron"></i></summary>
-        <p class="faq__answer">The best way to reach me is via email at <a href="mailto:shyamkishorsah@gmail.com" style="color:var(--color-primary-light)">shyamkishorsah@gmail.com</a>. You can also connect on LinkedIn or GitHub. I typically respond within 24 hours.</p>
+        <p class="faq__answer">The best way to reach me is via email at <a href="mailto:shyamkishorsah950@gmail.com" style="color:var(--color-primary-light)">shyamkishorsah950@gmail.com</a>. You can also connect on LinkedIn or GitHub. I typically respond within 24 hours.</p>
       </details>
     </div>
   </div>
@@ -1950,7 +2015,7 @@
         <a href="https://www.youtube.com/@ShyamKishorSah789" target="_blank" rel="noopener" class="btn btn--social" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
         <a href="https://www.instagram.com/shyamkishorsah789" target="_blank" rel="noopener" class="btn btn--social" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
         <a href="https://www.facebook.com/ShyamKishorSah650" target="_blank" rel="noopener" class="btn btn--social" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-        <a href="mailto:shyamkishorsah@gmail.com" class="btn btn--social" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+        <a href="mailto:shyamkishorsah950@gmail.com" class="btn btn--social" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
       </div>
     </div>
   </div>
@@ -2098,7 +2163,7 @@
             <span class="footer__contact-icon footer__contact-icon--email"><i class="fa-solid fa-envelope"></i></span>
             <div>
               <span class="footer__contact-label">Email</span>
-              <a href="mailto:shyamkishorsah@gmail.com" class="footer__contact-value footer__contact-value--link">shyamkishorsah@gmail.com</a>
+              <a href="mailto:shyamkishorsah950@gmail.com" class="footer__contact-value footer__contact-value--link">shyamkishorsah950@gmail.com</a>
             </div>
           </li>
           <li class="footer__contact-item">

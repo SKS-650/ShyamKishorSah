@@ -56,7 +56,7 @@ class CustomCursor {
         position: fixed;
         top: 0; left: 0;
         pointer-events: none;
-        z-index: var(--z-cursor, 9999);
+        z-index: var(--z-cursor, 10000);
         will-change: transform;
         transition: opacity 0.3s ease;
       }
@@ -177,7 +177,11 @@ class CustomCursor {
       'a', 'button', '[role="button"]', '.btn',
       '.card', '.navbar__logo', '.footer__back-top',
       'input[type="submit"]', 'label', 'select',
-      '.skill-chip', '.tag', '.badge'
+      '.skill-chip', '.tag', '.badge',
+      /* Lightbox & modal interactive elements */
+      '.lb-close', '.lb-arrow', '.lightbox-close',
+      '.lightbox-nav', '.lightbox-prev', '.lightbox-next',
+      '.modal__close', '[data-modal-close]', '[data-modal-open]'
     ].join(', ');
 
     const textSelectors = 'input[type="text"], input[type="email"], textarea';

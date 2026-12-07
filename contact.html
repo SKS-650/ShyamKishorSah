@@ -37,9 +37,53 @@
 <body class="loading">
 <div class="page-transition" aria-hidden="true"></div>
 <div id="page-loader" aria-hidden="true">
-  <!-- Full-screen 3-D canvas (behind everything) -->
   <canvas id="loader-canvas"></canvas>
-  <!-- Text / UI panel (absolute overlay at bottom) -->
+  <div class="ldr-m" aria-hidden="true">
+    <div class="ldr-m__orb ldr-m__orb--1"></div>
+    <div class="ldr-m__orb ldr-m__orb--2"></div>
+    <div class="ldr-m__orb ldr-m__orb--3"></div>
+    <div class="ldr-m__ring ldr-m__ring--1"></div>
+    <div class="ldr-m__ring ldr-m__ring--2"></div>
+    <div class="ldr-m__ring ldr-m__ring--3"></div>
+    <div class="ldr-m__grid"></div>
+    <div class="ldr-m__particles">
+      <span class="ldr-m__pt" style="--x:12%;--y:18%;--d:2.1s;--s:3px;--c:#818cf8"></span>
+      <span class="ldr-m__pt" style="--x:82%;--y:12%;--d:1.4s;--s:2px;--c:#22d3ee"></span>
+      <span class="ldr-m__pt" style="--x:28%;--y:72%;--d:2.8s;--s:4px;--c:#c084fc"></span>
+      <span class="ldr-m__pt" style="--x:68%;--y:65%;--d:1.9s;--s:2px;--c:#818cf8"></span>
+      <span class="ldr-m__pt" style="--x:50%;--y:28%;--d:3.2s;--s:3px;--c:#22d3ee"></span>
+      <span class="ldr-m__pt" style="--x:90%;--y:44%;--d:2.4s;--s:2px;--c:#f0abfc"></span>
+      <span class="ldr-m__pt" style="--x:8%;--y:52%;--d:1.7s;--s:3px;--c:#22d3ee"></span>
+      <span class="ldr-m__pt" style="--x:38%;--y:88%;--d:2.6s;--s:2px;--c:#818cf8"></span>
+      <span class="ldr-m__pt" style="--x:74%;--y:82%;--d:1.3s;--s:4px;--c:#c084fc"></span>
+      <span class="ldr-m__pt" style="--x:55%;--y:8%;--d:3.0s;--s:2px;--c:#f0abfc"></span>
+      <span class="ldr-m__pt" style="--x:18%;--y:38%;--d:2.2s;--s:3px;--c:#22d3ee"></span>
+      <span class="ldr-m__pt" style="--x:92%;--y:76%;--d:1.6s;--s:2px;--c:#818cf8"></span>
+    </div>
+    <div class="ldr-m__avatar">
+      <div class="ldr-m__avatar-ring ldr-m__avatar-ring--1"></div>
+      <div class="ldr-m__avatar-ring ldr-m__avatar-ring--2"></div>
+      <div class="ldr-m__avatar-ring ldr-m__avatar-ring--3"></div>
+      <div class="ldr-m__avatar-core">
+        <img src="assets/images/icons/favicon-img.jpg" alt="" class="ldr-m__avatar-img" />
+        <div class="ldr-m__avatar-shine"></div>
+      </div>
+      <div class="ldr-m__orbit-track">
+        <div class="ldr-m__orbit-dot"></div>
+      </div>
+    </div>
+    <div class="ldr-m__tags">
+      <span class="ldr-m__tag ldr-m__tag--1">&#x1F40D; Python</span>
+      <span class="ldr-m__tag ldr-m__tag--2">&#x1F916; AI / ML</span>
+      <span class="ldr-m__tag ldr-m__tag--3">&#x1F4F7; CV</span>
+      <span class="ldr-m__tag ldr-m__tag--4">&#x26A1; FastAPI</span>
+    </div>
+    <div class="ldr-m__streams">
+      <div class="ldr-m__stream ldr-m__stream--1"></div>
+      <div class="ldr-m__stream ldr-m__stream--2"></div>
+      <div class="ldr-m__stream ldr-m__stream--3"></div>
+    </div>
+  </div>
   <div class="loader__panel">
     <div class="loader__name">
       <span class="loader__name-first">SHYAM</span>
@@ -58,11 +102,11 @@
       <span class="loader__status-text">Initializing systems</span>
     </div>
   </div>
-  <!-- HUD corners -->
   <div class="loader__corner loader__corner--tl"></div>
   <div class="loader__corner loader__corner--tr"></div>
   <div class="loader__corner loader__corner--bl"></div>
   <div class="loader__corner loader__corner--br"></div>
+</div>
 </div>
 
 <!-- Scroll Progress -->
@@ -174,13 +218,13 @@
           <!-- Contact Detail Cards -->
           <div class="contact__detail-cards">
 
-            <a href="mailto:shyamkishorsah@gmail.com" class="contact__detail-card card card--glass hover-lift" aria-label="Send email">
+            <a href="mailto:shyamkishorsah950@gmail.com" class="contact__detail-card card card--glass hover-lift" aria-label="Send email">
               <div class="contact__detail-icon" style="background:rgba(37,99,235,0.15);color:var(--color-primary-light)">
                 <i class="fa-solid fa-envelope" aria-hidden="true"></i>
               </div>
               <div class="contact__detail-text">
                 <p class="contact__detail-label">Email</p>
-                <p class="contact__detail-value">shyamkishorsah@gmail.com</p>
+                <p class="contact__detail-value">shyamkishorsah950@gmail.com</p>
               </div>
               <i class="fa-solid fa-arrow-right contact__detail-arrow" aria-hidden="true"></i>
             </a>
@@ -389,7 +433,7 @@
                 <p style="color:var(--color-danger);font-size:var(--fs-sm);display:flex;align-items:center;gap:var(--space-2)">
                   <i class="fa-solid fa-circle-exclamation"></i>
                   Something went wrong. Please try again or email me directly at
-                  <a href="mailto:shyamkishorsah@gmail.com" style="color:var(--color-primary-light)">shyamkishorsah@gmail.com</a>
+                  <a href="mailto:shyamkishorsah950@gmail.com" style="color:var(--color-primary-light)">shyamkishorsah950@gmail.com</a>
                 </p>
               </div>
 
@@ -506,14 +550,14 @@
           <div class="social-showcase-card__cta"><span>Follow</span><i class="fa-solid fa-arrow-right"></i></div>
         </a>
 
-        <a href="mailto:shyamkishorsah@gmail.com" class="social-showcase-card card card--glass" data-aos="fade-up" data-aos-delay="120" data-tilt aria-label="Email">
+        <a href="mailto:shyamkishorsah950@gmail.com" class="social-showcase-card card card--glass" data-aos="fade-up" data-aos-delay="120" data-tilt aria-label="Email">
           <div class="social-showcase-card__icon" style="background:rgba(37,99,235,0.15)">
             <i class="fa-solid fa-envelope" style="color:var(--color-primary-light)"></i>
           </div>
           <div class="social-showcase-card__info">
             <h3>Email</h3>
             <p>Direct &amp; Professional</p>
-            <p class="social-showcase-card__handle">shyamkishorsah@gmail.com</p>
+            <p class="social-showcase-card__handle">shyamkishorsah950@gmail.com</p>
           </div>
           <div class="social-showcase-card__cta"><span>Email</span><i class="fa-solid fa-arrow-right"></i></div>
         </a>
@@ -535,7 +579,7 @@
           I'm Shyam ? a final-year BE Computer Engineering student from Nepal with a passion for AI and building impactful products. Let's collaborate and create something the world needs.
         </p>
         <div style="display:flex;gap:var(--space-4);justify-content:center;flex-wrap:wrap;margin-top:var(--space-8)">
-          <a href="mailto:shyamkishorsah@gmail.com" class="btn btn--gradient btn--lg magnetic">
+          <a href="mailto:shyamkishorsah950@gmail.com" class="btn btn--gradient btn--lg magnetic">
             <i class="fa-solid fa-envelope"></i> Email Me Directly
           </a>
           <a href="projects.html" class="btn btn--outline btn--lg" data-transition>
@@ -645,7 +689,7 @@
             <span class="footer__contact-icon footer__contact-icon--email"><i class="fa-solid fa-envelope"></i></span>
             <div>
               <span class="footer__contact-label">Email</span>
-              <a href="mailto:shyamkishorsah@gmail.com" class="footer__contact-value footer__contact-value--link">shyamkishorsah@gmail.com</a>
+              <a href="mailto:shyamkishorsah950@gmail.com" class="footer__contact-value footer__contact-value--link">shyamkishorsah950@gmail.com</a>
             </div>
           </li>
           <li class="footer__contact-item">
@@ -744,17 +788,17 @@
     text.textContent = 'Opening mail app...';
     ok.style.display = err.style.display = 'none';
 
-    const mailtoLink = `mailto:shyamkishorsah@gmail.com?subject=${encodeURIComponent(`Portfolio Contact: ${subject}`)}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\nInquiry Type: ${type || 'Not specified'}\nBudget: ${budget || 'Not specified'}\n\nMessage:\n${message}`)}`;
+    const mailtoLink = `mailto:shyamkishorsah950@gmail.com?subject=${encodeURIComponent(`Portfolio Contact: ${subject}`)}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\nInquiry Type: ${type || 'Not specified'}\nBudget: ${budget || 'Not specified'}\n\nMessage:\n${message}`)}`;
 
     try {
       window.location.href = mailtoLink;
       await new Promise(r => setTimeout(r, 800));
-      ok.querySelector('p').innerHTML = '<i class="fa-solid fa-circle-check"></i> Your mail app should open with your message ready. If it does not, email me directly at <a href="mailto:shyamkishorsah@gmail.com" style="color:var(--color-primary-light)">shyamkishorsah@gmail.com</a>.';
+      ok.querySelector('p').innerHTML = '<i class="fa-solid fa-circle-check"></i> Your mail app should open with your message ready. If it does not, email me directly at <a href="mailto:shyamkishorsah950@gmail.com" style="color:var(--color-primary-light)">shyamkishorsah950@gmail.com</a>.';
       ok.style.display = 'block';
       this.reset();
     } catch (_) {
       err.style.display = 'block';
-      err.querySelector('p').innerHTML = '<i class="fa-solid fa-circle-exclamation"></i> Please try again or email me directly at <a href="mailto:shyamkishorsah@gmail.com" style="color:var(--color-primary-light)">shyamkishorsah@gmail.com</a>.';
+      err.querySelector('p').innerHTML = '<i class="fa-solid fa-circle-exclamation"></i> Please try again or email me directly at <a href="mailto:shyamkishorsah950@gmail.com" style="color:var(--color-primary-light)">shyamkishorsah950@gmail.com</a>.';
     } finally {
       btn.disabled = false;
       icon.className = 'fa-solid fa-paper-plane';

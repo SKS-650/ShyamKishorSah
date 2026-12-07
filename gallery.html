@@ -44,9 +44,53 @@
 
 <div class="page-transition" aria-hidden="true"></div>
 <div id="page-loader" aria-hidden="true">
-  <!-- Full-screen 3-D canvas (behind everything) -->
   <canvas id="loader-canvas"></canvas>
-  <!-- Text / UI panel (absolute overlay at bottom) -->
+  <div class="ldr-m" aria-hidden="true">
+    <div class="ldr-m__orb ldr-m__orb--1"></div>
+    <div class="ldr-m__orb ldr-m__orb--2"></div>
+    <div class="ldr-m__orb ldr-m__orb--3"></div>
+    <div class="ldr-m__ring ldr-m__ring--1"></div>
+    <div class="ldr-m__ring ldr-m__ring--2"></div>
+    <div class="ldr-m__ring ldr-m__ring--3"></div>
+    <div class="ldr-m__grid"></div>
+    <div class="ldr-m__particles">
+      <span class="ldr-m__pt" style="--x:12%;--y:18%;--d:2.1s;--s:3px;--c:#818cf8"></span>
+      <span class="ldr-m__pt" style="--x:82%;--y:12%;--d:1.4s;--s:2px;--c:#22d3ee"></span>
+      <span class="ldr-m__pt" style="--x:28%;--y:72%;--d:2.8s;--s:4px;--c:#c084fc"></span>
+      <span class="ldr-m__pt" style="--x:68%;--y:65%;--d:1.9s;--s:2px;--c:#818cf8"></span>
+      <span class="ldr-m__pt" style="--x:50%;--y:28%;--d:3.2s;--s:3px;--c:#22d3ee"></span>
+      <span class="ldr-m__pt" style="--x:90%;--y:44%;--d:2.4s;--s:2px;--c:#f0abfc"></span>
+      <span class="ldr-m__pt" style="--x:8%;--y:52%;--d:1.7s;--s:3px;--c:#22d3ee"></span>
+      <span class="ldr-m__pt" style="--x:38%;--y:88%;--d:2.6s;--s:2px;--c:#818cf8"></span>
+      <span class="ldr-m__pt" style="--x:74%;--y:82%;--d:1.3s;--s:4px;--c:#c084fc"></span>
+      <span class="ldr-m__pt" style="--x:55%;--y:8%;--d:3.0s;--s:2px;--c:#f0abfc"></span>
+      <span class="ldr-m__pt" style="--x:18%;--y:38%;--d:2.2s;--s:3px;--c:#22d3ee"></span>
+      <span class="ldr-m__pt" style="--x:92%;--y:76%;--d:1.6s;--s:2px;--c:#818cf8"></span>
+    </div>
+    <div class="ldr-m__avatar">
+      <div class="ldr-m__avatar-ring ldr-m__avatar-ring--1"></div>
+      <div class="ldr-m__avatar-ring ldr-m__avatar-ring--2"></div>
+      <div class="ldr-m__avatar-ring ldr-m__avatar-ring--3"></div>
+      <div class="ldr-m__avatar-core">
+        <img src="assets/images/icons/favicon-img.jpg" alt="" class="ldr-m__avatar-img" />
+        <div class="ldr-m__avatar-shine"></div>
+      </div>
+      <div class="ldr-m__orbit-track">
+        <div class="ldr-m__orbit-dot"></div>
+      </div>
+    </div>
+    <div class="ldr-m__tags">
+      <span class="ldr-m__tag ldr-m__tag--1">&#x1F40D; Python</span>
+      <span class="ldr-m__tag ldr-m__tag--2">&#x1F916; AI / ML</span>
+      <span class="ldr-m__tag ldr-m__tag--3">&#x1F4F7; CV</span>
+      <span class="ldr-m__tag ldr-m__tag--4">&#x26A1; FastAPI</span>
+    </div>
+    <div class="ldr-m__streams">
+      <div class="ldr-m__stream ldr-m__stream--1"></div>
+      <div class="ldr-m__stream ldr-m__stream--2"></div>
+      <div class="ldr-m__stream ldr-m__stream--3"></div>
+    </div>
+  </div>
   <div class="loader__panel">
     <div class="loader__name">
       <span class="loader__name-first">SHYAM</span>
@@ -65,11 +109,11 @@
       <span class="loader__status-text">Initializing systems</span>
     </div>
   </div>
-  <!-- HUD corners -->
   <div class="loader__corner loader__corner--tl"></div>
   <div class="loader__corner loader__corner--tr"></div>
   <div class="loader__corner loader__corner--bl"></div>
   <div class="loader__corner loader__corner--br"></div>
+</div>
 </div>
 <!-- Scroll Progress -->
 <div id="scroll-progress" aria-hidden="true"></div>
@@ -998,7 +1042,7 @@
             <span class="footer__contact-icon footer__contact-icon--email"><i class="fa-solid fa-envelope"></i></span>
             <div>
               <span class="footer__contact-label">Email</span>
-              <a href="mailto:shyamkishorsah@gmail.com" class="footer__contact-value footer__contact-value--link">shyamkishorsah@gmail.com</a>
+              <a href="mailto:shyamkishorsah950@gmail.com" class="footer__contact-value footer__contact-value--link">shyamkishorsah950@gmail.com</a>
             </div>
           </li>
           <li class="footer__contact-item">
@@ -1268,7 +1312,7 @@
     display: none;
     position: fixed;
     inset: 0;
-    z-index: 9999;
+    z-index: 9000;
     background: rgba(0,0,0,0.92);
     backdrop-filter: blur(8px);
     align-items: center;
@@ -1325,7 +1369,7 @@
     border: none;
     color: #fff;
     font-size: 1rem;
-    cursor: pointer;
+    cursor: none;
     display: flex; align-items: center; justify-content: center;
     transition: background 0.2s, transform 0.2s;
     z-index: 10;
@@ -1342,10 +1386,10 @@
     border: none;
     color: #fff;
     font-size: 1.1rem;
-    cursor: pointer;
+    cursor: none;
     display: flex; align-items: center; justify-content: center;
     transition: background 0.2s, transform 0.25s;
-    z-index: 10000;
+    z-index: 9001;
     backdrop-filter: blur(4px);
   }
   .lb-arrow:hover { background: var(--color-primary); }
@@ -1366,7 +1410,7 @@
     border-radius: 99px;
     letter-spacing: 0.06em;
     backdrop-filter: blur(6px);
-    z-index: 10000;
+    z-index: 9001;
   }
 </style>
 

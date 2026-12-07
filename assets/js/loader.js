@@ -1,43 +1,26 @@
 /**
- * SHYAM KISHOR SAH — 3D Intro Loader
- *
- * Mobile-smooth strategy
- * ──────────────────────
- * • Detect low-end / mobile early; use a drastically reduced scene.
- * • On very-low-end (no WebGL or < 4 cores) fall straight to CSS-only mode
- *   — no Three.js at all, just the text panel with pure CSS animations.
- * • Cap delta-time so a tab-switch / GC pause never causes a visual jump.
- * • All panel CSS animations use transform + opacity only (compositor-safe).
- * • Letter stagger delays increased on mobile so they don't compete with GPU.
- * • Pixel-ratio capped at 1 on mobile (not 1.5) to halve fill cost.
- * • requestIdleCallback used for non-visual work where available.
+ * SHYAM KISHOR SAH — Intro Loader
+ * Desktop : Full Three.js 3-D scene, full-viewport canvas.
+ * Mobile  : Pure-CSS animated splash (no WebGL).
  */
 (function () {
   'use strict';
 
-  const $ = id => document.getElementById(id);
+  const $  = id  => document.getElementById(id);
   const qs = sel => document.querySelector(sel);
 
-  /* ── Device tier ─────────────────────────────────────────
-     TIER 0 = no WebGL / very low-end → CSS-only fallback
-     TIER 1 = mobile / mid-range      → minimal 3D scene
-     TIER 2 = desktop / high-end      → full 3D scene          */
-  const W0 = window.innerWidth;
-  const isMobile    = W0 < 768;
-  const isSmall     = W0 < 480;
-  const cores       = navigator.hardwareConcurrency || 2;
-  const lowEnd      = isMobile && cores <= 2;
+  /* ─── Device detection ───────────────────────────────────── */
+  const isMobile = window.innerWidth < 768;
+  const isSmall  = window.innerWidth < 480;
 
   function hasWebGL() {
     try {
       const c = document.createElement('canvas');
       return !!(c.getContext('webgl') || c.getContext('experimental-webgl'));
-    } catch { return false; }
+    } catch (_) { return false; }
   }
 
-  const TIER = (!hasWebGL() || lowEnd) ? 0 : isMobile ? 1 : 2;
-
-  /* ── Status messages ─────────────────────────────────────── */
+  /* ─── Status cycling ─────────────────────────────────────── */
   const STATUS = [
     'Initializing systems',
     'Loading AI modules',
@@ -51,7 +34,7 @@
   let progress = 0, target = 0, sIdx = 0, stTimer = null, barRaf = null;
   const setTarget = v => { target = Math.min(v, 100); };
 
-  /* ── Hide ────────────────────────────────────────────────── */
+  /* ─── Hide loader ────────────────────────────────────────── */
   function hide() {
     setTarget(100);
     clearInterval(stTimer);
@@ -62,21 +45,19 @@
       document.body.classList.remove('loading');
       if (window.__ldrRaf) cancelAnimationFrame(window.__ldrRaf);
       if (barRaf)           cancelAnimationFrame(barRaf);
-    }, TIER === 0 ? 300 : 500);
+    }, 500);
   }
 
-  /* ── Boot ────────────────────────────────────────────────── */
+  /* ─── Boot ───────────────────────────────────────────────── */
   function boot() {
     if (!$('page-loader')) return;
 
-    /* Progress milestones — faster on mobile so it doesn't drag */
     const spd = isMobile ? 0.65 : 1;
     setTarget(12);
     setTimeout(() => setTarget(40),  Math.round(400  * spd));
     setTimeout(() => setTarget(68),  Math.round(1000 * spd));
     setTimeout(() => setTarget(88),  Math.round(1700 * spd));
 
-    /* Status text rotation — slower on mobile to reduce DOM thrash */
     stTimer = setInterval(() => {
       const el = qs('.loader__status-text');
       if (!el) return;
@@ -90,73 +71,38 @@
       }, 180);
     }, isMobile ? 650 : 480);
 
-    /* Hide triggers */
     window.addEventListener('load', () => setTimeout(hide, isMobile ? 1400 : 2000));
     setTimeout(hide, isMobile ? 4500 : 5500);
 
     revealLetters();
     runBar();
 
-    if (TIER === 0) {
-      cssOnlyFallback();
+    if (isMobile) {
+      initMobileSplash();
     } else {
-      tryBuildScene();
+      if (hasWebGL()) tryBuildScene();
+      else            cssOnlyFallback();
     }
   }
 
-  /* ── CSS-only fallback for no-WebGL / very low-end ──────── */
-  function cssOnlyFallback() {
-    const canvas = $('loader-canvas');
-    if (canvas) canvas.style.display = 'none';
-    const el = $('page-loader');
-    if (el) el.classList.add('loader--css-only');
-  }
-
-  /* ── Guarantee Three.js is present ──────────────────────── */
-  function tryBuildScene() {
-    if (typeof THREE !== 'undefined') {
-      buildScene();
-      return;
-    }
-    let attempts = 0;
-    const poll = setInterval(() => {
-      attempts++;
-      if (typeof THREE !== 'undefined') {
-        clearInterval(poll);
-        buildScene();
-      } else if (attempts > 40) {
-        clearInterval(poll);
-        const s = document.createElement('script');
-        s.src    = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
-        s.onload  = buildScene;
-        s.onerror = cssOnlyFallback;
-        document.head.appendChild(s);
-      }
-    }, 50);
-  }
-
-  /* ── Progress bar rAF ────────────────────────────────────── */
+  /* ─── Progress bar ───────────────────────────────────────── */
   function runBar() {
-    const bar = qs('.loader__progress');
-    const pct = qs('.loader__percent');
-    /* Slower lerp on mobile = smoother visual even at 30fps */
+    const bar  = qs('.loader__progress');
+    const pct  = qs('.loader__percent');
     const lerp = isMobile ? 0.045 : 0.06;
     function tick() {
       progress += (target - progress) * lerp;
-      if (bar) bar.style.width = progress.toFixed(1) + '%';
+      if (bar) bar.style.width  = progress.toFixed(1) + '%';
       if (pct) pct.textContent  = Math.floor(progress) + '%';
       barRaf = requestAnimationFrame(tick);
     }
     tick();
   }
 
-  /* ── Letter stagger ──────────────────────────────────────── */
+  /* ─── Letter stagger ─────────────────────────────────────── */
   function revealLetters() {
-    /* Wider stagger on mobile: letters reveal more slowly so GPU
-       isn't flooded at the same instant as the first render frame  */
-    const baseGap  = isMobile ? 220 : 150;   /* ms between name parts */
-    const charGap  = isMobile ?  60 :  45;   /* ms between characters */
-
+    const baseGap = isMobile ? 220 : 150;
+    const charGap = isMobile ?  60 :  45;
     document.querySelectorAll(
       '.loader__name-first,.loader__name-middle,.loader__name-last'
     ).forEach((el, pi) => {
@@ -164,195 +110,220 @@
       el.innerHTML = '';
       [...txt].forEach((ch, ci) => {
         const s = document.createElement('span');
-        s.className   = 'loader__letter';
-        s.textContent = ch;
+        s.className         = 'loader__letter';
+        s.textContent       = ch;
         s.style.animationDelay = (pi * baseGap + ci * charGap) + 'ms';
         el.appendChild(s);
       });
     });
   }
 
-  /* ══════════════════════════════════════════════════════════
-     THREE.JS SCENE
-     ══════════════════════════════════════════════════════════ */
+  /* ─── CSS-only fallback ──────────────────────────────────── */
+  function cssOnlyFallback() {
+    const cv = $('loader-canvas');
+    if (cv) cv.style.display = 'none';
+    const el = $('page-loader');
+    if (el) el.classList.add('loader--css-only');
+  }
+
+  /* ─── Mobile CSS splash JS touches ──────────────────────── */
+  function initMobileSplash() {
+    document.querySelectorAll('.ldr-m__stream').forEach((el, i) => {
+      el.style.animationDelay = (0.3 + i * 0.3) + 's';
+    });
+
+    const avatar = qs('.ldr-m__avatar');
+    if (avatar) {
+      let t = 0;
+      const floatAvatar = () => {
+        t += 0.018;
+        avatar.style.transform = `translate(-50%, calc(-58% + ${Math.sin(t) * 6}px))`;
+        requestAnimationFrame(floatAvatar);
+      };
+      setTimeout(() => requestAnimationFrame(floatAvatar), 1100);
+    }
+
+    const pts = document.querySelectorAll('.ldr-m__pt');
+    if (pts.length) {
+      setInterval(() => {
+        const pt = pts[Math.floor(Math.random() * pts.length)];
+        pt.style.transform = 'scale(2.2)';
+        pt.style.opacity   = '1';
+        setTimeout(() => { pt.style.transform = ''; pt.style.opacity = ''; }, 400);
+      }, 500);
+    }
+  }
+
+  /* ─── Guarantee Three.js ─────────────────────────────────── */
+  function tryBuildScene() {
+    if (typeof THREE !== 'undefined') { buildScene(); return; }
+    let attempts = 0;
+    const poll = setInterval(() => {
+      if (typeof THREE !== 'undefined') { clearInterval(poll); buildScene(); return; }
+      if (++attempts > 40) {
+        clearInterval(poll);
+        const s   = document.createElement('script');
+        s.src     = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+        s.onload  = buildScene;
+        s.onerror = cssOnlyFallback;
+        document.head.appendChild(s);
+      }
+    }, 50);
+  }
+
+  /* ═══════════════════════════════════════════════════════════
+     THREE.JS SCENE  —  Desktop
+     Every object at world-origin (0,0,0).
+     Renderer buffer = canvas.clientWidth × canvas.clientHeight
+     so it always matches the CSS-sized canvas exactly.
+     ═══════════════════════════════════════════════════════════ */
   function buildScene() {
     if (typeof THREE === 'undefined') return;
     const canvas = $('loader-canvas');
     if (!canvas) return;
 
-    const mobile = TIER < 2;    /* Tier 1 = mobile, same as old `isMobile` */
-    const small  = isSmall;
-    let W = window.innerWidth, H = window.innerHeight;
+    /* Read the actual CSS-rendered size of the canvas element.
+       This is always correct because CSS sets inset:0 width:100%.  */
+    const getSize = () => ({
+      w: canvas.clientWidth  || window.innerWidth,
+      h: canvas.clientHeight || window.innerHeight,
+    });
 
-    /* ── Renderer — mobile: no antialias, pixelRatio capped at 1 ── */
+    let { w: W, h: H } = getSize();
+
+    /* Renderer — opaque, no inline-style injection (updateStyle=false) */
     const renderer = new THREE.WebGLRenderer({
       canvas,
-      alpha      : true,
-      antialias  : TIER === 2,
-      powerPreference: mobile ? 'low-power' : 'high-performance',
-      precision  : mobile ? 'mediump' : 'highp',
+      alpha           : false,
+      antialias       : true,
+      powerPreference : 'high-performance',
+      precision       : 'highp',
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, mobile ? 1 : 2));
-    renderer.setSize(W, H);
-    renderer.setClearColor(0x000000, 0);
-    renderer.shadowMap.enabled = false;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(W, H, false);           /* false → don't set canvas style */
+    renderer.setClearColor(0x05070f, 1);
 
+    /* Scene */
     const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x05070f);
 
-    /* ── Camera ──────────────────────────────────────────────
-       Mobile: wider FOV + closer camera so the scene fills the
-       screen even though it has fewer geometry pieces            */
-    const fov  = small ? 80 : mobile ? 72 : 55;
-    const camZ = small ? 14 : mobile ? 16 : 22;
-    const camY = mobile ? 1.5 : 2.5;
+    /* Fog adds depth, hides scene edges */
+    scene.fog = new THREE.FogExp2(0x05070f, 0.028);
 
-    const camera = new THREE.PerspectiveCamera(fov, W / H, 0.1, 500);
-    camera.position.set(0, camY, camZ);
-    camera.lookAt(0, camY, 0);
+    /* ── Camera ───────────────────────────────────────────── */
+    const camera = new THREE.PerspectiveCamera(55, W / H, 0.1, 500);
+    camera.position.set(0, 0, 24);
+    camera.lookAt(0, 0, 0);
 
-    /* ── Lights — fewer on mobile, same visual warmth ────────── */
-    scene.add(new THREE.AmbientLight(0x0a1628, mobile ? 4 : 3));
+    /* ── Lights ───────────────────────────────────────────── */
+    scene.add(new THREE.AmbientLight(0x0a1628, 3.5));
 
-    const pl1 = new THREE.PointLight(0x6366f1, mobile ? 22 : 18, 80);
+    const pl1 = new THREE.PointLight(0x6366f1, 20, 90);
     pl1.position.set(6, 8, 8);
     scene.add(pl1);
 
-    const pl2 = new THREE.PointLight(0x06b6d4, mobile ? 18 : 14, 80);
+    const pl2 = new THREE.PointLight(0x06b6d4, 16, 90);
     pl2.position.set(-6, -4, 6);
     scene.add(pl2);
 
-    /* Third light only on desktop — saves draw calls on mobile */
-    if (TIER === 2) {
-      const pl3 = new THREE.PointLight(0xc084fc, 10, 60);
-      pl3.position.set(0, 12, -6);
-      scene.add(pl3);
-      const pl4 = new THREE.PointLight(0xf0abfc, 8, 50);
-      pl4.position.set(-8, 0, 2);
-      scene.add(pl4);
-    }
+    const pl3 = new THREE.PointLight(0xc084fc, 12, 70);
+    pl3.position.set(0, 10, -6);
+    scene.add(pl3);
 
-    /* ── DNA Helix ───────────────────────────────────────────
-       Mobile: fewer steps, simpler geometry segments           */
+    const pl4 = new THREE.PointLight(0xf0abfc, 10, 60);
+    pl4.position.set(-8, 0, 2);
+    scene.add(pl4);
+
+    /* ── DNA Helix ────────────────────────────────────────── */
     const helix = new THREE.Group();
-    helix.position.y = camY;
     scene.add(helix);
 
-    const mA = new THREE.MeshStandardMaterial({ color:0x818cf8, emissive:0x4338ca, emissiveIntensity:0.9, roughness:0.1, metalness:0.9 });
-    const mB = new THREE.MeshStandardMaterial({ color:0x22d3ee, emissive:0x0891b2, emissiveIntensity:0.9, roughness:0.1, metalness:0.9 });
-    const mX = new THREE.MeshStandardMaterial({ color:0xc084fc, emissive:0x9333ea, emissiveIntensity:0.6, roughness:0.2, metalness:0.8, transparent:true, opacity:0.9 });
+    const mA = new THREE.MeshStandardMaterial({ color:0x818cf8, emissive:0x4338ca, emissiveIntensity:1.0, roughness:0.08, metalness:0.95 });
+    const mB = new THREE.MeshStandardMaterial({ color:0x22d3ee, emissive:0x0891b2, emissiveIntensity:1.0, roughness:0.08, metalness:0.95 });
+    const mX = new THREE.MeshStandardMaterial({ color:0xc084fc, emissive:0x9333ea, emissiveIntensity:0.7, roughness:0.15, metalness:0.85, transparent:true, opacity:0.92 });
 
-    /* Geometry counts — dramatically cut on mobile */
-    const STEPS  = small ? 14 : mobile ? 18 : 36;
-    const HR     = small ? 1.2 : mobile ? 1.4 : 1.8;
-    const HP     = mobile ? 0.42 : 0.44;
-    const sphSeg = small ? 7 : mobile ? 8 : 16;
-    const sphR   = mobile ? 0.22 : 0.28;
-
-    const sg  = new THREE.SphereGeometry(sphR, sphSeg, sphSeg);
-    const cg  = new THREE.CylinderGeometry(0.05, 0.05, 1, 6);
+    const STEPS = 42, HR = 1.9, HP = 0.42;
+    const sg = new THREE.SphereGeometry(0.26, 18, 18);
+    const cg = new THREE.CylinderGeometry(0.045, 0.045, 1, 8);
 
     for (let i = 0; i < STEPS; i++) {
-      const a   = (i / STEPS) * Math.PI * 5;
-      const y   = (i - STEPS / 2) * HP;
-      const x1  = Math.cos(a) * HR, z1 = Math.sin(a) * HR;
-      const x2  = Math.cos(a + Math.PI) * HR, z2 = Math.sin(a + Math.PI) * HR;
+      const a  = (i / STEPS) * Math.PI * 5;
+      const y  = (i - STEPS / 2) * HP;
+      const x1 = Math.cos(a) * HR, z1 = Math.sin(a) * HR;
+      const x2 = Math.cos(a + Math.PI) * HR, z2 = Math.sin(a + Math.PI) * HR;
 
-      const s1 = new THREE.Mesh(sg, mA);
-      s1.position.set(x1, y, z1);
-      helix.add(s1);
+      const s1 = new THREE.Mesh(sg, mA); s1.position.set(x1, y, z1); helix.add(s1);
+      const s2 = new THREE.Mesh(sg, mB); s2.position.set(x2, y, z2); helix.add(s2);
 
-      const s2 = new THREE.Mesh(sg, mB);
-      s2.position.set(x2, y, z2);
-      helix.add(s2);
-
-      /* Cross-bars: every 3rd step on desktop, every 4th on mobile */
-      const barEvery = mobile ? 4 : 3;
-      if (i % barEvery === 0) {
+      if (i % 3 === 0) {
         const bar = new THREE.Mesh(cg, mX);
-        bar.position.set((x1 + x2) / 2, y, (z1 + z2) / 2);
+        bar.position.set((x1+x2)/2, y, (z1+z2)/2);
         bar.quaternion.setFromUnitVectors(
-          new THREE.Vector3(0, 1, 0),
-          new THREE.Vector3(x2 - x1, 0, z2 - z1).normalize()
+          new THREE.Vector3(0,1,0),
+          new THREE.Vector3(x2-x1, 0, z2-z1).normalize()
         );
-        bar.scale.set(1, Math.hypot(x2 - x1, z2 - z1), 1);
+        bar.scale.set(1, Math.hypot(x2-x1, z2-z1), 1);
         helix.add(bar);
       }
     }
 
-    /* ── Orbital torus rings ─────────────────────────────────
-       Mobile: only 2 rings (not 3), lower segment counts        */
-    const torusSeg = mobile ? 60 : 140;
-    const tubeSeg  = mobile ? 10 : 20;
-    const rs       = small ? 0.65 : mobile ? 0.78 : 1;
-
+    /* ── Torus rings ──────────────────────────────────────── */
     const mkTorus = (r, tube, col, em, op, rx, ry, rz) => {
-      const m = new THREE.MeshStandardMaterial({
-        color:col, emissive:em, emissiveIntensity:1.4,
-        roughness:0.05, metalness:1, transparent:true, opacity:op
-      });
-      const mesh = new THREE.Mesh(
-        new THREE.TorusGeometry(r, tube, tubeSeg, torusSeg),
-        m
-      );
+      const m    = new THREE.MeshStandardMaterial({ color:col, emissive:em, emissiveIntensity:1.6, roughness:0.04, metalness:1, transparent:true, opacity:op });
+      const mesh = new THREE.Mesh(new THREE.TorusGeometry(r, tube, 22, 160), m);
       mesh.rotation.set(rx, ry, rz);
       scene.add(mesh);
       return mesh;
     };
 
-    const t1 = mkTorus(5.5*rs, 0.055, 0x6366f1, 0x4338ca, 0.80,  Math.PI*0.08, 0,            0);
-    const t2 = mkTorus(6.8*rs, 0.040, 0x06b6d4, 0x0891b2, 0.60,  Math.PI*0.5,  Math.PI*0.15, Math.PI*0.1);
-    /* Third ring only on desktop */
-    const t3 = TIER === 2
-      ? mkTorus(7.8*rs, 0.030, 0xc084fc, 0x9333ea, 0.45, -Math.PI*0.3, Math.PI*0.4, Math.PI*0.2)
-      : null;
+    const t1 = mkTorus(5.5, 0.055, 0x6366f1, 0x4338ca, 0.85,  Math.PI*0.08, 0,            0);
+    const t2 = mkTorus(6.8, 0.040, 0x06b6d4, 0x0891b2, 0.65,  Math.PI*0.5,  Math.PI*0.15, Math.PI*0.1);
+    const t3 = mkTorus(7.9, 0.030, 0xc084fc, 0x9333ea, 0.50, -Math.PI*0.3,  Math.PI*0.4,  Math.PI*0.2);
 
-    /* ── Neural node ring ────────────────────────────────────
-       Mobile: fewer nodes, no edge lines (saves draw calls)     */
+    /* ── Extra outer ring for width fill ──────────────────── */
+    const t4 = mkTorus(9.5, 0.020, 0x22d3ee, 0x0891b2, 0.25, Math.PI*0.15, Math.PI*0.3, 0);
+
+    /* ── Neural nodes ─────────────────────────────────────── */
     const nodeGrp = new THREE.Group();
-    nodeGrp.position.y = camY;
     scene.add(nodeGrp);
 
-    const NC    = small ? 8 : mobile ? 10 : 20;
+    const NC    = 24;
     const nodes = [];
-    const nMat  = new THREE.MeshStandardMaterial({ color:0xc084fc, emissive:0x7c3aed, emissiveIntensity:1.2, roughness:0.05, metalness:1 });
-    const nGeo  = new THREE.SphereGeometry(0.14, mobile ? 7 : 12, mobile ? 7 : 12);
+    const nMat  = new THREE.MeshStandardMaterial({ color:0xc084fc, emissive:0x7c3aed, emissiveIntensity:1.4, roughness:0.04, metalness:1 });
+    const nGeo  = new THREE.SphereGeometry(0.14, 12, 12);
 
     for (let i = 0; i < NC; i++) {
       const a  = (i / NC) * Math.PI * 2;
-      const r  = (3.8 + Math.sin(i * 1.3) * 0.9) * (small ? 0.65 : mobile ? 0.78 : 1);
+      const r  = 4.0 + Math.sin(i * 1.3) * 0.9;
       const nd = new THREE.Mesh(nGeo, nMat.clone());
-      nd.position.set(Math.cos(a)*r, Math.sin(i*0.65)*2.2, Math.sin(a)*r);
+      nd.position.set(Math.cos(a)*r, Math.sin(i*0.65)*2.5, Math.sin(a)*r);
       nd.userData.by = nd.position.y;
       nd.userData.ph = i * 0.42;
       nodeGrp.add(nd);
       nodes.push(nd);
     }
 
-    /* Edge lines only on desktop — big GPU cost on mobile */
-    if (TIER === 2) {
-      const eMat = new THREE.LineBasicMaterial({ color:0x818cf8, transparent:true, opacity:0.22 });
-      nodes.forEach((nd, i) => {
-        [1, 5].forEach(d => {
-          const j = (i + d) % NC;
-          const g = new THREE.BufferGeometry().setFromPoints([nd.position, nodes[j].position]);
-          nodeGrp.add(new THREE.Line(g, eMat));
-        });
+    const eMat = new THREE.LineBasicMaterial({ color:0x818cf8, transparent:true, opacity:0.20 });
+    nodes.forEach((nd, i) => {
+      [1, 5, 9].forEach(d => {
+        const j = (i + d) % NC;
+        const g = new THREE.BufferGeometry().setFromPoints([nd.position, nodes[j].position]);
+        nodeGrp.add(new THREE.Line(g, eMat));
       });
-    }
+    });
 
-    /* ── Star-field particles ────────────────────────────────
-       Halved on mobile-small, quartered on small               */
-    const PC   = small ? 300 : mobile ? 500 : 1200;
-    const pp   = new Float32Array(PC * 3);
-    const pc   = new Float32Array(PC * 3);
-    const pal  = [[0.51,0.51,0.97],[0.13,0.83,0.93],[0.75,0.52,0.99],[1,1,1]];
+    /* ── Star-field ───────────────────────────────────────── */
+    const PC  = 1500;
+    const pp  = new Float32Array(PC * 3);
+    const pc  = new Float32Array(PC * 3);
+    const pal = [[0.51,0.51,0.97],[0.13,0.83,0.93],[0.75,0.52,0.99],[1,1,1],[0.94,0.67,0.98]];
 
     for (let i = 0; i < PC; i++) {
-      const r  = 8 + Math.random() * 14;
+      const r  = 12 + Math.random() * 20;
       const th = Math.random() * Math.PI * 2;
       const ph = Math.acos(2 * Math.random() - 1);
       pp[i*3]   = r * Math.sin(ph) * Math.cos(th);
-      pp[i*3+1] = r * Math.sin(ph) * Math.sin(th) + camY;
+      pp[i*3+1] = r * Math.sin(ph) * Math.sin(th);
       pp[i*3+2] = r * Math.cos(ph);
       const cl  = pal[Math.floor(Math.random() * pal.length)];
       pc[i*3] = cl[0]; pc[i*3+1] = cl[1]; pc[i*3+2] = cl[2];
@@ -361,107 +332,117 @@
     const ptGeo = new THREE.BufferGeometry();
     ptGeo.setAttribute('position', new THREE.BufferAttribute(pp, 3));
     ptGeo.setAttribute('color',    new THREE.BufferAttribute(pc, 3));
-    const ptMat = new THREE.PointsMaterial({
-      size: mobile ? 0.14 : 0.1, vertexColors:true,
-      transparent:true, opacity:0.9, sizeAttenuation:true
-    });
-    const pts = new THREE.Points(ptGeo, ptMat);
+    const ptMat = new THREE.PointsMaterial({ size:0.11, vertexColors:true, transparent:true, opacity:0.9, sizeAttenuation:true });
+    const pts   = new THREE.Points(ptGeo, ptMat);
     scene.add(pts);
 
-    /* ── Core sphere ─────────────────────────────────────────
-       Fewer segments on mobile                                  */
-    const coreSeg = small ? 14 : mobile ? 18 : 36;
+    /* ── Core pulsing sphere ──────────────────────────────── */
     const coreMat = new THREE.MeshStandardMaterial({
-      color:0x818cf8, emissive:0x6366f1, emissiveIntensity:3,
+      color:0x818cf8, emissive:0x6366f1, emissiveIntensity:4,
       roughness:0, metalness:1, transparent:true, opacity:0.95
     });
-    const core = new THREE.Mesh(
-      new THREE.SphereGeometry(0.7, coreSeg, coreSeg),
-      coreMat
-    );
-    core.position.y = camY;
+    const core = new THREE.Mesh(new THREE.SphereGeometry(0.75, 40, 40), coreMat);
     scene.add(core);
 
-    /* ── Torus knot ──────────────────────────────────────────
-       Skip on very small screens to save draw calls            */
-    let knot = null;
-    if (!small) {
-      const knotMat = new THREE.MeshStandardMaterial({
-        color:0x06b6d4, emissive:0x0891b2, emissiveIntensity:0.8,
-        roughness:0.1, metalness:0.9, transparent:true, opacity:0.55
-      });
-      knot = new THREE.Mesh(
-        new THREE.TorusKnotGeometry(
-          mobile ? 1.6 : 2.6,
-          0.18,
-          mobile ? 40 : 120,
-          mobile ? 10 : 16,
-          2, 3
-        ),
-        knotMat
-      );
-      knot.position.y = camY;
-      scene.add(knot);
-    }
+    /* ── Torus knot ───────────────────────────────────────── */
+    const knotMat = new THREE.MeshStandardMaterial({
+      color:0x06b6d4, emissive:0x0891b2, emissiveIntensity:0.9,
+      roughness:0.08, metalness:0.92, transparent:true, opacity:0.60
+    });
+    const knot = new THREE.Mesh(new THREE.TorusKnotGeometry(2.6, 0.17, 140, 18, 2, 3), knotMat);
+    scene.add(knot);
 
-    /* ── Resize handler ──────────────────────────────────────── */
+    /* ── Icosahedron wireframe ────────────────────────────── */
+    const icoMat = new THREE.MeshBasicMaterial({ color:0x6366f1, wireframe:true, transparent:true, opacity:0.08 });
+    const ico    = new THREE.Mesh(new THREE.IcosahedronGeometry(8, 1), icoMat);
+    scene.add(ico);
+
+    /* ── Second inner icosahedron ─────────────────────────── */
+    const icoMat2 = new THREE.MeshBasicMaterial({ color:0x22d3ee, wireframe:true, transparent:true, opacity:0.06 });
+    const ico2    = new THREE.Mesh(new THREE.IcosahedronGeometry(5, 1), icoMat2);
+    scene.add(ico2);
+
+    /* ── Resize: re-read canvas CSS size ─────────────────── */
     window.addEventListener('resize', () => {
-      W = window.innerWidth; H = window.innerHeight;
+      const { w, h } = getSize();
+      W = w; H = h;
       camera.aspect = W / H;
       camera.updateProjectionMatrix();
-      renderer.setSize(W, H);
+      renderer.setSize(W, H, false);
     }, { passive: true });
 
-    /* ── Render loop ─────────────────────────────────────────
-       Cap delta-time so a tab switch never causes a visual
-       stutter. On mobile use a slower rotation speed overall
-       to give the GPU breathing room.                          */
+    /* ── Render loop ─────────────────────────────────────── */
     let last = performance.now();
-    let t = 0;
+    let time = 0;
 
-    /* Rotation speeds — slower on mobile = smoother perceived fps */
-    const spd = small ? 0.5 : mobile ? 0.65 : 1.0;
+    /* Entrance: objects scale in from 0 over first 1.2 s */
+    let entranceT = 0;
 
     function animate(now) {
       window.__ldrRaf = requestAnimationFrame(animate);
 
-      /* Cap dt to 50 ms (20 fps floor) to avoid jumps */
       const dt = Math.min((now - last) / 1000, 0.05);
       last = now;
-      t += dt;
+      time += dt;
 
-      helix.rotation.y  = t * 1.4 * spd;
-      helix.rotation.x  = Math.sin(t * 0.4) * 0.18;
+      /* Entrance scale-in */
+      entranceT = Math.min(entranceT + dt * 0.85, 1);
+      const easeEntrance = 1 - Math.pow(1 - entranceT, 3);
+      helix.scale.setScalar(easeEntrance);
+      knot.scale.setScalar(easeEntrance);
+      ico.scale.setScalar(easeEntrance);
+      ico2.scale.setScalar(easeEntrance);
 
-      t1.rotation.z  = t * 0.9 * spd;
-      t1.rotation.x += 0.008 * spd;
-      t2.rotation.y  = t * 0.7 * spd;
-      t2.rotation.x  = t * 0.5 * spd;
-      if (t3) { t3.rotation.z = t * 0.6 * spd; t3.rotation.y = t * 0.4 * spd; }
+      /* DNA helix — spin + gentle wobble */
+      helix.rotation.y = time * 1.3;
+      helix.rotation.x = Math.sin(time * 0.35) * 0.14;
 
-      if (knot) {
-        knot.rotation.x = t * 0.8 * spd;
-        knot.rotation.z = t * 0.5 * spd;
-      }
+      /* Orbital rings */
+      t1.rotation.z  = time * 0.85;
+      t1.rotation.x += 0.007;
+      t2.rotation.y  = time * 0.65;
+      t2.rotation.x  = time * 0.45;
+      t3.rotation.z  = time * 0.55;
+      t3.rotation.y  = time * 0.38;
+      t4.rotation.x  = time * 0.22;
+      t4.rotation.z  = time * 0.18;
 
+      /* Torus knot */
+      knot.rotation.x = time * 0.75;
+      knot.rotation.z = time * 0.48;
+
+      /* Neural nodes bob + rotate */
       nodes.forEach(nd => {
-        nd.position.y = nd.userData.by + Math.sin(t * 1.8 + nd.userData.ph) * 0.5;
+        nd.position.y = nd.userData.by + Math.sin(time * 1.8 + nd.userData.ph) * 0.55;
       });
-      nodeGrp.rotation.y = t * 0.25 * spd;
+      nodeGrp.rotation.y = time * 0.22;
 
-      pts.rotation.y  = t * 0.12 * spd;
-      pts.rotation.x  = t * 0.06 * spd;
-      ptMat.opacity   = 0.7 + 0.3 * Math.sin(t * 2);
+      /* Icosahedra counter-rotate */
+      ico.rotation.y  = time * 0.08;
+      ico.rotation.x  = time * 0.05;
+      ico2.rotation.y = -time * 0.11;
+      ico2.rotation.z = time * 0.07;
 
-      /* Pulsing lights — only on desktop to avoid CPU overhead on mobile */
-      if (TIER === 2) {
-        pl1.intensity = 14 + 8 * Math.sin(t * 2.5);
-        pl2.intensity = 11 + 6 * Math.sin(t * 2.0 + 1.2);
-      }
+      /* Stars drift slowly */
+      pts.rotation.y = time * 0.10;
+      pts.rotation.x = time * 0.05;
+      ptMat.opacity  = 0.72 + 0.28 * Math.sin(time * 1.8);
 
-      const sc = 1 + 0.22 * Math.sin(t * 3);
+      /* Pulsing lights */
+      pl1.intensity = 16 + 10 * Math.sin(time * 2.4);
+      pl2.intensity = 13 +  8 * Math.sin(time * 1.9 + 1.2);
+      pl3.intensity =  9 +  5 * Math.sin(time * 1.5 + 2.4);
+      pl4.intensity =  7 +  4 * Math.sin(time * 2.1 + 0.8);
+
+      /* Core breathe */
+      const sc = 1 + 0.25 * Math.sin(time * 2.8);
       core.scale.setScalar(sc);
-      coreMat.emissiveIntensity = 2.5 + 1.8 * Math.sin(t * 3);
+      coreMat.emissiveIntensity = 3.0 + 2.2 * Math.sin(time * 2.8);
+
+      /* Slight camera drift for parallax feel */
+      camera.position.x = Math.sin(time * 0.18) * 1.2;
+      camera.position.y = Math.sin(time * 0.12) * 0.8;
+      camera.lookAt(0, 0, 0);
 
       renderer.render(scene, camera);
     }
@@ -469,7 +450,7 @@
     animate(performance.now());
   }
 
-  /* ── Entry point ─────────────────────────────────────────── */
+  /* ─── Entry ──────────────────────────────────────────────── */
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', boot);
   } else {

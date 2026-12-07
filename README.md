@@ -1,4 +1,4 @@
-<div align="center">
+﻿<div align="center">
 
 ```
 ╔══════════════════════════════════════════════════════════════════════════╗
@@ -115,7 +115,7 @@ This is the **personal portfolio website** of Shyam Kishor Sah — a final-year 
 │  Degree      BE Computer Engineering                                 │
 │  Affiliation Pokhara University                                      │
 │  Year        Final Year (2023 – 2027)                                │
-│  Email       shyamkishorsah@gmail.com                                │
+│  Email       shyamkishorsah950@gmail.com                                │
 │  Status      ✅ Open to Opportunities                                 │
 │  Remote      ✅ Open to Remote Work                                   │
 │  Response    Within 24 hours                                         │
@@ -1166,7 +1166,7 @@ window.addEventListener('load', () => {
 | Platform | URL | Handle |
 |----------|-----|--------|
 | 🌐 Portfolio | https://shyamkishorsah.com.np | — |
-| 📧 Email | shyamkishorsah@gmail.com | — |
+| 📧 Email | shyamkishorsah950@gmail.com | — |
 | 💼 LinkedIn | https://linkedin.com/in/shyamkishorsah789/ | @shyamkishorsah789 |
 | 🐙 GitHub | https://github.com/SKS-650 | @SKS-650 |
 | 🎥 YouTube | https://youtube.com/@ShyamKishorSah789 | @ShyamKishorSah789 |
@@ -1177,7 +1177,7 @@ window.addEventListener('load', () => {
 
 The `/contact.html` page includes:
 - Full contact form (name, email, message)
-- Direct email link: `shyamkishorsah@gmail.com`
+- Direct email link: `shyamkishorsah950@gmail.com`
 - Availability badge: **Available for Opportunities**
 - Open to Remote badge
 - Location: Lalitpur, Nepal
@@ -1442,7 +1442,7 @@ php -S localhost:8080
 ║   From Nepal 🇳🇵 — Building the future, one commit at a time  ║
 ║                                                              ║
 ║   🌐  shyamkishorsah.com.np                                  ║
-║   📧  shyamkishorsah@gmail.com                               ║
+║   📧  shyamkishorsah950@gmail.com                               ║
 ║   🐙  github.com/SKS-650                                     ║
 ║   💼  linkedin.com/in/shyamkishorsah789                      ║
 ║                                                              ║

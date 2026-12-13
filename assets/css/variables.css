@@ -22,6 +22,30 @@
   --color-warning:        #F59E0B;
   --color-danger:         #EF4444;
 
+  /* ── Extended Light Accent Palette ──────────────────────── */
+  --color-sky:            #38BDF8;
+  --color-indigo:         #818CF8;
+  --color-violet:         #A78BFA;
+  --color-purple:         #C084FC;
+  --color-pink:           #F472B6;
+  --color-rose:           #FB7185;
+  --color-teal:           #2DD4BF;
+  --color-emerald:        #34D399;
+  --color-amber:          #FBBF24;
+
+  /* Multi-color gradient — full spectrum */
+  --gradient-spectrum:    linear-gradient(135deg,
+    #60A5FA 0%, #818CF8 15%, #A78BFA 30%,
+    #C084FC 45%, #F472B6 60%, #22D3EE 75%,
+    #2DD4BF 90%, #34D399 100%);
+  --gradient-aurora:      linear-gradient(135deg,
+    rgba(96,165,250,0.8) 0%,
+    rgba(129,140,248,0.8) 25%,
+    rgba(167,139,250,0.8) 50%,
+    rgba(34,211,238,0.8) 75%,
+    rgba(45,212,191,0.8) 100%);
+  --gradient-neon:        linear-gradient(135deg, #22D3EE, #818CF8, #F472B6);
+
   /* ── Background ─────────────────────────────────────────── */
   --bg-base:              #050816;
   --bg-surface:           #0A0F2E;

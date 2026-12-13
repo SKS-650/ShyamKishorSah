@@ -1,0 +1,1179 @@
+/* ============================================================
+   ULTRA ANIMATIONS.CSS  v3.0 — Extreme 3D Cinematic System
+   Award-level animations | Portfolio | Shyam Kishor Sah
+   ============================================================ */
+
+/* ══════════════════════════════════════════════════════════
+   0. CRITICAL OVERRIDES — fix components.css blockers
+   ══════════════════════════════════════════════════════════ */
+
+/* components.css blocks all button transforms — override here */
+.btn:hover,
+.btn:focus { transform: unset !important; }
+.btn:active { transform: unset !important; }
+
+/* Cards need visible overflow for 3D — shimmer/spotlight use clip instead */
+.card {
+  overflow: visible !important;
+  transform-style: preserve-3d;
+}
+/* Re-clip only the image wrapper (needs hidden for zoom effect) */
+.card__image-wrap,
+.card .card__image-wrap { overflow: hidden !important; }
+
+/* ── CRITICAL: .section has overflow:hidden which KILLS 3D card tilt ── */
+/* Override it here (this file loads after style.css in the cascade)      */
+.section {
+  overflow: visible !important;
+}
+/* Keep hero overflow:hidden for the light beams that use clip */
+.hero.section,
+section.hero {
+  overflow: hidden !important;
+}
+
+/* Grid containers must not clip 3D children */
+.grid-2, .grid-3, .grid-4, .grid-auto,
+.projects-preview__grid, .projects__grid,
+.techstack__grid, .skills__grid, .research__grid,
+.achievements__grid, .services__grid, .coding-profiles__grid,
+.cert-preview__grid, .github__layout, .github__repos,
+.about__grid, .about__stats, .faq__list,
+.n-cards-wrap, .gallery-masonry {
+  overflow: visible !important;
+}
+
+/* Section containers need perspective so child 3D transforms render correctly */
+.section > .container {
+  perspective: 1500px;
+  perspective-origin: 50% 50%;
+}
+
+/* ══════════════════════════════════════════════════════════
+   1. KEYFRAMES — Comprehensive animation library
+   ══════════════════════════════════════════════════════════ */
+
+@keyframes ua-rainbow {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes ua-orb-1 {
+  0%,100% { opacity:.50; transform:translate(0,0) scale(1.00); }
+  50%      { opacity:.85; transform:translate(2%,4%) scale(1.12); }
+}
+@keyframes ua-orb-2 {
+  0%,100% { opacity:.40; transform:translate(0,0) scale(1.00); }
+  50%      { opacity:.75; transform:translate(-3%,2%) scale(1.09); }
+}
+@keyframes ua-orb-3 {
+  0%,100% { opacity:.30; transform:translate(0,0) scale(1.00); }
+  50%      { opacity:.65; transform:translate(4%,-3%) scale(1.14); }
+}
+@keyframes ua-orb-4 {
+  0%,100% { opacity:.40; transform:translate(0,0) scale(1.00); }
+  50%      { opacity:.70; transform:translate(-2%,5%) scale(1.10); }
+}
+@keyframes ua-orb-5 {
+  0%,100% { opacity:.35; transform:translate(0,0) scale(1.00); }
+  50%      { opacity:.62; transform:translate(3%,-4%) scale(1.08); }
+}
+@keyframes ua-float-1 {
+  0%,100% { transform:translate(0,0) scale(1); opacity:.6; }
+  25%      { transform:translate(14px,-20px) scale(1.10); opacity:.9; }
+  50%      { transform:translate(-9px,-34px) scale(0.90); opacity:.7; }
+  75%      { transform:translate(19px,-14px) scale(1.05); opacity:.85; }
+}
+@keyframes ua-float-2 {
+  0%,100% { transform:translate(0,0) scale(1); opacity:.5; }
+  33%      { transform:translate(-17px,-27px) scale(1.14); opacity:.8; }
+  66%      { transform:translate(11px,-41px) scale(0.86); opacity:.65; }
+}
+@keyframes ua-float-3 {
+  0%,100% { transform:translate(0,0) rotate(0deg); opacity:.4; }
+  50%      { transform:translate(24px,-30px) rotate(180deg); opacity:.75; }
+}
+@keyframes ua-beam-appear {
+  from { opacity:0; }
+  to   { opacity:1; }
+}
+@keyframes ua-aurora {
+  0%   { background-position:0% 50%; }
+  50%  { background-position:100% 50%; }
+  100% { background-position:0% 50%; }
+}
+@keyframes ua-shimmer {
+  0%   { transform:translateX(-150%) skewX(-20deg); opacity:0; }
+  10%  { opacity:1; }
+  100% { transform:translateX(250%) skewX(-20deg); opacity:0; }
+}
+@keyframes ua-rotate-conic {
+  from { transform:rotate(0deg); }
+  to   { transform:rotate(360deg); }
+}
+@keyframes ua-divider-shine {
+  0%   { transform:translateX(-100%); opacity:0; }
+  10%  { opacity:1; }
+  90%  { opacity:1; }
+  100% { transform:translateX(300%); opacity:0; }
+}
+@keyframes ua-pulse-glow {
+  0%,100% {
+    box-shadow:
+      0 0 20px rgba(96,165,250,.25),
+      0 0 40px rgba(96,165,250,.12),
+      0 30px 80px rgba(0,0,0,.5);
+  }
+  50% {
+    box-shadow:
+      0 0 40px rgba(96,165,250,.5),
+      0 0 80px rgba(96,165,250,.25),
+      0 0 120px rgba(167,139,250,.2),
+      0 30px 80px rgba(0,0,0,.6);
+  }
+}
+@keyframes ua-timeline-dot-pulse {
+  0%,100% { transform:scale(1);     box-shadow:0 0 0 0 rgba(96,165,250,.5); }
+  50%      { transform:scale(1.20); box-shadow:0 0 0 10px rgba(96,165,250,0); }
+}
+@keyframes ua-gradient-x {
+  0%,100% { background-position:0% 50%; }
+  50%      { background-position:100% 50%; }
+}
+@keyframes ua-word-reveal {
+  from { opacity:0; transform:translateY(110%) rotate(2deg); }
+  to   { opacity:1; transform:translateY(0) rotate(0deg); }
+}
+@keyframes ua-char-fall {
+  from { opacity:0; transform:translateY(-120%) rotateX(90deg) scale(0.5); filter:blur(6px); }
+  to   { opacity:1; transform:translateY(0) rotateX(0deg) scale(1); filter:blur(0); }
+}
+@keyframes ua-counter-bounce {
+  0%   { transform:translateY(0); }
+  30%  { transform:translateY(-8px) scale(1.08); }
+  60%  { transform:translateY(-3px) scale(1.03); }
+  100% { transform:translateY(0) scale(1); }
+}
+@keyframes ua-timeline-line-grow {
+  from { transform:scaleY(0); }
+  to   { transform:scaleY(1); }
+}
+@keyframes ua-badge-pop {
+  0%   { opacity:0; transform:scale(0.3) rotate(-15deg); }
+  60%  { transform:scale(1.15) rotate(3deg); }
+  80%  { transform:scale(0.95) rotate(-1deg); }
+  100% { opacity:1; transform:scale(1) rotate(0deg); }
+}
+@keyframes ua-icon-spin-in {
+  from { opacity:0; transform:rotate(-270deg) scale(0.3); filter:blur(5px); }
+  to   { opacity:1; transform:rotate(0deg) scale(1); filter:blur(0); }
+}
+@keyframes ua-stagger-wave {
+  from { opacity:0; transform:translateY(35px) scaleX(0.88); }
+  to   { opacity:1; transform:translateY(0) scaleX(1); }
+}
+@keyframes ua-scroll-bounce {
+  0%,100% { transform:translateX(-50%) translateY(0); opacity:1; }
+  50%      { transform:translateX(-50%) translateY(12px); opacity:.5; }
+}
+@keyframes ua-cta-enter {
+  from { opacity:0; transform:perspective(1200px) scale(0.85) translateY(50px) rotateX(12deg); filter:blur(10px); }
+  to   { opacity:1; transform:perspective(1200px) scale(1) translateY(0) rotateX(0); filter:blur(0); }
+}
+@keyframes ua-hero-float {
+  0%,100% { transform:translateY(0) rotateX(0deg); }
+  33%      { transform:translateY(-18px) rotateX(2deg); }
+  66%      { transform:translateY(-8px) rotateX(-1.5deg); }
+}
+@keyframes ua-hex-spin {
+  from { transform:rotate(0deg); }
+  to   { transform:rotate(360deg); }
+}
+@keyframes ua-hex-spin-rev {
+  from { transform:rotate(0deg); }
+  to   { transform:rotate(-360deg); }
+}
+@keyframes ua-particle-rise {
+  0%   { transform:translateY(0) scale(1); opacity:.8; }
+  100% { transform:translateY(-120px) scale(0); opacity:0; }
+}
+@keyframes ua-scanline {
+  from { transform:translateY(-100%); }
+  to   { transform:translateY(100vh); }
+}
+@keyframes ua-glitch-1 {
+  0%,100% { clip-path:inset(40% 0 61% 0); transform:translate(-3px,0); }
+  20%      { clip-path:inset(92% 0 1% 0); transform:translate(3px,0); }
+  40%      { clip-path:inset(43% 0 1% 0); transform:translate(0,3px); }
+  60%      { clip-path:inset(25% 0 58% 0); transform:translate(3px,-3px); }
+  80%      { clip-path:inset(54% 0 7% 0); transform:translate(-3px,3px); }
+}
+@keyframes ua-glitch-2 {
+  0%,100% { clip-path:inset(50% 0 30% 0); transform:translate(3px,0); }
+  33%      { clip-path:inset(10% 0 72% 0); transform:translate(-3px,3px); }
+  66%      { clip-path:inset(74% 0 5% 0); transform:translate(0,-3px); }
+}
+@keyframes ua-morph-border {
+  0%,100% { border-radius:60% 40% 30% 70%/60% 30% 70% 40%; }
+  50%      { border-radius:30% 60% 70% 40%/50% 60% 30% 60%; }
+}
+@keyframes ua-gradient-shift {
+  0%   { background-position:0% 50%; }
+  50%  { background-position:100% 50%; }
+  100% { background-position:0% 50%; }
+}
+@keyframes ua-perspective-tilt {
+  0%,100% { transform:perspective(800px) rotateX(0deg) rotateY(0deg); }
+  25%      { transform:perspective(800px) rotateX(2deg) rotateY(-3deg); }
+  75%      { transform:perspective(800px) rotateX(-2deg) rotateY(3deg); }
+}
+@keyframes ua-depth-pulse {
+  0%,100% { transform:perspective(600px) translateZ(0px); }
+  50%      { transform:perspective(600px) translateZ(20px); }
+}
+@keyframes ua-line-draw {
+  from { stroke-dashoffset:1000; }
+  to   { stroke-dashoffset:0; }
+}
+@keyframes ua-data-stream {
+  0%   { transform:translateY(-100%); opacity:0; }
+  10%  { opacity:1; }
+  90%  { opacity:1; }
+  100% { transform:translateY(100vh); opacity:0; }
+}
+
+/* ══════════════════════════════════════════════════════════
+   2. SCROLL-REVEAL BASE STATES — 3D-enhanced hidden states
+   ══════════════════════════════════════════════════════════ */
+
+.ua-hidden {
+  transition:
+    opacity   0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    filter    0.70s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity, filter;
+}
+
+/* From bottom with 3D rotation */
+.ua-hidden.ua-from-bottom {
+  opacity: 0;
+  transform: perspective(800px) translateY(70px) rotateX(10deg) scale(0.95);
+  filter: blur(4px);
+}
+/* From top */
+.ua-hidden.ua-from-top {
+  opacity: 0;
+  transform: perspective(800px) translateY(-50px) rotateX(-8deg) scale(0.96);
+  filter: blur(3px);
+}
+/* From left with Y tilt */
+.ua-hidden.ua-from-left {
+  opacity: 0;
+  transform: perspective(800px) translateX(-70px) rotateY(-12deg) scale(0.95);
+  filter: blur(4px);
+}
+/* From right with Y tilt */
+.ua-hidden.ua-from-right {
+  opacity: 0;
+  transform: perspective(800px) translateX(70px) rotateY(12deg) scale(0.95);
+  filter: blur(4px);
+}
+/* Pop (spring physics) */
+.ua-hidden.ua-pop {
+  opacity: 0;
+  transform: perspective(600px) scale(0.55) translateY(20px) rotateZ(-5deg);
+  filter: blur(4px);
+  transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition-duration: 0.65s;
+}
+/* Fade only */
+.ua-hidden.ua-fade {
+  opacity: 0;
+  filter: blur(3px);
+  transition-duration: 0.65s;
+}
+/* 3D flip X */
+.ua-hidden.ua-flip {
+  opacity: 0;
+  transform: perspective(1000px) rotateX(35deg) translateY(50px) scale(0.9);
+  filter: blur(5px);
+  transition-duration: 0.90s;
+}
+/* Scale X (dividers) */
+.ua-hidden.ua-scale-x {
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition-duration: 0.75s;
+}
+/* Line grow (timeline) */
+.ua-hidden.ua-line-grow {
+  transform: scaleY(0);
+  transform-origin: top center;
+  transition-duration: 1.80s;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+/* Blur-to-focus */
+.ua-hidden.ua-blur {
+  opacity: 0;
+  filter: blur(24px) saturate(0.1);
+  transform: scale(1.06);
+  transition-duration: 1.0s;
+}
+/* 3D tilt left entrance */
+.ua-hidden.ua-tilt-left {
+  opacity: 0;
+  transform: perspective(1000px) translateX(-65px) rotateY(-20deg) rotateX(5deg) scale(0.93);
+  filter: blur(5px);
+  transition-duration: 0.90s;
+}
+/* 3D tilt right entrance */
+.ua-hidden.ua-tilt-right {
+  opacity: 0;
+  transform: perspective(1000px) translateX(65px) rotateY(20deg) rotateX(5deg) scale(0.93);
+  filter: blur(5px);
+  transition-duration: 0.90s;
+}
+/* Zoom from large (sections appearing) */
+.ua-hidden.ua-zoom-in {
+  opacity: 0;
+  transform: perspective(1200px) scale(1.15) translateY(-20px);
+  filter: blur(8px);
+  transition-duration: 0.95s;
+}
+/* Rotate in (badges, icons) */
+.ua-hidden.ua-rotate-in {
+  opacity: 0;
+  transform: perspective(600px) rotate(-25deg) scale(0.6) translateY(25px);
+  filter: blur(5px);
+  transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition-duration: 0.70s;
+}
+/* Deep 3D card entrance */
+.ua-hidden.ua-card-3d {
+  opacity: 0;
+  transform: perspective(1200px) rotateX(25deg) rotateY(-8deg) translateZ(-80px) translateY(60px) scale(0.88);
+  filter: blur(6px);
+  transition-duration: 1.0s;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Fully revealed — clears hidden states without blocking VanillaTilt or GSAP hover */
+.ua-visible {
+  opacity: 1 !important;
+  filter:  none !important;
+  /* NOTE: do NOT set transform:none here — VanillaTilt and hover effects need to override */
+}
+/* Only apply transform:none to non-card elements (IO-revealed, not 3D-tilt targets) */
+.ua-visible:not(.card):not(.proj-card):not(.card--project) {
+  transform: none !important;
+}
+
+/* ══════════════════════════════════════════════════════════
+   3. AMBIENT LIGHT SYSTEM
+   ══════════════════════════════════════════════════════════ */
+
+.ambient-lights {
+  position: fixed; inset: 0; z-index: 0;
+  pointer-events: none; overflow: hidden;
+}
+.ambient-light {
+  position: absolute; border-radius: 50%;
+  filter: blur(90px); mix-blend-mode: screen;
+  will-change: transform, opacity;
+}
+.ambient-light--1 {
+  width:clamp(350px,55vw,800px); height:clamp(350px,55vw,800px);
+  top:-12%; left:-10%;
+  background:radial-gradient(circle, rgba(96,165,250,.22) 0%, rgba(37,99,235,.09) 50%, transparent 70%);
+  animation:ua-orb-1 8s ease-in-out infinite;
+}
+.ambient-light--2 {
+  width:clamp(300px,48vw,680px); height:clamp(300px,48vw,680px);
+  top:-5%; right:-8%;
+  background:radial-gradient(circle, rgba(167,139,250,.20) 0%, rgba(124,58,237,.09) 50%, transparent 70%);
+  animation:ua-orb-2 10s ease-in-out infinite; animation-delay:-3s;
+}
+.ambient-light--3 {
+  width:clamp(260px,44vw,620px); height:clamp(260px,44vw,620px);
+  top:36%; left:-5%;
+  background:radial-gradient(circle, rgba(34,211,238,.18) 0%, rgba(6,182,212,.08) 50%, transparent 70%);
+  animation:ua-orb-3 12s ease-in-out infinite; animation-delay:-6s;
+}
+.ambient-light--4 {
+  width:clamp(260px,46vw,650px); height:clamp(260px,46vw,650px);
+  top:42%; right:-6%;
+  background:radial-gradient(circle, rgba(244,114,182,.16) 0%, rgba(192,132,252,.08) 50%, transparent 70%);
+  animation:ua-orb-4 11s ease-in-out infinite; animation-delay:-2s;
+}
+.ambient-light--5 {
+  width:clamp(220px,40vw,580px); height:clamp(220px,40vw,580px);
+  bottom:-8%; left:12%;
+  background:radial-gradient(circle, rgba(45,212,191,.17) 0%, rgba(16,185,129,.07) 50%, transparent 70%);
+  animation:ua-orb-5 9s ease-in-out infinite; animation-delay:-4s;
+}
+.ambient-light--6 {
+  width:clamp(200px,36vw,540px); height:clamp(200px,36vw,540px);
+  bottom:-5%; right:8%;
+  background:radial-gradient(circle, rgba(251,191,36,.14) 0%, rgba(245,158,11,.06) 50%, transparent 70%);
+  animation:ua-orb-1 13s ease-in-out infinite; animation-delay:-7s;
+}
+.ambient-light--7 {
+  width:clamp(350px,62vw,900px); height:clamp(350px,62vw,900px);
+  top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  background:radial-gradient(circle, rgba(129,140,248,.09) 0%, rgba(79,70,229,.04) 50%, transparent 70%);
+  animation:ua-orb-2 15s ease-in-out infinite; animation-delay:-5s;
+}
+
+/* ══════════════════════════════════════════════════════════
+   4. BACKGROUND GRID
+   ══════════════════════════════════════════════════════════ */
+.bg-grid {
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+  background-image:
+    linear-gradient(rgba(96,165,250,.030) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(96,165,250,.030) 1px, transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse at 50% 50%, black 20%, transparent 80%);
+  animation:ua-gradient-shift 20s ease infinite;
+}
+
+/* ══════════════════════════════════════════════════════════
+   5. SCROLL PROGRESS BAR
+   ══════════════════════════════════════════════════════════ */
+#scroll-progress {
+  position:fixed; top:0; left:0; height:3px; z-index:9999;
+  background:linear-gradient(90deg,
+    #60A5FA, #818CF8, #A78BFA, #F472B6, #22D3EE, #2DD4BF, #60A5FA);
+  background-size:300% 100%;
+  animation:ua-rainbow 3s linear infinite;
+  box-shadow:
+    0 0 15px rgba(96,165,250,.8),
+    0 0 30px rgba(167,139,250,.4),
+    0 0 50px rgba(96,165,250,.2);
+  transition:width 0.08s linear;
+}
+
+/* ══════════════════════════════════════════════════════════
+   6. AURORA RIBBON
+   ══════════════════════════════════════════════════════════ */
+.aurora-ribbon {
+  display:block; height:1px;
+  background:linear-gradient(90deg,
+    transparent 0%, rgba(96,165,250,.6) 15%,
+    rgba(167,139,250,.8) 35%, rgba(244,114,182,.7) 50%,
+    rgba(34,211,238,.8) 65%, rgba(45,212,191,.6) 85%, transparent 100%);
+  background-size:200% 100%;
+  animation:ua-aurora 4s linear infinite;
+  opacity:.7; pointer-events:none;
+}
+
+/* ══════════════════════════════════════════════════════════
+   7. HERO LIGHT BEAMS
+   ══════════════════════════════════════════════════════════ */
+.hero-beams {
+  position:absolute; inset:0;
+  pointer-events:none; overflow:hidden; z-index:0;
+}
+.hero-beam {
+  position:absolute; width:2px;
+  pointer-events:none; opacity:0;
+  animation:ua-beam-appear 1.8s ease forwards;
+}
+.hero-beam--1 { height:70%; top:0; left:22%; background:linear-gradient(to bottom,rgba(96,165,250,.5),transparent); animation-delay:2.1s; transform:rotate(-16deg); filter:blur(1.5px); }
+.hero-beam--2 { height:60%; top:0; left:44%; background:linear-gradient(to bottom,rgba(167,139,250,.4),transparent); animation-delay:2.4s; transform:rotate(4deg); }
+.hero-beam--3 { height:65%; top:0; left:62%; background:linear-gradient(to bottom,rgba(34,211,238,.45),transparent); animation-delay:2.7s; transform:rotate(20deg); filter:blur(1px); }
+.hero-beam--4 { width:3px; height:50%; top:0; left:12%; background:linear-gradient(to bottom,rgba(244,114,182,.3),transparent); animation-delay:3.0s; transform:rotate(-28deg); filter:blur(2px); }
+.hero-beam--5 { height:45%; top:0; left:80%; background:linear-gradient(to bottom,rgba(45,212,191,.35),transparent); animation-delay:3.3s; transform:rotate(12deg); filter:blur(1px); }
+
+/* ══════════════════════════════════════════════════════════
+   8. FLOATING PARTICLES
+   ══════════════════════════════════════════════════════════ */
+.float-particles {
+  position:absolute; inset:0;
+  pointer-events:none; overflow:hidden; z-index:0;
+}
+.float-particle {
+  position:absolute; border-radius:50%;
+  animation:ua-float-1 var(--dur,6s) ease-in-out infinite var(--delay,0s);
+  opacity:var(--op,.5);
+  width:var(--size,4px); height:var(--size,4px);
+  background:var(--color,rgba(96,165,250,.6));
+  filter:blur(var(--blur,1px));
+  left:var(--x,50%); top:var(--y,50%);
+}
+.float-particle:nth-child(2n) { animation-name:ua-float-2; }
+.float-particle:nth-child(3n) { animation-name:ua-float-3; }
+
+/* ══════════════════════════════════════════════════════════
+   9. CARD — 3D SYSTEM
+   ══════════════════════════════════════════════════════════ */
+
+/* Base card — 3D-ready */
+.card {
+  position:relative;
+  transform-style:preserve-3d;
+  transition:
+    transform  0.45s cubic-bezier(0.34, 1.20, 0.64, 1),
+    box-shadow 0.45s ease,
+    border-color 0.3s ease !important;
+}
+
+/* Inner content layer with depth */
+.card__body,
+.card .card__body {
+  position:relative;
+  transform:translateZ(8px);
+  transform-style:preserve-3d;
+}
+
+/* Shimmer sweep */
+.card::before {
+  content:'';
+  position:absolute; inset:0;
+  border-radius:inherit;
+  background:linear-gradient(
+    105deg,
+    transparent 35%,
+    rgba(255,255,255,.08) 50%,
+    transparent 65%
+  );
+  transform:translateX(-150%) skewX(-20deg);
+  pointer-events:none; z-index:2;
+  transition:none;
+}
+.card:hover::before {
+  animation:ua-shimmer .7s ease forwards;
+}
+
+/* Accent glow variants */
+.card--accent-blue:hover   {
+  box-shadow:
+    0 0 0 1px rgba(96,165,250,.4),
+    0 0 50px rgba(96,165,250,.35),
+    0 30px 80px rgba(0,0,0,.6),
+    inset 0 1px 0 rgba(255,255,255,.08) !important;
+  border-color:rgba(96,165,250,.4) !important;
+}
+.card--accent-violet:hover {
+  box-shadow:
+    0 0 0 1px rgba(167,139,250,.4),
+    0 0 50px rgba(167,139,250,.35),
+    0 30px 80px rgba(0,0,0,.6) !important;
+  border-color:rgba(167,139,250,.4) !important;
+}
+.card--accent-cyan:hover   {
+  box-shadow:
+    0 0 0 1px rgba(34,211,238,.4),
+    0 0 50px rgba(34,211,238,.35),
+    0 30px 80px rgba(0,0,0,.6) !important;
+  border-color:rgba(34,211,238,.4) !important;
+}
+.card--accent-pink:hover   {
+  box-shadow:
+    0 0 0 1px rgba(244,114,182,.4),
+    0 0 50px rgba(244,114,182,.35),
+    0 30px 80px rgba(0,0,0,.6) !important;
+  border-color:rgba(244,114,182,.4) !important;
+}
+.card--accent-teal:hover   {
+  box-shadow:
+    0 0 0 1px rgba(45,212,191,.4),
+    0 0 50px rgba(45,212,191,.35),
+    0 30px 80px rgba(0,0,0,.6) !important;
+  border-color:rgba(45,212,191,.4) !important;
+}
+.card--accent-emerald:hover{
+  box-shadow:
+    0 0 0 1px rgba(52,211,153,.4),
+    0 0 50px rgba(52,211,153,.35),
+    0 30px 80px rgba(0,0,0,.6) !important;
+  border-color:rgba(52,211,153,.4) !important;
+}
+
+/* ══════════════════════════════════════════════════════════
+   10. SECTION TITLE UNDERLINE
+   ══════════════════════════════════════════════════════════ */
+.section__title { position:relative; }
+.ua-title-underline {
+  display:block; height:3px; width:0; margin-top:8px;
+  background:linear-gradient(90deg, #60A5FA, #A78BFA, #22D3EE, #F472B6);
+  background-size:300% 100%;
+  animation:ua-gradient-x 3s linear infinite;
+  border-radius:3px;
+  box-shadow:0 0 15px rgba(96,165,250,.6), 0 0 30px rgba(167,139,250,.3);
+  transition:width 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ua-title-underline.ua-active { width:100%; }
+
+/* ══════════════════════════════════════════════════════════
+   11. PROGRESS BAR
+   ══════════════════════════════════════════════════════════ */
+.progress-bar__fill {
+  position:relative; overflow:hidden;
+  background:linear-gradient(90deg, #60A5FA, #A78BFA, #22D3EE, #60A5FA);
+  background-size:200% 100%;
+  animation:ua-rainbow 3s linear infinite;
+  box-shadow:0 0 12px rgba(96,165,250,.5), 0 0 24px rgba(96,165,250,.2);
+  transition:width 1.6s cubic-bezier(0.16,1,0.3,1);
+}
+.progress-bar__fill::after {
+  content:'';
+  position:absolute; inset:0;
+  background:linear-gradient(90deg, transparent, rgba(255,255,255,.4), transparent);
+  animation:ua-divider-shine 2.0s ease infinite;
+}
+
+/* ══════════════════════════════════════════════════════════
+   12. DIVIDER BEAM
+   ══════════════════════════════════════════════════════════ */
+.divider-beam,
+.divider.divider-beam {
+  display:block; height:2px; width:60px; margin:1rem 0;
+  background:linear-gradient(90deg, #60A5FA, #A78BFA, #22D3EE, #F472B6);
+  border-radius:3px;
+  box-shadow:0 0 15px rgba(96,165,250,.6), 0 0 30px rgba(96,165,250,.2);
+  position:relative; overflow:hidden; border:none;
+}
+.divider-beam::after {
+  content:'';
+  position:absolute; inset:0;
+  background:linear-gradient(90deg, transparent, rgba(255,255,255,.7), transparent);
+  animation:ua-divider-shine 2.2s ease infinite;
+}
+
+/* ══════════════════════════════════════════════════════════
+   13. NAVBAR
+   ══════════════════════════════════════════════════════════ */
+.navbar.scrolled {
+  box-shadow:
+    0 4px 40px rgba(0,0,0,.6),
+    inset 0 -1px 0 rgba(96,165,250,.15),
+    0 0 80px rgba(96,165,250,.05);
+}
+.navbar__link {
+  position:relative;
+  transition:color 0.3s ease, text-shadow 0.3s ease !important;
+}
+.navbar__link::after {
+  content:'';
+  position:absolute; bottom:-4px; left:50%;
+  width:0; height:2px;
+  background:linear-gradient(90deg, #60A5FA, #A78BFA, #22D3EE);
+  border-radius:2px;
+  transform:translateX(-50%);
+  transition:width 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow:0 0 10px rgba(96,165,250,.5);
+}
+.navbar__link:hover::after,
+.navbar__link.active::after { width:80%; }
+.navbar__link.active {
+  color:#60A5FA;
+  text-shadow:0 0 20px rgba(96,165,250,.6);
+}
+
+/* ══════════════════════════════════════════════════════════
+   14. TECH CHIPS
+   ══════════════════════════════════════════════════════════ */
+.techstack__chip, .skill-chip {
+  transition:
+    transform .40s cubic-bezier(.34,1.56,.64,1),
+    box-shadow .3s ease,
+    border-color .3s ease !important;
+  position:relative; overflow:hidden;
+  transform-style:preserve-3d;
+}
+.techstack__chip:hover, .skill-chip:hover {
+  transform:translateY(-6px) scale(1.10) rotateX(-5deg) !important;
+  box-shadow:
+    0 12px 35px rgba(0,0,0,.4),
+    0 0 20px rgba(96,165,250,.3) !important;
+}
+.techstack__chip::after, .skill-chip::after {
+  content:'';
+  position:absolute; inset:0;
+  background:linear-gradient(105deg, transparent 35%, rgba(255,255,255,.12) 50%, transparent 65%);
+  transform:translateX(-150%) skewX(-20deg);
+}
+.techstack__chip:hover::after, .skill-chip:hover::after {
+  animation:ua-shimmer .5s ease forwards;
+}
+
+/* ══════════════════════════════════════════════════════════
+   15. FOOTER
+   ══════════════════════════════════════════════════════════ */
+.footer { position:relative; }
+.footer::before {
+  content:'';
+  position:absolute; top:0; left:0; right:0; height:1px;
+  background:linear-gradient(90deg,
+    transparent, rgba(96,165,250,.6), rgba(167,139,250,.7),
+    rgba(34,211,238,.6), transparent);
+  background-size:200% 100%;
+  animation:ua-aurora 5s linear infinite;
+}
+
+/* ══════════════════════════════════════════════════════════
+   16. BUTTONS — 3D interactions
+   ══════════════════════════════════════════════════════════ */
+.btn {
+  position:relative; overflow:hidden;
+  transition:
+    transform 0.35s cubic-bezier(0.34,1.40,0.64,1),
+    box-shadow 0.35s ease,
+    filter 0.3s ease !important;
+}
+.btn::after {
+  content:'';
+  position:absolute; inset:0;
+  background:linear-gradient(105deg, transparent 35%, rgba(255,255,255,.15) 50%, transparent 65%);
+  transform:translateX(-150%) skewX(-20deg);
+  pointer-events:none; z-index:1;
+}
+.btn:hover::after {
+  animation:ua-shimmer .6s ease forwards;
+}
+.btn:not(.btn--icon):hover {
+  transform:translateY(-3px) scale(1.04) !important;
+}
+.btn:not(.btn--icon):active {
+  transform:translateY(0px) scale(0.98) !important;
+}
+.btn--primary:hover, .btn--gradient:hover {
+  box-shadow:
+    0 8px 30px rgba(37,99,235,.5),
+    0 0 20px rgba(37,99,235,.3) !important;
+}
+.btn--outline:hover {
+  box-shadow:
+    0 8px 25px rgba(96,165,250,.3),
+    0 0 15px rgba(96,165,250,.2) !important;
+}
+
+/* ══════════════════════════════════════════════════════════
+   17. SOCIAL BUTTONS
+   ══════════════════════════════════════════════════════════ */
+.btn--social {
+  transition:
+    transform 0.40s cubic-bezier(0.34,1.56,0.64,1),
+    box-shadow 0.3s ease,
+    color 0.3s ease !important;
+}
+.btn--social:hover {
+  transform:translateY(-7px) scale(1.18) rotate(-5deg) !important;
+  box-shadow:
+    0 12px 35px rgba(0,0,0,.45),
+    0 0 25px rgba(96,165,250,.3) !important;
+}
+
+/* ══════════════════════════════════════════════════════════
+   18. CONTACT DETAIL CARDS
+   ══════════════════════════════════════════════════════════ */
+.contact__detail-card {
+  transition:
+    transform .40s cubic-bezier(.34,1.56,.64,1),
+    box-shadow .3s ease !important;
+}
+.contact__detail-card:hover {
+  transform:translateX(10px) scale(1.02) !important;
+  box-shadow:
+    0 0 30px rgba(96,165,250,.25),
+    0 15px 50px rgba(0,0,0,.5) !important;
+}
+
+/* ══════════════════════════════════════════════════════════
+   19. CTA SECTION
+   ══════════════════════════════════════════════════════════ */
+.cta-card {
+  animation:ua-pulse-glow 4.5s ease-in-out infinite;
+}
+
+/* ══════════════════════════════════════════════════════════
+   20. FAQ
+   ══════════════════════════════════════════════════════════ */
+.faq__item {
+  transition:
+    box-shadow 0.4s ease,
+    border-color 0.4s ease,
+    transform 0.3s cubic-bezier(0.34,1.20,0.64,1) !important;
+}
+.faq__item[open] {
+  border-color:rgba(96,165,250,.35) !important;
+  box-shadow:
+    0 0 30px rgba(96,165,250,.15),
+    0 10px 50px rgba(0,0,0,.4) !important;
+  transform:scale(1.01) !important;
+}
+.faq__answer {
+  animation:ua-word-reveal 0.50s cubic-bezier(0.16,1,0.3,1) both;
+}
+.faq__chevron {
+  transition:transform 0.45s cubic-bezier(0.34,1.20,0.64,1), color 0.3s ease !important;
+}
+
+/* ══════════════════════════════════════════════════════════
+   21. TIMELINE
+   ══════════════════════════════════════════════════════════ */
+.timeline__line {
+  background:linear-gradient(to bottom,
+    rgba(96,165,250,.9), rgba(167,139,250,.8),
+    rgba(34,211,238,.7), rgba(45,212,191,.5)) !important;
+}
+.timeline__dot,
+.exp-preview__dot {
+  animation:ua-timeline-dot-pulse 2.5s ease-in-out infinite;
+}
+.timeline__item {
+  transition:transform 0.4s cubic-bezier(0.34,1.20,0.64,1) !important;
+}
+.timeline__item:hover {
+  transform:translateX(6px) !important;
+}
+.timeline__item:hover .timeline__dot {
+  box-shadow:0 0 25px currentColor, 0 0 50px currentColor !important;
+  transform:scale(1.4) !important;
+  transition:all 0.3s ease !important;
+}
+
+/* ══════════════════════════════════════════════════════════
+   22. RESEARCH/SERVICE/ACHIEVEMENT ICONS
+   ══════════════════════════════════════════════════════════ */
+.research__card-icon,
+.achieve-card__icon,
+.service-card__icon {
+  transition:
+    transform 0.50s cubic-bezier(0.34,1.56,0.64,1),
+    filter 0.3s ease !important;
+}
+.research__card:hover .research__card-icon,
+.achieve-card:hover .achieve-card__icon,
+.service-card:hover .service-card__icon {
+  transform:scale(1.25) rotate(10deg) translateZ(10px) !important;
+  filter:drop-shadow(0 0 12px rgba(96,165,250,.5)) !important;
+}
+
+/* ══════════════════════════════════════════════════════════
+   23. SKILL CARDS
+   ══════════════════════════════════════════════════════════ */
+.skill-card__icon-wrap {
+  transition:
+    transform 0.50s cubic-bezier(0.34,1.56,0.64,1),
+    box-shadow 0.3s ease !important;
+}
+.skill-card:hover .skill-card__icon-wrap {
+  transform:scale(1.15) rotateY(15deg) !important;
+  box-shadow:0 10px 30px rgba(0,0,0,.35) !important;
+}
+
+/* ══════════════════════════════════════════════════════════
+   24. GITHUB REPO CARDS
+   ══════════════════════════════════════════════════════════ */
+.github__repo-card {
+  transition:
+    transform 0.40s cubic-bezier(0.34,1.20,0.64,1),
+    box-shadow 0.3s ease,
+    border-color 0.3s ease !important;
+}
+.github__repo-card:hover {
+  transform:translateX(10px) translateZ(5px) !important;
+  box-shadow:
+    0 0 30px rgba(96,165,250,.22),
+    0 10px 40px rgba(0,0,0,.45) !important;
+  border-color:rgba(96,165,250,.3) !important;
+}
+
+/* ══════════════════════════════════════════════════════════
+   25. CERT PREVIEW CARDS
+   ══════════════════════════════════════════════════════════ */
+.cert-preview-card {
+  transition:
+    transform 0.45s cubic-bezier(0.34,1.20,0.64,1),
+    box-shadow 0.4s ease,
+    border-color 0.3s ease !important;
+}
+.cert-preview-card:hover {
+  transform:perspective(800px) translateY(-10px) rotateX(5deg) scale(1.03) !important;
+}
+.cert-preview-card__icon {
+  transition:transform 0.50s cubic-bezier(0.34,1.56,0.64,1) !important;
+}
+.cert-preview-card:hover .cert-preview-card__icon {
+  transform:scale(1.20) rotate(12deg) translateZ(15px) !important;
+}
+
+/* ══════════════════════════════════════════════════════════
+   26. CODING PROFILE CARDS
+   ══════════════════════════════════════════════════════════ */
+.coding-profile-card {
+  transition:
+    transform 0.45s cubic-bezier(0.34,1.20,0.64,1),
+    box-shadow 0.4s ease !important;
+}
+.coding-profile-card:hover {
+  transform:perspective(800px) translateY(-8px) rotateX(4deg) scale(1.025) !important;
+}
+
+/* ══════════════════════════════════════════════════════════
+   27. IMAGE HOVER PARALLAX
+   ══════════════════════════════════════════════════════════ */
+.card__image-wrap { overflow:hidden !important; }
+.card__image-wrap img {
+  transition:transform 0.70s cubic-bezier(0.16,1,0.3,1) !important;
+  transform-origin:center center;
+}
+.card:hover .card__image-wrap img {
+  transform:scale(1.10) !important;
+}
+
+/* ══════════════════════════════════════════════════════════
+   28. HERO BADGES
+   ══════════════════════════════════════════════════════════ */
+.hero__badge {
+  transition:
+    transform 0.45s cubic-bezier(0.34,1.56,0.64,1),
+    box-shadow 0.3s ease !important;
+}
+.hero__badge:hover {
+  transform:translateY(-8px) scale(1.10) !important;
+  box-shadow:
+    0 15px 40px rgba(0,0,0,.5),
+    0 0 25px rgba(96,165,250,.25) !important;
+}
+
+/* ══════════════════════════════════════════════════════════
+   29. TAG / BADGE HOVER
+   ══════════════════════════════════════════════════════════ */
+.tag {
+  transition:
+    transform 0.35s cubic-bezier(0.34,1.56,0.64,1),
+    box-shadow 0.3s ease !important;
+  display:inline-flex;
+}
+.tag:hover {
+  transform:translateY(-3px) scale(1.07) !important;
+}
+
+/* ══════════════════════════════════════════════════════════
+   30. EXPERIENCE PREVIEW
+   ══════════════════════════════════════════════════════════ */
+.exp-preview__item {
+  transition:transform 0.4s cubic-bezier(0.34,1.20,0.64,1) !important;
+}
+.exp-preview__item:hover {
+  transform:translateX(8px) !important;
+}
+.exp-preview__line {
+  background:linear-gradient(to bottom,
+    var(--color-success), var(--color-primary),
+    var(--color-secondary), var(--color-accent), transparent) !important;
+}
+
+/* ══════════════════════════════════════════════════════════
+   31. SCROLL-TO-TOP BUTTON
+   ══════════════════════════════════════════════════════════ */
+#scroll-to-top, .scroll-top, [data-scroll-top],
+.footer__back-top {
+  transition:
+    transform 0.45s cubic-bezier(0.34,1.56,0.64,1),
+    opacity 0.3s ease,
+    box-shadow 0.3s ease !important;
+}
+#scroll-to-top:hover, .scroll-top:hover, [data-scroll-top]:hover,
+.footer__back-top:hover {
+  transform:translateY(-6px) scale(1.15) !important;
+  box-shadow:0 0 30px rgba(96,165,250,.6) !important;
+}
+
+/* ══════════════════════════════════════════════════════════
+   32. ABOUT SECTION EXTRAS
+   ══════════════════════════════════════════════════════════ */
+.about__journey-dot {
+  animation:ua-timeline-dot-pulse 3s ease-in-out infinite;
+  transition:transform 0.4s cubic-bezier(0.34,1.56,0.64,1) !important;
+}
+.about__bio-header .avatar,
+.about__bio-header .avatar img {
+  transition:
+    transform 0.55s cubic-bezier(0.34,1.56,0.64,1),
+    box-shadow 0.4s ease !important;
+}
+.about__bio:hover .avatar {
+  transform:perspective(600px) scale(1.08) rotateY(5deg) !important;
+  box-shadow:0 15px 50px rgba(37,99,235,.4) !important;
+}
+
+/* ══════════════════════════════════════════════════════════
+   33. SERVICE LIST ITEMS
+   ══════════════════════════════════════════════════════════ */
+.service-card__list li {
+  transition:color 0.3s ease, transform 0.35s cubic-bezier(0.34,1.56,0.64,1) !important;
+}
+.service-card:hover .service-card__list li {
+  transform:translateX(6px) !important;
+}
+.service-card:hover .service-card__list li::before {
+  color:var(--color-accent) !important;
+}
+
+/* ══════════════════════════════════════════════════════════
+   34. TYPED CURSOR
+   ══════════════════════════════════════════════════════════ */
+.typed-cursor {
+  color:var(--color-primary-light);
+  -webkit-text-fill-color:var(--color-primary-light);
+  animation:typedBlink 0.75s step-end infinite;
+  font-weight:300;
+}
+@keyframes typedBlink { 0%,100% { opacity:1; } 50% { opacity:0; } }
+
+/* ══════════════════════════════════════════════════════════
+   35. COUNTER DONE ANIMATION
+   ══════════════════════════════════════════════════════════ */
+.ua-counter-done {
+  animation:ua-counter-bounce 0.6s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+/* ══════════════════════════════════════════════════════════
+   36. GITHUB STAT HOVER
+   ══════════════════════════════════════════════════════════ */
+.github__stat-num {
+  transition:transform 0.4s cubic-bezier(0.34,1.56,0.64,1) !important;
+}
+.github__contrib-card:hover .github__stat-num {
+  transform:scale(1.10) translateZ(5px) !important;
+}
+
+/* ══════════════════════════════════════════════════════════
+   37. 3D PERSPECTIVE DEPTH LAYERS
+   ══════════════════════════════════════════════════════════ */
+.ua-depth-layer {
+  transform-style:preserve-3d;
+  will-change:transform;
+}
+.ua-parallax-slow { will-change:transform; }
+.ua-parallax-mid  { will-change:transform; }
+.ua-parallax-fast { will-change:transform; }
+
+/* ══════════════════════════════════════════════════════════
+   38. SECTION-SPECIFIC 3D GEOMETRY
+   ══════════════════════════════════════════════════════════ */
+
+/* Rotating hex geometry behind sections */
+.ua-geo-hex {
+  position:absolute;
+  pointer-events:none; z-index:0;
+  opacity:.06;
+  clip-path:polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  background:linear-gradient(135deg, rgba(96,165,250,.5), rgba(167,139,250,.5));
+}
+.ua-geo-hex--1 {
+  width:300px; height:300px;
+  top:-80px; right:-60px;
+  animation:ua-hex-spin 25s linear infinite;
+}
+.ua-geo-hex--2 {
+  width:200px; height:200px;
+  bottom:-40px; left:-40px;
+  animation:ua-hex-spin-rev 20s linear infinite;
+}
+.ua-geo-circle {
+  position:absolute; border-radius:50%;
+  pointer-events:none; z-index:0;
+  border:1px solid rgba(96,165,250,.12);
+}
+.ua-geo-circle--1 {
+  width:400px; height:400px;
+  animation:ua-perspective-tilt 8s ease-in-out infinite;
+}
+.ua-geo-circle--2 {
+  width:250px; height:250px;
+  animation:ua-perspective-tilt 12s ease-in-out infinite reverse;
+}
+
+/* ══════════════════════════════════════════════════════════
+   39. SPLIT-TEXT CONTAINERS
+   ══════════════════════════════════════════════════════════ */
+.ua-split-word {
+  display:inline-block;
+  overflow:hidden;
+  vertical-align:bottom;
+  line-height:inherit;
+}
+.ua-split-word .ua-word {
+  display:inline-block;
+  transform-origin:bottom center;
+  animation:ua-word-reveal 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-play-state:paused;
+}
+.ua-split-word.ua-playing .ua-word { animation-play-state:running; }
+
+/* ══════════════════════════════════════════════════════════
+   40. MOUSE GLOW
+   ══════════════════════════════════════════════════════════ */
+.mouse-glow {
+  position:fixed;
+  width:600px; height:600px;
+  border-radius:50%;
+  background:radial-gradient(circle,
+    rgba(96,165,250,.06) 0%,
+    rgba(167,139,250,.03) 40%,
+    transparent 70%);
+  pointer-events:none;
+  z-index:1;
+  transform:translate(-50%,-50%);
+  will-change:transform;
+  mix-blend-mode:screen;
+}
+
+/* ══════════════════════════════════════════════════════════
+   41. REDUCED MOTION
+   ══════════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  .ambient-light, .hero-beam, .float-particle, .aurora-ribbon,
+  #scroll-progress, .progress-bar__fill, .divider-beam::after,
+  .footer::before, .ua-timeline-dot-pulse, .timeline__dot,
+  .cta-card, .about__journey-dot, .bg-grid { animation:none !important; }
+  .ambient-lights, .hero-beams, .float-particles, .bg-grid,
+  .ua-geo-hex, .ua-geo-circle { display:none !important; }
+  .ua-hidden {
+    opacity:1 !important; transform:none !important; filter:none !important;
+  }
+  .ua-title-underline { width:100% !important; transition:none !important; }
+  .card:hover, .btn:not(.btn--icon):hover, .btn--social:hover,
+  .techstack__chip:hover, .contact__detail-card:hover,
+  .timeline__item:hover { transform:none !important; }
+}
+
+/* ══════════════════════════════════════════════════════════
+   42. MOBILE OPTIMISATIONS
+   ══════════════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .ua-hidden.ua-from-left,
+  .ua-hidden.ua-from-right,
+  .ua-hidden.ua-tilt-left,
+  .ua-hidden.ua-tilt-right,
+  .ua-hidden.ua-card-3d {
+    transform:perspective(600px) translateY(50px) rotateX(8deg) scale(0.96) !important;
+    filter:blur(3px) !important;
+  }
+  .ua-hidden.ua-from-bottom {
+    transform:perspective(600px) translateY(55px) rotateX(8deg) scale(0.96);
+    filter:blur(3px);
+  }
+  .ua-hidden.ua-blur { filter:blur(10px) saturate(0.3); }
+  .card { transform-style:flat; }
+  .card:hover {
+    transform:translateY(-4px) scale(1.02) !important;
+  }
+  .ua-geo-hex--1 { width:150px; height:150px; }
+  .ua-geo-hex--2 { width:100px; height:100px; }
+  .btn--social:hover {
+    transform:translateY(-4px) scale(1.10) !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .ua-hidden { transition-duration:0.60s !important; }
+  .card:hover { transform:translateY(-2px) !important; }
+}

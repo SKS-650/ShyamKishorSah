@@ -1,5 +1,5 @@
-# robots.txt — Shyam Portfolio
-# https://yourportfolio.com
+# robots.txt — Shyam Kishor Sah Portfolio
+# https://shyamkishorsah.com.np
 
 User-agent: *
 Allow: /
@@ -9,4 +9,4 @@ Disallow: /assets/resume/
 Disallow: /assets/fonts/
 
 # Sitemap location
-Sitemap: https://yourportfolio.com/sitemap.xml
+Sitemap: https://shyamkishorsah.com.np/sitemap.xml

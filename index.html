@@ -14,13 +14,15 @@
   <meta property="og:url" content="https://shyamkishorsah.com.np/" />
   <meta property="og:title" content="Shyam Kishor Sah | Full Stack Developer & AI/ML Enthusiast" />
   <meta property="og:description" content="Building intelligent systems and beautiful products from Nepal." />
-  <meta property="og:image" content="assets/images/profile/og-image.svg" />
+  <meta property="og:image" content="https://shyamkishorsah.com.np/assets/images/profile/og-image.svg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Shyam Kishor Sah | Full Stack Developer & AI/ML Enthusiast" />
   <meta name="twitter:description" content="Building intelligent systems and beautiful products from Nepal." />
-  <meta name="twitter:image" content="assets/images/profile/og-image.svg" />
+  <meta name="twitter:image" content="https://shyamkishorsah.com.np/assets/images/profile/og-image.svg" />
   <link rel="icon" href="assets/images/icons/favicon-img.jpg" type="image/jpeg" />
   <link rel="apple-touch-icon" href="assets/images/icons/icon-192.png" />
+  <!-- Preload LCP image (hero profile photo shown immediately) -->
+  <link rel="preload" as="image" href="assets/images/profile/profile.webp" fetchpriority="high" />
   <!-- PWA -->
   <link rel="manifest" href="/manifest.json" />
   <meta name="theme-color" content="#2563EB" />
@@ -30,10 +32,18 @@
   <meta name="apple-mobile-web-app-title" content="Shyam Portfolio" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" />
-  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
-  <link rel="stylesheet" href="https://unpkg.com/swiper@11/swiper-bundle.min.css" />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+  <link rel="dns-prefetch" href="https://unpkg.com" />
+  <!-- Fonts non-blocking -->
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+  <!-- Non-critical CSS non-blocking -->
+  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" as="style" crossorigin="anonymous" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" /></noscript>
+  <link rel="preload" href="https://unpkg.com/aos@2.3.4/dist/aos.css" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" /></noscript>
+  <link rel="preload" href="https://unpkg.com/swiper@11/swiper-bundle.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://unpkg.com/swiper@11/swiper-bundle.min.css" /></noscript>
   <link rel="stylesheet" href="assets/css/variables.css" />
   <link rel="stylesheet" href="assets/css/style.css" />
   <link rel="stylesheet" href="assets/css/components.css" />
@@ -88,7 +98,7 @@
       <div class="ldr-m__avatar-ring ldr-m__avatar-ring--2"></div>
       <div class="ldr-m__avatar-ring ldr-m__avatar-ring--3"></div>
       <div class="ldr-m__avatar-core">
-        <img src="assets/images/icons/favicon-img.jpg" alt="" class="ldr-m__avatar-img" />
+        <img src="assets/images/icons/favicon-img.webp" alt="" class="ldr-m__avatar-img" />
         <div class="ldr-m__avatar-shine"></div>
       </div>
       <!-- Orbiting dot -->
@@ -162,7 +172,7 @@
 <header class="navbar" role="banner">
   <div class="navbar__inner">
     <a href="index.html" class="navbar__logo" aria-label="Shyam — Home">
-      <div class="navbar__logo-mark"><img src="assets/images/icons/favicon-img.jpg" alt="Shyam" /></div>
+      <div class="navbar__logo-mark"><img src="assets/images/icons/favicon-img.webp" alt="Shyam" width="32" height="32" /></div>
       <span class="navbar__logo-text">Shyam</span>
     </a>
     <nav class="navbar__nav" role="navigation" aria-label="Primary navigation">
@@ -334,22 +344,22 @@
           <!-- image slides -->
           <div class="hpc__slides">
             <div class="hpc__slide hpc__slide--active" data-index="0">
-              <img src="assets/images/profile/profile.png"  alt="Shyam — Photo 1" />
+              <img src="assets/images/profile/profile.webp" alt="Shyam — Photo 1" width="280" height="280" loading="eager" fetchpriority="high" decoding="sync" />
             </div>
             <div class="hpc__slide" data-index="1">
-              <img src="assets/images/profile/profile2.png" alt="Shyam — Photo 2" />
+              <img src="assets/images/profile/profile2.webp" alt="Shyam — Photo 2" width="280" height="280" loading="lazy" decoding="async" />
             </div>
             <div class="hpc__slide" data-index="2">
-              <img src="assets/images/profile/profile3.png" alt="Shyam — Photo 3" />
+              <img src="assets/images/profile/profile3.webp" alt="Shyam — Photo 3" width="280" height="280" loading="lazy" decoding="async" />
             </div>
             <div class="hpc__slide" data-index="3">
-              <img src="assets/images/profile/profile4.jpg" alt="Shyam — Photo 4" />
+              <img src="assets/images/profile/profile4.webp" alt="Shyam — Photo 4" width="280" height="280" loading="lazy" decoding="async" />
             </div>
             <div class="hpc__slide" data-index="4">
-              <img src="assets/images/profile/profile5.png" alt="Shyam — Photo 5" />
+              <img src="assets/images/profile/profile5.webp" alt="Shyam — Photo 5" width="280" height="280" loading="lazy" decoding="async" />
             </div>
             <div class="hpc__slide" data-index="5">
-              <img src="assets/images/profile/profile6.jpg" alt="Shyam — Photo 6" />
+              <img src="assets/images/profile/profile6.webp" alt="Shyam — Photo 6" width="280" height="280" loading="lazy" decoding="async" />
             </div>
           </div>
 
@@ -733,7 +743,7 @@
       <div class="card card--glass about__bio" data-aos="fade-right">
         <div class="about__bio-header">
           <div class="avatar avatar--lg" style="background:var(--gradient-primary);font-size:2rem;flex-shrink:0">
-            <img src="assets/images/profile/profile.png" alt="Shyam" width="80" height="80"
+            <img src="assets/images/profile/profile.webp" alt="Shyam" width="80" height="80" loading="lazy" decoding="async"
                  onerror="this.style.display='none';this.parentElement.innerHTML='&#x1F916;'"/>
           </div>
           <div>
@@ -2096,7 +2106,7 @@
       <div class="footer__brand">
         <a href="index.html" class="footer__logo" aria-label="Shyam home">
           <div class="footer__logo-mark">
-            <img src="assets/images/icons/favicon-img.jpg" alt="Shyam" />
+            <img src="assets/images/icons/favicon-img.webp" alt="Shyam" width="40" height="40" loading="lazy" decoding="async" />
             <div class="footer__logo-ring" aria-hidden="true"></div>
           </div>
           <div class="footer__logo-text-wrap">
@@ -2238,21 +2248,26 @@
 <!-- ---------------------------------------------------- -->
 <!--  SCRIPTS                                            -->
 <!-- ---------------------------------------------------- -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous"></script>
+<!-- loader.js runs first (no deps, fast CSS-only loader) -->
 <script src="assets/js/loader.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js" crossorigin="anonymous"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js" crossorigin="anonymous"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/TextPlugin.min.js" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
-<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
-<script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
-<script src="https://unpkg.com/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js"></script>
-<script src="assets/js/theme.js"></script>
-<script src="assets/js/cursor.js"></script>
-<script src="assets/js/three-bg.js"></script>
-<script src="assets/js/particles.js"></script>
-<script src="assets/js/animations.js"></script>
-<script src="assets/js/main.js"></script>
+<!-- Three.js for background scene — deferred, non-blocking -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous" defer></script>
+<!-- GSAP suite — deferred -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js" crossorigin="anonymous" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js" crossorigin="anonymous" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/TextPlugin.min.js" crossorigin="anonymous" defer></script>
+<!-- Utility libs — deferred -->
+<script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js" defer></script>
+<script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js" defer></script>
+<script src="https://unpkg.com/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js" defer></script>
+<!-- Local scripts — deferred -->
+<script src="assets/js/theme.js" defer></script>
+<script src="assets/js/cursor.js" defer></script>
+<script src="assets/js/three-bg.js" defer></script>
+<script src="assets/js/particles.js" defer></script>
+<script src="assets/js/animations.js" defer></script>
+<script src="assets/js/main.js" defer></script>
 
 <script>
   document.getElementById('footer-year').textContent = new Date().getFullYear();

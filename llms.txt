@@ -1,0 +1,42 @@
+# Shyam Kishor Sah — Portfolio
+
+> Personal portfolio of Shyam Kishor Sah, a Full Stack Developer and AI/ML Enthusiast from Nepal.
+
+## About
+
+Shyam Kishor Sah is a final-year BE Computer Engineering student at NCIT, Pokhara University, Lalitpur, Nepal.
+He builds intelligent systems spanning deep learning, computer vision, robotics, full-stack web applications, and smart healthcare solutions.
+
+## Pages
+
+- [Home](https://shyamkishorsah.com.np/) — Overview, skills summary, and introduction
+- [Projects](https://shyamkishorsah.com.np/projects.html) — AI/ML, computer vision, IoT, and full-stack projects
+- [Certificates](https://shyamkishorsah.com.np/certificates.html) — Professional certifications in AI, ML, Deep Learning, Cloud, Web Dev, Flutter, and Computer Vision
+- [Experience](https://shyamkishorsah.com.np/experience.html) — Education, research timeline, and professional experience
+- [Gallery](https://shyamkishorsah.com.np/gallery.html) — Photos and event highlights
+- [Notes](https://shyamkishorsah.com.np/notes.html) — Free handwritten notes for Computer Engineering students
+- [Contact](https://shyamkishorsah.com.np/contact.html) — Open to internships, freelance work, full-time roles, and research collaborations
+
+## Skills & Technologies
+
+- **Languages:** Python, JavaScript, TypeScript, C, C++, Dart
+- **AI / ML:** TensorFlow, PyTorch, OpenCV, Scikit-learn, YOLO, MediaPipe
+- **Web:** FastAPI, Node.js, React, HTML5, CSS3, Tailwind CSS
+- **Mobile:** Flutter
+- **Cloud & DevOps:** Docker, Git, GitHub Actions
+- **Research Areas:** Computer Vision, Robotics, Smart Healthcare
+
+## Social & Contact
+
+- GitHub: https://github.com/SKS-650
+- LinkedIn: https://www.linkedin.com/in/shyamkishorsah789/
+- YouTube: https://www.youtube.com/@ShyamKishorSah789
+- Instagram: https://www.instagram.com/shyamkishorsah789
+- Facebook: https://www.facebook.com/ShyamKishorSah650
+- Contact form: https://shyamkishorsah.com.np/contact.html
+
+## Site Info
+
+- Domain: https://shyamkishorsah.com.np
+- Sitemap: https://shyamkishorsah.com.np/sitemap.xml
+- Robots: https://shyamkishorsah.com.np/robots.txt

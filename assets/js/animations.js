@@ -43,27 +43,16 @@ class AnimationSystem {
 
   /* ── Page Enter Transition ─────────────────────────────── */
   runPageEnter() {
+    // The loader is handled by loader.js (hides on DOMContentLoaded + ~750ms).
+    // This just ensures the page wrapper fades in smoothly after the loader.
     const tl = this.gsap.timeline();
-    tl.from('body', { opacity: 0, duration: 0.01 })
-      .to('#page-loader', {
-        opacity: 0,
-        duration: 0.6,
-        ease: 'power2.out',
-        delay: 1.6,
-        onComplete: () => {
-          const loader = document.getElementById('page-loader');
-          if (loader) {
-            loader.classList.add('hidden');
-            document.body.classList.remove('loading');
-          }
-        }
-      })
-      .from('#page-wrapper', {
-        opacity: 0,
-        y: 20,
-        duration: 0.7,
-        ease: 'power3.out',
-      }, '-=0.3');
+    tl.from('#page-wrapper', {
+      opacity: 0,
+      y: 15,
+      duration: 0.6,
+      ease: 'power3.out',
+      delay: 0.8,
+    });
   }
 
   /* ── Scroll Reveal (ScrollTrigger) ────────────────────── */
@@ -114,7 +103,8 @@ class AnimationSystem {
     const hero = document.querySelector('.hero');
     if (!hero) return;
 
-    const tl = this.gsap.timeline({ delay: 1.8 });
+    // Delay reduced from 1.8s → 1.0s to match the faster loader
+    const tl = this.gsap.timeline({ delay: 1.0 });
 
     const eyebrow  = hero.querySelector('.hero__eyebrow');
     const heading  = hero.querySelector('.hero__heading');
@@ -148,7 +138,7 @@ class AnimationSystem {
       opacity: 0,
       duration: 0.7,
       ease: 'power3.out',
-      delay: 1.4,
+      delay: 0.9,
     });
   }
 

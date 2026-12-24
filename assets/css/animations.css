@@ -368,3 +368,64 @@
     animation: none !important;
   }
 }
+
+/* ============================================================
+   PERFORMANCE ADDITIONS — mobile & reduced-motion guards
+   ============================================================ */
+
+/* On mobile: kill the two expensive WebGL canvases entirely.
+   Three.js background + particle canvas are invisible on small
+   screens anyway — removing them frees significant GPU budget. */
+@media (max-width: 768px) {
+  #bg-canvas,
+  #particles-canvas {
+    display: none !important;
+  }
+  /* Reduce orbit ring animation complexity on mobile */
+  .hpc__orbit {
+    animation-duration: 30s !important;
+  }
+  .hpc__border-ring {
+    animation-duration: 6s !important;
+  }
+  /* Simplify blob animations on mobile */
+  .bg-blob {
+    animation-duration: 20s !important;
+  }
+}
+
+/* Respect prefers-reduced-motion — accessibility + perf */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  #bg-canvas,
+  #particles-canvas {
+    display: none !important;
+  }
+}
+
+/* contain layout on decorative layers to avoid reflows */
+.bg-blobs,
+.bg-blob,
+.ambient-lights,
+.ambient-light,
+.hero-beams,
+.hero-beam {
+  contain: layout style paint;
+  will-change: transform;
+}
+
+/* Ensure animations use compositor-only properties */
+.hpc__orbit,
+.hpc__border-ring,
+.hpc__glow,
+.ldr-m__orb,
+.ldr-m__ring {
+  will-change: transform;
+}

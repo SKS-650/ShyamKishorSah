@@ -260,5 +260,9 @@ class ThreeBackground {
 
 /* ── Init after DOM + Three.js ready ─────────────────────── */
 window.addEventListener('load', () => {
-  window.threeBackground = new ThreeBackground();
+  // Skip Three.js background on mobile — saves significant GPU/battery
+  const isMobile = window.matchMedia('(max-width: 768px)').matches;
+  if (!isMobile) {
+    window.threeBackground = new ThreeBackground();
+  }
 });

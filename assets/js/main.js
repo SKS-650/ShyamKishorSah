@@ -414,7 +414,7 @@ function initModals() {
 
 /* ── Preloader ────────────────────────────────────────────── */
 function initPreloader() {
-  // loader.js owns the 3D loader; this is only a 6-second hard-cap fallback
+  // loader.js owns the loader; this is a 2.5s hard-cap fallback
   const loader = document.getElementById('page-loader');
   if (!loader) return;
   const hide = () => {
@@ -423,7 +423,7 @@ function initPreloader() {
       document.body.classList.remove('loading');
     }
   };
-  setTimeout(hide, 6000);
+  setTimeout(hide, 2500);
 }
 
 /* ── Main Entry ───────────────────────────────────────────── */
@@ -543,5 +543,5 @@ function safetyRevealCards() {
     el.style.transform = 'none';
   });
 }
-setTimeout(safetyRevealCards, 1500);
-setTimeout(safetyRevealCards, 3500);
+setTimeout(safetyRevealCards, 900);
+setTimeout(safetyRevealCards, 2000);

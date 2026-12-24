@@ -243,10 +243,11 @@ class BlobBackground {
 
 /* ── Init ─────────────────────────────────────────────────── */
 document.addEventListener('DOMContentLoaded', () => {
-  // Reduced motion check
+  // Skip entirely on mobile — saves CPU + battery
+  const isMobile = window.matchMedia('(max-width: 768px)').matches;
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  if (!prefersReduced) {
+  if (!prefersReduced && !isMobile) {
     window.particleSystem = new ParticleSystem('particles-canvas');
   }
 

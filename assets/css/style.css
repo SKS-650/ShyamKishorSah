@@ -267,13 +267,14 @@ input, textarea, select {
   z-index: 9999;
   background: #05070f;
   overflow: hidden;
-  transition: opacity 0.9s cubic-bezier(0.4,0,0.2,1),
-              visibility 0.9s cubic-bezier(0.4,0,0.2,1);
+  transition: opacity 0.4s ease,
+              visibility 0.4s ease;
 }
 #page-loader.hidden {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
+  display: none;
 }
 
 /* ── Three.js canvas: full-screen, z-index 0 ─────────────── */
@@ -1813,4 +1814,34 @@ hr {
 @keyframes shimmer {
   from { background-position: -200% 0; }
   to   { background-position: 200% 0; }
+}
+
+/* ============================================================
+   PERFORMANCE: content-visibility for below-fold sections
+   Browser can skip rendering them until they scroll into view.
+   ============================================================ */
+.section:not(.hero) {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 500px;
+}
+/* Gallery and certificates have taller expected heights */
+.gallery-masonry,
+.cert-grid,
+.certificates-section {
+  contain-intrinsic-size: 0 1200px;
+}
+
+/* Passive scroll improvements — stop layout thrashing */
+.navbar,
+#scroll-progress {
+  contain: layout style;
+}
+
+/* Image rendering hints */
+img {
+  image-rendering: auto;
+}
+img[loading="lazy"] {
+  /* Reserve space to avoid CLS */
+  background-color: rgba(37, 99, 235, 0.08);
 }

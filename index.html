@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
@@ -16,6 +16,7 @@
   <meta property="og:description" content="Building intelligent systems and beautiful products from Nepal." />
   <meta property="og:image" content="https://shyamkishorsah.com.np/assets/images/profile/og-image.svg" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://shyamkishorsah.com.np/" />
   <meta name="twitter:title" content="Shyam Kishor Sah | Full Stack Developer & AI/ML Enthusiast" />
   <meta name="twitter:description" content="Building intelligent systems and beautiful products from Nepal." />
   <meta name="twitter:image" content="https://shyamkishorsah.com.np/assets/images/profile/og-image.svg" />
@@ -52,13 +53,41 @@
   <link rel="stylesheet" href="assets/css/mobile-splash.css" />
   <script>(function(){const t=localStorage.getItem('portfolio-theme');if(t==='light')document.documentElement.setAttribute('data-theme','light');})()</script>
   <link rel="stylesheet" href="assets/css/ultra-animations.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Shyam Kishor Sah",
+    "url": "https://shyamkishorsah.com.np/",
+    "image": "https://shyamkishorsah.com.np/assets/images/profile/profile.webp",
+    "jobTitle": "Full Stack Developer & AI/ML Engineer",
+    "description": "Final year BE Computer Engineering student at NCIT, Pokhara University. Full Stack Developer and AI/ML Enthusiast from Nepal.",
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "Nepal College of Information Technology (NCIT)",
+      "url": "https://ncit.edu.np"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Lalitpur",
+      "addressCountry": "NP"
+    },
+    "sameAs": [
+      "https://github.com/SKS-650",
+      "https://www.linkedin.com/in/shyamkishorsah789/",
+      "https://www.youtube.com/@ShyamKishorSah789",
+      "https://www.instagram.com/shyamkishorsah789",
+      "https://www.facebook.com/ShyamKishorSah650"
+    ]
+  }
+  </script>
 </head>
 <body class="loading">
 
 <!-- Page Loader -->
 <div id="page-loader" aria-hidden="true">
   <!-- Full-screen 3-D canvas (behind everything) -->
-  <canvas id="loader-canvas"></canvas>
+  <canvas id="loader-canvas" style="display:none" aria-hidden="true"></canvas>
 
   <!-- --- MOBILE SPLASH LAYER (hidden on desktop via CSS) --- -->
   <div class="ldr-m" aria-hidden="true">
@@ -98,7 +127,7 @@
       <div class="ldr-m__avatar-ring ldr-m__avatar-ring--2"></div>
       <div class="ldr-m__avatar-ring ldr-m__avatar-ring--3"></div>
       <div class="ldr-m__avatar-core">
-        <img src="assets/images/icons/favicon-img.webp" alt="" class="ldr-m__avatar-img" />
+        <img src="assets/images/icons/favicon-img.webp" alt="" class="ldr-m__avatar-img" decoding="async" />
         <div class="ldr-m__avatar-shine"></div>
       </div>
       <!-- Orbiting dot -->
@@ -223,7 +252,7 @@
     <a href="gallery.html" class="navbar__link">&#x1F5BC;&#xFE0F; Gallery</a>
     <a href="notes.html" class="navbar__link">&#x1F4D3; Notes</a>
     <a href="contact.html" class="navbar__link">&#x1F4E7; Contact</a>
-    <a href="assets/resume/resume.png" target="_blank" rel="noopener" class="btn btn--primary btn--sm" style="margin-top:8px">
+    <a href="assets/resume/resume.png" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm" style="margin-top:8px">
       <i class="fa-solid fa-download"></i> Download Resume
     </a>
   </nav>
@@ -263,7 +292,7 @@
         </p>
 
         <div class="hero__cta">
-          <a href="assets/resume/resume.png" target="_blank" rel="noopener" class="btn btn--gradient btn--lg magnetic">
+          <a href="assets/resume/resume.png" target="_blank" rel="noopener noreferrer" class="btn btn--gradient btn--lg magnetic">
             <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Download Resume
           </a>
           <a href="projects.html" class="btn btn--primary btn--lg magnetic" data-transition>
@@ -276,19 +305,19 @@
 
         <!-- Social Links -->
         <div class="hero__social" aria-label="Social links">
-          <a href="https://github.com/SKS-650" target="_blank" rel="noopener" class="btn btn--social" aria-label="GitHub" data-tooltip="GitHub">
+          <a href="https://github.com/SKS-650" target="_blank" rel="noopener noreferrer" class="btn btn--social" aria-label="GitHub" data-tooltip="GitHub">
             <i class="fa-brands fa-github" aria-hidden="true"></i>
           </a>
-          <a href="https://www.linkedin.com/in/shyamkishorsah789/" target="_blank" rel="noopener" class="btn btn--social" aria-label="LinkedIn" data-tooltip="LinkedIn">
+          <a href="https://www.linkedin.com/in/shyamkishorsah789/" target="_blank" rel="noopener noreferrer" class="btn btn--social" aria-label="LinkedIn" data-tooltip="LinkedIn">
             <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
           </a>
-          <a href="https://www.youtube.com/@ShyamKishorSah789" target="_blank" rel="noopener" class="btn btn--social" aria-label="YouTube" data-tooltip="YouTube">
+          <a href="https://www.youtube.com/@ShyamKishorSah789" target="_blank" rel="noopener noreferrer" class="btn btn--social" aria-label="YouTube" data-tooltip="YouTube">
             <i class="fa-brands fa-youtube" aria-hidden="true"></i>
           </a>
-          <a href="https://www.instagram.com/shyamkishorsah789" target="_blank" rel="noopener" class="btn btn--social" aria-label="Instagram" data-tooltip="Instagram">
+          <a href="https://www.instagram.com/shyamkishorsah789" target="_blank" rel="noopener noreferrer" class="btn btn--social" aria-label="Instagram" data-tooltip="Instagram">
             <i class="fa-brands fa-instagram" aria-hidden="true"></i>
           </a>
-          <a href="https://www.facebook.com/ShyamKishorSah650" target="_blank" rel="noopener" class="btn btn--social" aria-label="Facebook" data-tooltip="Facebook">
+          <a href="https://www.facebook.com/ShyamKishorSah650" target="_blank" rel="noopener noreferrer" class="btn btn--social" aria-label="Facebook" data-tooltip="Facebook">
             <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
           </a>
         </div>
@@ -301,17 +330,17 @@
           </div>
           <div class="hero__stat-divider" aria-hidden="true"></div>
           <div class="hero__stat">
-            <span class="hero__stat-number text-gradient" data-counter="13" data-counter-suffix="">13</span>
+            <span class="hero__stat-number text-gradient" data-counter="15" data-counter-suffix="">15</span>
             <span class="hero__stat-label">Certificates</span>
           </div>
           <div class="hero__stat-divider" aria-hidden="true"></div>
           <div class="hero__stat">
-            <span class="hero__stat-number text-gradient" data-counter="17" data-counter-suffix="">17</span>
+            <span class="hero__stat-number text-gradient" data-counter="22" data-counter-suffix="">22</span>
             <span class="hero__stat-label">Technologies</span>
           </div>
           <div class="hero__stat-divider" aria-hidden="true"></div>
           <div class="hero__stat">
-            <span class="hero__stat-number text-gradient" data-counter="3" data-counter-suffix="">3</span>
+            <span class="hero__stat-number text-gradient" data-counter="4" data-counter-suffix="">4</span>
             <span class="hero__stat-label">Research Areas</span>
           </div>
         </div>
@@ -781,7 +810,7 @@
           <a href="contact.html" class="btn btn--primary btn--sm" data-transition>
             <i class="fa-solid fa-paper-plane"></i> Hire Me
           </a>
-          <a href="assets/resume/resume.png" target="_blank" rel="noopener" class="btn btn--outline btn--sm">
+          <a href="assets/resume/resume.png" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">
             <i class="fa-solid fa-download"></i> Resume
           </a>
         </div>
@@ -797,17 +826,17 @@
           </div>
           <div class="card card--stat" data-tilt>
             <span style="font-size:2rem">&#x1F4DC;</span>
-            <span class="card__stat-number" data-counter="13" data-counter-suffix="">13</span>
+            <span class="card__stat-number" data-counter="15" data-counter-suffix="">15</span>
             <span class="card__stat-label">Certificates</span>
           </div>
           <div class="card card--stat" data-tilt>
             <span style="font-size:2rem">&#x1F9EA;</span>
-            <span class="card__stat-number" data-counter="3" data-counter-suffix="">3</span>
+            <span class="card__stat-number" data-counter="4" data-counter-suffix="">4</span>
             <span class="card__stat-label">Research Areas</span>
           </div>
           <div class="card card--stat" data-tilt>
             <span style="font-size:2rem">&#x1F511;</span>
-            <span class="card__stat-number" data-counter="5" data-counter-suffix="">5</span>
+            <span class="card__stat-number" data-counter="8" data-counter-suffix="">8</span>
             <span class="card__stat-label">Project Categories</span>
           </div>
         </div>
@@ -1172,11 +1201,11 @@
       <!-- Project 1 -->
       <div class="card card--project proj-card" data-aos="fade-up" data-aos-delay="0" data-tilt>
         <div class="card__image-wrap">
-          <img src="assets/images/projects/ai-healthcare.svg" alt="AI Healthcare Assistant" loading="lazy"
+          <img src="assets/images/projects/ai-healthcare.svg" alt="AI Healthcare Assistant" loading="lazy" decoding="async"
                onerror="this.parentElement.innerHTML='<div class=\'proj-card__img-placeholder\'><span>&#x26A1;</span><span>AI Healthcare Assistant</span></div>'"/>
           <div class="card__image-overlay">
             <a href="projects.html" class="btn btn--primary btn--sm" data-transition><i class="fa-solid fa-eye"></i> View</a>
-            <a href="https://github.com/SKS-650/ai-healthcare-assistant" target="_blank" rel="noopener" class="btn btn--ghost btn--sm" aria-label="View AI Healthcare Assistant source code"><i class="fa-brands fa-github"></i></a>
+            <a href="https://github.com/SKS-650/ai-healthcare-assistant" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm" aria-label="View AI Healthcare Assistant source code"><i class="fa-brands fa-github"></i></a>
           </div>
           <span class="proj-card__category-badge">&#x1F916; AI / ML</span>
         </div>
@@ -1194,11 +1223,11 @@
       <!-- Project 2 -->
       <div class="card card--project proj-card" data-aos="fade-up" data-aos-delay="80" data-tilt>
         <div class="card__image-wrap">
-          <img src="assets/images/projects/face-disease.svg" alt="Face Disease Detection" loading="lazy"
+          <img src="assets/images/projects/face-disease.svg" alt="Face Disease Detection" loading="lazy" decoding="async"
                onerror="this.parentElement.innerHTML='<div class=\'proj-card__img-placeholder\'><span>&#x1F9EA;</span><span>Face Disease Detection</span></div>'"/>
           <div class="card__image-overlay">
             <a href="projects.html" class="btn btn--primary btn--sm" data-transition><i class="fa-solid fa-eye"></i> View</a>
-            <a href="https://github.com/SKS-650/face-disease-detection" target="_blank" rel="noopener" class="btn btn--ghost btn--sm" aria-label="View Face Disease Detection source code"><i class="fa-brands fa-github"></i></a>
+            <a href="https://github.com/SKS-650/face-disease-detection" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm" aria-label="View Face Disease Detection source code"><i class="fa-brands fa-github"></i></a>
           </div>
           <span class="proj-card__category-badge">&#x1F441;&#xFE0F; Computer Vision</span>
         </div>
@@ -1216,11 +1245,11 @@
       <!-- Project 3 -->
       <div class="card card--project proj-card" data-aos="fade-up" data-aos-delay="160" data-tilt>
         <div class="card__image-wrap">
-          <img src="assets/images/projects/smart-home.svg" alt="Smart Home Automation" loading="lazy"
+          <img src="assets/images/projects/smart-home.svg" alt="Smart Home Automation" loading="lazy" decoding="async"
                onerror="this.parentElement.innerHTML='<div class=\'proj-card__img-placeholder\'><span>&#x1F3E0;</span><span>Smart Home Automation</span></div>'"/>
           <div class="card__image-overlay">
             <a href="projects.html" class="btn btn--primary btn--sm" data-transition><i class="fa-solid fa-eye"></i> View</a>
-            <a href="https://github.com/SKS-650/smart-home-esp32" target="_blank" rel="noopener" class="btn btn--ghost btn--sm" aria-label="View Smart Home Automation source code"><i class="fa-brands fa-github"></i></a>
+            <a href="https://github.com/SKS-650/smart-home-esp32" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm" aria-label="View Smart Home Automation source code"><i class="fa-brands fa-github"></i></a>
           </div>
           <span class="proj-card__category-badge">&#x1F916; IoT / Robotics</span>
         </div>
@@ -1238,11 +1267,11 @@
       <!-- Project 4 -->
       <div class="card card--project proj-card" data-aos="fade-up" data-aos-delay="240" data-tilt>
         <div class="card__image-wrap">
-          <img src="assets/images/projects/student-mgmt.svg" alt="Student Management System" loading="lazy"
+          <img src="assets/images/projects/student-mgmt.svg" alt="Student Management System" loading="lazy" decoding="async"
                onerror="this.parentElement.innerHTML='<div class=\'proj-card__img-placeholder\'><span>&#x1F3E5;</span><span>Student Management System</span></div>'"/>
           <div class="card__image-overlay">
             <a href="projects.html" class="btn btn--primary btn--sm" data-transition><i class="fa-solid fa-eye"></i> View</a>
-            <a href="https://github.com/SKS-650" target="_blank" rel="noopener" class="btn btn--ghost btn--sm" aria-label="View GitHub profile"><i class="fa-brands fa-github"></i></a>
+            <a href="https://github.com/SKS-650" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm" aria-label="View GitHub profile"><i class="fa-brands fa-github"></i></a>
           </div>
           <span class="proj-card__category-badge">&#x1F4BB; Full Stack</span>
         </div>
@@ -1263,7 +1292,7 @@
         <div class="card__image-wrap">
           <img src="assets/images/projects/shopnepal.svg"
                alt="ShopNepal - Online Shopping App"
-               loading="lazy"
+               loading="lazy" decoding="async"
                onerror="this.parentElement.innerHTML='<div class=\'proj-img-ph\'><span>&#x1F6CD;&#xFE0F;</span><p>ShopNepal Online Shopping App</p></div>'" />
           <div class="card__image-overlay">
             <a href="projects.html" class="btn btn--primary btn--sm" data-transition>
@@ -1299,13 +1328,13 @@
         <div class="card__image-wrap">
           <img src="assets/images/projects/automobile-suspension.svg"
                alt="Automobile Suspension System Simulation"
-               loading="lazy"
+               loading="lazy" decoding="async"
                onerror="this.parentElement.innerHTML='<div class=\'proj-img-ph\'><span>&#x1F697;</span><p>Automobile Suspension Simulation</p></div>'" />
           <div class="card__image-overlay">
             <a href="projects.html" class="btn btn--primary btn--sm" data-transition>
               <i class="fa-solid fa-eye"></i> View
             </a>
-            <a href="https://github.com/SKS-650" target="_blank" rel="noopener" class="btn btn--ghost btn--sm" aria-label="View on GitHub">
+            <a href="https://github.com/SKS-650" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm" aria-label="View on GitHub">
               <i class="fa-brands fa-github"></i>
             </a>
           </div>
@@ -1335,13 +1364,13 @@
         <div class="card__image-wrap">
           <img src="assets/images/projects/gate-calculator.svg"
                alt="Gate Virtual Calculator"
-               loading="lazy"
+               loading="lazy" decoding="async"
                onerror="this.parentElement.innerHTML='<div class=\'proj-img-ph\'><span>&#x1F9EE;</span><p>Gate Virtual Calculator</p></div>'" />
           <div class="card__image-overlay">
             <a href="projects.html" class="btn btn--primary btn--sm" data-transition>
               <i class="fa-solid fa-eye"></i> View
             </a>
-            <a href="https://github.com/SKS-650" target="_blank" rel="noopener" class="btn btn--ghost btn--sm" aria-label="View on GitHub">
+            <a href="https://github.com/SKS-650" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm" aria-label="View on GitHub">
               <i class="fa-brands fa-github"></i>
             </a>
           </div>
@@ -1594,7 +1623,7 @@
     .service-card__desc { font-size:var(--fs-xs); color:var(--text-muted); line-height:var(--lh-relaxed); }
     .service-card__list { list-style:none; display:flex; flex-direction:column; gap:6px; margin-top:auto; }
     .service-card__list li { font-size:var(--fs-xs); color:var(--text-faint); display:flex; align-items:center; gap:var(--space-2); }
-    .service-card__list li::before { content:'?'; color:var(--color-primary); font-size:0.7rem; }
+    .service-card__list li::before { content:'▸'; color:var(--color-primary); font-size:0.7rem; }
   </style>
 </section>
 
@@ -1610,7 +1639,7 @@
       <div class="divider"></div>
     </div>
     <div class="coding-profiles__grid">
-      <a href="https://github.com/SKS-650" target="_blank" rel="noopener" class="card card--glass coding-profile-card" data-aos="fade-up" data-aos-delay="0" data-tilt aria-label="GitHub Profile">
+      <a href="https://github.com/SKS-650" target="_blank" rel="noopener noreferrer" class="card card--glass coding-profile-card" data-aos="fade-up" data-aos-delay="0" data-tilt aria-label="GitHub Profile">
         <div class="coding-profile__icon" style="background:rgba(255,255,255,0.08);color:var(--text-primary)"><i class="fa-brands fa-github"></i></div>
         <div class="coding-profile__info">
           <h3 class="coding-profile__name">GitHub</h3>
@@ -1619,7 +1648,7 @@
         </div>
         <i class="fa-solid fa-arrow-up-right-from-square coding-profile__arrow"></i>
       </a>
-      <a href="https://leetcode.com/u/shyamkishorsah" target="_blank" rel="noopener" class="card card--glass coding-profile-card" data-aos="fade-up" data-aos-delay="60" data-tilt aria-label="LeetCode Profile">
+      <a href="https://leetcode.com/u/shyamkishorsah" target="_blank" rel="noopener noreferrer" class="card card--glass coding-profile-card" data-aos="fade-up" data-aos-delay="60" data-tilt aria-label="LeetCode Profile">
         <div class="coding-profile__icon" style="background:rgba(255,161,22,0.15);color:#FFA116"><i class="fa-solid fa-code"></i></div>
         <div class="coding-profile__info">
           <h3 class="coding-profile__name">LeetCode</h3>
@@ -1628,7 +1657,7 @@
         </div>
         <i class="fa-solid fa-arrow-up-right-from-square coding-profile__arrow"></i>
       </a>
-      <a href="https://codeforces.com/profile/shyamkishorsah" target="_blank" rel="noopener" class="card card--glass coding-profile-card" data-aos="fade-up" data-aos-delay="120" data-tilt aria-label="Codeforces Profile">
+      <a href="https://codeforces.com/profile/shyamkishorsah" target="_blank" rel="noopener noreferrer" class="card card--glass coding-profile-card" data-aos="fade-up" data-aos-delay="120" data-tilt aria-label="Codeforces Profile">
         <div class="coding-profile__icon" style="background:rgba(26,92,255,0.15);color:#1A5CFF"><i class="fa-solid fa-trophy"></i></div>
         <div class="coding-profile__info">
           <h3 class="coding-profile__name">Codeforces</h3>
@@ -1637,7 +1666,7 @@
         </div>
         <i class="fa-solid fa-arrow-up-right-from-square coding-profile__arrow"></i>
       </a>
-      <a href="https://www.codechef.com/users/shyamkishorsah" target="_blank" rel="noopener" class="card card--glass coding-profile-card" data-aos="fade-up" data-aos-delay="0" data-tilt aria-label="CodeChef Profile">
+      <a href="https://www.codechef.com/users/shyamkishorsah" target="_blank" rel="noopener noreferrer" class="card card--glass coding-profile-card" data-aos="fade-up" data-aos-delay="0" data-tilt aria-label="CodeChef Profile">
         <div class="coding-profile__icon" style="background:rgba(90,50,0,0.3);color:#CF7F3A"><i class="fa-solid fa-utensils"></i></div>
         <div class="coding-profile__info">
           <h3 class="coding-profile__name">CodeChef</h3>
@@ -1646,7 +1675,7 @@
         </div>
         <i class="fa-solid fa-arrow-up-right-from-square coding-profile__arrow"></i>
       </a>
-      <a href="https://www.hackerrank.com/shyamkishorsah" target="_blank" rel="noopener" class="card card--glass coding-profile-card" data-aos="fade-up" data-aos-delay="60" data-tilt aria-label="HackerRank Profile">
+      <a href="https://www.hackerrank.com/shyamkishorsah" target="_blank" rel="noopener noreferrer" class="card card--glass coding-profile-card" data-aos="fade-up" data-aos-delay="60" data-tilt aria-label="HackerRank Profile">
         <div class="coding-profile__icon" style="background:rgba(0,164,78,0.15);color:#00A84E"><i class="fa-solid fa-terminal"></i></div>
         <div class="coding-profile__info">
           <h3 class="coding-profile__name">HackerRank</h3>
@@ -1698,7 +1727,7 @@
           <div class="github__stat"><span class="github__stat-num text-gradient">3+</span><span class="github__stat-label">Pinned repos</span></div>
           <div class="github__stat"><span class="github__stat-num text-gradient">AI / IoT</span><span class="github__stat-label">Primary focus</span></div>
         </div>
-        <a href="https://github.com/SKS-650" target="_blank" rel="noopener" class="btn btn--outline btn--sm" style="margin-top:var(--space-6);width:100%;justify-content:center">
+        <a href="https://github.com/SKS-650" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm" style="margin-top:var(--space-6);width:100%;justify-content:center">
           <i class="fa-brands fa-github"></i> View GitHub Profile
         </a>
       </div>
@@ -1710,7 +1739,7 @@
           <div class="github__repo-card card card--glass">
             <div style="display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-2)">
               <i class="fa-brands fa-github" style="color:var(--text-muted)"></i>
-              <a href="https://github.com/SKS-650/ai-healthcare-assistant" target="_blank" rel="noopener" style="color:var(--color-primary-light);font-weight:var(--fw-semibold);font-size:var(--fs-sm)">ai-healthcare-assistant</a>
+              <a href="https://github.com/SKS-650/ai-healthcare-assistant" target="_blank" rel="noopener noreferrer" style="color:var(--color-primary-light);font-weight:var(--fw-semibold);font-size:var(--fs-sm)">ai-healthcare-assistant</a>
               <span class="tag tag--primary" style="margin-left:auto">Public</span>
             </div>
             <p style="font-size:var(--fs-xs);color:var(--text-muted)">AI-powered healthcare assistant for rural Nepal using NLP and medical AI</p>
@@ -1723,7 +1752,7 @@
           <div class="github__repo-card card card--glass">
             <div style="display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-2)">
               <i class="fa-brands fa-github" style="color:var(--text-muted)"></i>
-              <a href="https://github.com/SKS-650/face-disease-detection" target="_blank" rel="noopener" style="color:var(--color-primary-light);font-weight:var(--fw-semibold);font-size:var(--fs-sm)">face-disease-detection</a>
+              <a href="https://github.com/SKS-650/face-disease-detection" target="_blank" rel="noopener noreferrer" style="color:var(--color-primary-light);font-weight:var(--fw-semibold);font-size:var(--fs-sm)">face-disease-detection</a>
               <span class="tag tag--primary" style="margin-left:auto">Public</span>
             </div>
             <p style="font-size:var(--fs-xs);color:var(--text-muted)">Deep learning model for facial skin disease classification using CNN</p>
@@ -1735,7 +1764,7 @@
           <div class="github__repo-card card card--glass">
             <div style="display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-2)">
               <i class="fa-brands fa-github" style="color:var(--text-muted)"></i>
-              <a href="https://github.com/SKS-650/smart-home-esp32" target="_blank" rel="noopener" style="color:var(--color-primary-light);font-weight:var(--fw-semibold);font-size:var(--fs-sm)">smart-home-esp32</a>
+              <a href="https://github.com/SKS-650/smart-home-esp32" target="_blank" rel="noopener noreferrer" style="color:var(--color-primary-light);font-weight:var(--fw-semibold);font-size:var(--fs-sm)">smart-home-esp32</a>
               <span class="tag tag--accent" style="margin-left:auto">Public</span>
             </div>
             <p style="font-size:var(--fs-xs);color:var(--text-muted)">IoT smart home automation system with ESP32 and Firebase</p>
@@ -1745,7 +1774,7 @@
             </div>
           </div>
         </div>
-        <a href="https://github.com/SKS-650" target="_blank" rel="noopener" class="btn btn--outline btn--sm" style="margin-top:var(--space-6);width:100%;justify-content:center">
+        <a href="https://github.com/SKS-650" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm" style="margin-top:var(--space-6);width:100%;justify-content:center">
           <i class="fa-brands fa-github"></i> View All Repositories
         </a>
       </div>
@@ -2031,7 +2060,7 @@
         <a href="contact.html" class="btn btn--gradient btn--lg magnetic" data-transition>
           <i class="fa-solid fa-envelope" aria-hidden="true"></i> Let's Talk
         </a>
-        <a href="assets/resume/resume.png" target="_blank" rel="noopener" class="btn btn--outline btn--lg">
+        <a href="assets/resume/resume.png" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--lg">
           <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Download Resume
         </a>
         <a href="projects.html" class="btn btn--outline btn--lg" data-transition>
@@ -2040,11 +2069,11 @@
       </div>
       <!-- Social row in CTA -->
       <div style="display:flex;gap:var(--space-3);justify-content:center;margin-top:var(--space-8)">
-        <a href="https://github.com/SKS-650" target="_blank" rel="noopener" class="btn btn--social" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-        <a href="https://www.linkedin.com/in/shyamkishorsah789/" target="_blank" rel="noopener" class="btn btn--social" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-        <a href="https://www.youtube.com/@ShyamKishorSah789" target="_blank" rel="noopener" class="btn btn--social" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
-        <a href="https://www.instagram.com/shyamkishorsah789" target="_blank" rel="noopener" class="btn btn--social" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-        <a href="https://www.facebook.com/ShyamKishorSah650" target="_blank" rel="noopener" class="btn btn--social" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://github.com/SKS-650" target="_blank" rel="noopener noreferrer" class="btn btn--social" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/shyamkishorsah789/" target="_blank" rel="noopener noreferrer" class="btn btn--social" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="https://www.youtube.com/@ShyamKishorSah789" target="_blank" rel="noopener noreferrer" class="btn btn--social" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        <a href="https://www.instagram.com/shyamkishorsah789" target="_blank" rel="noopener noreferrer" class="btn btn--social" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.facebook.com/ShyamKishorSah650" target="_blank" rel="noopener noreferrer" class="btn btn--social" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
         <a href="mailto:shyamkishorsah950@gmail.com" class="btn btn--social" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
       </div>
     </div>
@@ -2093,7 +2122,7 @@
         <a href="contact.html" class="btn btn--primary btn--lg footer__cta-btn">
           <i class="fa-solid fa-paper-plane"></i> Get in Touch
         </a>
-        <a href="assets/resume/resume.png" target="_blank" rel="noopener" class="btn btn--glass btn--lg footer__cta-btn">
+        <a href="assets/resume/resume.png" target="_blank" rel="noopener noreferrer" class="btn btn--glass btn--lg footer__cta-btn">
           <i class="fa-solid fa-file-arrow-down"></i> Resume
         </a>
       </div>
@@ -2128,23 +2157,23 @@
 
         <!-- Social links -->
         <div class="footer__social" aria-label="Social links">
-          <a href="https://github.com/SKS-650" target="_blank" rel="noopener" class="footer__social-btn" aria-label="GitHub">
+          <a href="https://github.com/SKS-650" target="_blank" rel="noopener noreferrer" class="footer__social-btn" aria-label="GitHub">
             <i class="fa-brands fa-github"></i>
             <span class="footer__social-tooltip">GitHub</span>
           </a>
-          <a href="https://www.linkedin.com/in/shyamkishorsah789/" target="_blank" rel="noopener" class="footer__social-btn footer__social-btn--linkedin" aria-label="LinkedIn">
+          <a href="https://www.linkedin.com/in/shyamkishorsah789/" target="_blank" rel="noopener noreferrer" class="footer__social-btn footer__social-btn--linkedin" aria-label="LinkedIn">
             <i class="fa-brands fa-linkedin-in"></i>
             <span class="footer__social-tooltip">LinkedIn</span>
           </a>
-          <a href="https://www.youtube.com/@ShyamKishorSah789" target="_blank" rel="noopener" class="footer__social-btn footer__social-btn--youtube" aria-label="YouTube">
+          <a href="https://www.youtube.com/@ShyamKishorSah789" target="_blank" rel="noopener noreferrer" class="footer__social-btn footer__social-btn--youtube" aria-label="YouTube">
             <i class="fa-brands fa-youtube"></i>
             <span class="footer__social-tooltip">YouTube</span>
           </a>
-          <a href="https://www.instagram.com/shyamkishorsah789" target="_blank" rel="noopener" class="footer__social-btn footer__social-btn--instagram" aria-label="Instagram">
+          <a href="https://www.instagram.com/shyamkishorsah789" target="_blank" rel="noopener noreferrer" class="footer__social-btn footer__social-btn--instagram" aria-label="Instagram">
             <i class="fa-brands fa-instagram"></i>
             <span class="footer__social-tooltip">Instagram</span>
           </a>
-          <a href="https://www.facebook.com/ShyamKishorSah650" target="_blank" rel="noopener" class="footer__social-btn footer__social-btn--facebook" aria-label="Facebook">
+          <a href="https://www.facebook.com/ShyamKishorSah650" target="_blank" rel="noopener noreferrer" class="footer__social-btn footer__social-btn--facebook" aria-label="Facebook">
             <i class="fa-brands fa-facebook-f"></i>
             <span class="footer__social-tooltip">Facebook</span>
           </a>
@@ -2158,12 +2187,12 @@
           Navigate
         </h3>
         <ul class="footer__links" role="list">
-          <li><a href="index.html"        class="footer__link"><span class="footer__link-arrow">?</span>Home</a></li>
-          <li><a href="index.html#about"  class="footer__link"><span class="footer__link-arrow">?</span>About</a></li>
-          <li><a href="index.html#skills" class="footer__link"><span class="footer__link-arrow">?</span>Skills</a></li>
-          <li><a href="projects.html"     class="footer__link"><span class="footer__link-arrow">?</span>Projects</a></li>
-          <li><a href="experience.html"   class="footer__link"><span class="footer__link-arrow">?</span>Experience</a></li>
-          <li><a href="gallery.html"      class="footer__link"><span class="footer__link-arrow">?</span>Gallery</a></li>
+          <li><a href="index.html"        class="footer__link"><span class="footer__link-arrow">→</span>Home</a></li>
+          <li><a href="index.html#about"  class="footer__link"><span class="footer__link-arrow">→</span>About</a></li>
+          <li><a href="index.html#skills" class="footer__link"><span class="footer__link-arrow">→</span>Skills</a></li>
+          <li><a href="projects.html"     class="footer__link"><span class="footer__link-arrow">→</span>Projects</a></li>
+          <li><a href="experience.html"   class="footer__link"><span class="footer__link-arrow">→</span>Experience</a></li>
+          <li><a href="gallery.html"      class="footer__link"><span class="footer__link-arrow">→</span>Gallery</a></li>
         </ul>
       </div>
 
@@ -2174,11 +2203,11 @@
           Explore
         </h3>
         <ul class="footer__links" role="list">
-          <li><a href="certificates.html" class="footer__link"><span class="footer__link-arrow">?</span>Certificates</a></li>
-          <li><a href="contact.html"      class="footer__link"><span class="footer__link-arrow">?</span>Contact</a></li>
-          <li><a href="notes.html"        class="footer__link"><span class="footer__link-arrow">?</span>Notes</a></li>
-          <li><a href="index.html#research" class="footer__link"><span class="footer__link-arrow">?</span>Research</a></li>
-          <li><a href="assets/resume/resume.png" target="_blank" rel="noopener" class="footer__link footer__link--highlight"><span class="footer__link-arrow">?</span>Resume <i class="fa-solid fa-arrow-up-right-from-square fa-2xs"></i></a></li>
+          <li><a href="certificates.html" class="footer__link"><span class="footer__link-arrow">→</span>Certificates</a></li>
+          <li><a href="contact.html"      class="footer__link"><span class="footer__link-arrow">→</span>Contact</a></li>
+          <li><a href="notes.html"        class="footer__link"><span class="footer__link-arrow">→</span>Notes</a></li>
+          <li><a href="index.html#research" class="footer__link"><span class="footer__link-arrow">→</span>Research</a></li>
+          <li><a href="assets/resume/resume.png" target="_blank" rel="noopener noreferrer" class="footer__link footer__link--highlight"><span class="footer__link-arrow">→</span>Resume <i class="fa-solid fa-arrow-up-right-from-square fa-2xs"></i></a></li>
         </ul>
       </div>
 
@@ -2227,7 +2256,7 @@
     <div class="footer__bottom">
       <div class="footer__bottom-left">
         <p class="footer__copy">
-          &copy; <span id="footer-year" class="footer-year-js">2025</span> <strong>Shyam Kishor Sah</strong>. Crafted with <span class="footer__heart">?</span> in Nepal.
+          &copy; <span id="footer-year" class="footer-year-js">2025</span> <strong>Shyam Kishor Sah</strong>. Crafted with <span class="footer__heart">❤</span> in Nepal.
         </p>
 
       </div>

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Gallery | Shyam Kishor Sah &mdash; Full Stack Developer &amp; AI/ML Enthusiast</title>
-  <meta name="description" content="Visual diary of Shyam Kishor Sah &mdash; hackathons, events, college life, projects, and moments from the journey of an AI/ML engineer in Nepal." />
+  <meta name="description" content="Visual diary of Shyam Kishor Sah — hackathons, conferences, events, college life, projects, and moments from the journey of an AI/ML engineer in Nepal." />
   <meta name="keywords" content="Gallery, Hackathon, Events, AI Engineer, Nepal, NCIT, Portfolio Photos, Shyam Kishor Sah" />
   <meta name="author" content="Shyam Kishor Sah" />
   <meta name="robots" content="index, follow" />
@@ -13,11 +13,12 @@
   <meta property="og:url" content="https://shyamkishorsah.com.np/gallery.html" />
   <meta property="og:title" content="Gallery | Shyam Kishor Sah" />
   <meta property="og:description" content="Moments from hackathons, events, projects, and life behind the screen." />
-  <meta property="og:image" content="https://shyamkishorsah.com.np/assets/images/profile/og-image.jpg" />
+  <meta property="og:image" content="https://shyamkishorsah.com.np/assets/images/profile/og-image.svg" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://shyamkishorsah.com.np/gallery.html" />
   <meta name="twitter:title" content="Gallery | Shyam Kishor Sah" />
   <meta name="twitter:description" content="Moments from hackathons, events, projects, and life behind the screen." />
-  <meta name="twitter:image" content="https://shyamkishorsah.com.np/assets/images/profile/og-image.jpg" />
+  <meta name="twitter:image" content="https://shyamkishorsah.com.np/assets/images/profile/og-image.svg" />
   <link rel="icon" href="assets/images/icons/favicon-img.jpg" type="image/jpeg" />
   <link rel="apple-touch-icon" href="assets/images/icons/icon-192.png" />
   <!-- PWA -->
@@ -52,7 +53,7 @@
 
 <div class="page-transition" aria-hidden="true"></div>
 <div id="page-loader" aria-hidden="true">
-  <canvas id="loader-canvas"></canvas>
+  <canvas id="loader-canvas" style="display:none" aria-hidden="true"></canvas>
   <div class="ldr-m" aria-hidden="true">
     <div class="ldr-m__orb ldr-m__orb--1"></div>
     <div class="ldr-m__orb ldr-m__orb--2"></div>
@@ -80,7 +81,7 @@
       <div class="ldr-m__avatar-ring ldr-m__avatar-ring--2"></div>
       <div class="ldr-m__avatar-ring ldr-m__avatar-ring--3"></div>
       <div class="ldr-m__avatar-core">
-        <img src="assets/images/icons/favicon-img.webp" alt="" class="ldr-m__avatar-img" / loading="lazy" decoding="async">
+        <img src="assets/images/icons/favicon-img.webp" alt="" class="ldr-m__avatar-img" loading="lazy" decoding="async" />
         <div class="ldr-m__avatar-shine"></div>
       </div>
       <div class="ldr-m__orbit-track">
@@ -143,7 +144,7 @@
 <header class="navbar" role="banner">
   <div class="navbar__inner">
     <a href="index.html" class="navbar__logo" aria-label="Shyam home">
-      <div class="navbar__logo-mark"><img src="assets/images/icons/favicon-img.webp" alt="Shyam" / loading="lazy" decoding="async"></div>
+      <div class="navbar__logo-mark"><img src="assets/images/icons/favicon-img.webp" alt="Shyam" loading="lazy" decoding="async" /></div>
       <span class="navbar__logo-text">Shyam</span>
     </a>
     <nav class="navbar__nav" role="navigation" aria-label="Primary navigation">
@@ -153,7 +154,7 @@
       <a href="projects.html"     class="navbar__link" data-transition>&#x1F680; Projects</a>
       <a href="certificates.html" class="navbar__link" data-transition>&#x1F4DC; Certificates</a>
       <a href="experience.html"   class="navbar__link" data-transition>&#x1F4BC; Experience</a>
-      <a href="gallery.html"      class="navbar__link active" aria-current="page">&#x1F5BC;&#xFE0F; Gallery</a>
+      <a href="gallery.html"      class="navbar__link active" aria-current="page" data-transition>&#x1F5BC;&#xFE0F; Gallery</a>
       <a href="notes.html"        class="navbar__link" data-transition>&#x1F4D3; Notes</a>
       <a href="contact.html"      class="navbar__link" data-transition>&#x1F4E7; Contact</a>
     </nav>
@@ -165,7 +166,7 @@
         <i class="fa-solid fa-sun  theme-icon--light" aria-hidden="true"></i>
         <i class="fa-solid fa-moon theme-icon--dark hidden" aria-hidden="true"></i>
       </button>
-      <a href="assets/resume/resume.png" target="_blank" rel="noopener" class="btn btn--resume">
+      <a href="assets/resume/resume.png" target="_blank" rel="noopener noreferrer" class="btn btn--resume">
         <i class="fa-solid fa-download"></i> Resume
       </a>
       <button class="navbar__hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-nav">
@@ -183,7 +184,7 @@
     <a href="gallery.html"      class="navbar__link active">&#x1F5BC;&#xFE0F; Gallery</a>
     <a href="notes.html"        class="navbar__link">&#x1F4D3; Notes</a>
     <a href="contact.html"      class="navbar__link">&#x1F4E7; Contact</a>
-    <a href="assets/resume/resume.png" target="_blank" rel="noopener"
+    <a href="assets/resume/resume.png" target="_blank" rel="noopener noreferrer"
        class="btn btn--primary btn--sm" style="margin-top:8px">
       <i class="fa-solid fa-download"></i> Download Resume
     </a>
@@ -262,7 +263,7 @@
           <div class="swiper-slide">
             <div class="gallery-featured-slide" style="min-height:400px;border-radius:var(--border-radius-xl);overflow:hidden;position:relative">
               <img src="assets/images/Gallery/SpecialEvent-TedxNCIT.webp"
-                   alt="TEDx NCIT Event" loading="lazy"
+                   alt="TEDx NCIT Event" loading="lazy" decoding="async"
                    style="width:100%;height:400px;object-fit:cover;display:block"
                    onerror="this.parentElement.classList.add('gallery-slide-ph');this.style.display='none'"/>
               <div class="gallery-slide-label">
@@ -275,7 +276,7 @@
           <div class="swiper-slide">
             <div class="gallery-featured-slide" style="min-height:400px;border-radius:var(--border-radius-xl);overflow:hidden;position:relative">
               <img src="assets/images/Gallery/AIHackathonTeam.webp"
-                   alt="National AI Hackathon 2026 Team" loading="lazy"
+                   alt="National AI Hackathon 2026 Team" loading="lazy" decoding="async"
                    style="width:100%;height:400px;object-fit:cover;display:block"
                    onerror="this.parentElement.classList.add('gallery-slide-ph');this.style.display='none'"/>
               <div class="gallery-slide-label">
@@ -288,7 +289,7 @@
           <div class="swiper-slide">
             <div class="gallery-featured-slide" style="min-height:400px;border-radius:var(--border-radius-xl);overflow:hidden;position:relative">
               <img src="assets/images/Gallery/SpecialEvent-MinorProject.webp"
-                   alt="Minor Project Showcase" loading="lazy"
+                   alt="Minor Project Showcase" loading="lazy" decoding="async"
                    style="width:100%;height:400px;object-fit:cover;display:block"
                    onerror="this.parentElement.classList.add('gallery-slide-ph');this.style.display='none'"/>
               <div class="gallery-slide-label">
@@ -301,7 +302,7 @@
           <div class="swiper-slide">
             <div class="gallery-featured-slide" style="min-height:400px;border-radius:var(--border-radius-xl);overflow:hidden;position:relative">
               <img src="assets/images/Gallery/NationalAIHackathon26.webp"
-                   alt="National AI Hackathon 2026" loading="lazy"
+                   alt="National AI Hackathon 2026" loading="lazy" decoding="async"
                    style="width:100%;height:400px;object-fit:cover;display:block"
                    onerror="this.parentElement.classList.add('gallery-slide-ph');this.style.display='none'"/>
               <div class="gallery-slide-label">
@@ -314,7 +315,7 @@
           <div class="swiper-slide">
             <div class="gallery-featured-slide" style="min-height:400px;border-radius:var(--border-radius-xl);overflow:hidden;position:relative">
               <img src="assets/images/Gallery/FewaLake.webp"
-                   alt="Fewa Lake Pokhara Nepal" loading="lazy"
+                   alt="Fewa Lake Pokhara Nepal" loading="lazy" decoding="async"
                    style="width:100%;height:400px;object-fit:cover;display:block"
                    onerror="this.parentElement.classList.add('gallery-slide-ph');this.style.display='none'"/>
               <div class="gallery-slide-label">
@@ -327,12 +328,12 @@
           <div class="swiper-slide">
             <div class="gallery-featured-slide" style="min-height:400px;border-radius:var(--border-radius-xl);overflow:hidden;position:relative">
               <img src="assets/images/Gallery/as-organizer-and-speaker-CITCevent.webp"
-                   alt="Organizer and Speaker at CITC Event" loading="lazy"
+                   alt="Organizer and Speaker at CITC Event" loading="lazy" decoding="async"
                    style="width:100%;height:400px;object-fit:cover;display:block"
                    onerror="this.parentElement.classList.add('gallery-slide-ph');this.style.display='none'"/>
               <div class="gallery-slide-label">
                 <span class="gallery-slide-label__tag"><i class="fa-solid fa-microphone"></i> Event</span>
-                <span class="gallery-slide-label__title">Organizer &amp; Speaker ? CITC</span>
+                <span class="gallery-slide-label__title">Organizer &amp; Speaker — CITC</span>
               </div>
             </div>
           </div>
@@ -340,7 +341,7 @@
           <div class="swiper-slide">
             <div class="gallery-featured-slide" style="min-height:400px;border-radius:var(--border-radius-xl);overflow:hidden;position:relative">
               <img src="assets/images/Gallery/begnas-lake-visit.webp"
-                   alt="Begnas Lake Visit, Pokhara Nepal" loading="lazy"
+                   alt="Begnas Lake Visit, Pokhara Nepal" loading="lazy" decoding="async"
                    style="width:100%;height:400px;object-fit:cover;display:block"
                    onerror="this.parentElement.classList.add('gallery-slide-ph');this.style.display='none'"/>
               <div class="gallery-slide-label">
@@ -353,7 +354,7 @@
           <div class="swiper-slide">
             <div class="gallery-featured-slide" style="min-height:400px;border-radius:var(--border-radius-xl);overflow:hidden;position:relative">
               <img src="assets/images/Gallery/HardwareWorkshopPulchowk.webp"
-                   alt="Hardware Workshop at Pulchowk Engineering Campus" loading="lazy"
+                   alt="Hardware Workshop at Pulchowk Engineering Campus" loading="lazy" decoding="async"
                    style="width:100%;height:400px;object-fit:cover;display:block"
                    onerror="this.parentElement.classList.add('gallery-slide-ph');this.style.display='none'"/>
               <div class="gallery-slide-label">
@@ -401,9 +402,12 @@
         <button class="btn btn--ghost btn--sm gallery-filter" data-filter="personal">
           <i class="fa-solid fa-heart fa-xs"></i> Personal
         </button>
+        <button class="btn btn--ghost btn--sm gallery-filter" data-filter="conference">
+          <i class="fa-solid fa-chalkboard-user fa-xs"></i> Conference
+        </button>
       </div>
 
-      <!-- Masonry Grid ? 35 images total -->
+      <!-- Masonry Grid — 38 images total -->
       <div class="gallery-masonry" id="gallery-masonry" data-aos="fade-up" data-aos-delay="100">
 
         <!-- SPECIAL EVENTS (5 new images) -->
@@ -411,7 +415,7 @@
              data-title="Dristi Lagani &mdash; Special Event">
           <img src="assets/images/Gallery/SpecialEvent-DristiLagani.webp"
                alt="Dristi Lagani &mdash; Special College Event at NCIT"
-               loading="lazy" />
+               loading="lazy" decoding="async" />
           <div class="gallery-item-overlay">
             <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
           </div>
@@ -425,7 +429,7 @@
              data-title="Minor Project &mdash; BE Engineering Showcase">
           <img src="assets/images/Gallery/SpecialEvent-MinorProject.webp"
                alt="Minor Project Showcase &mdash; BE Computer Engineering, NCIT"
-               loading="lazy" />
+               loading="lazy" decoding="async" />
           <div class="gallery-item-overlay">
             <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
           </div>
@@ -439,7 +443,7 @@
              data-title="Shopping Web App &mdash; Full Stack Project">
           <img src="assets/images/Gallery/SpecialEvent-ShoppingWebApp.webp"
                alt="Shopping Web App &mdash; Full Stack Development Project Demo"
-               loading="lazy" />
+               loading="lazy" decoding="async" />
           <div class="gallery-item-overlay">
             <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
           </div>
@@ -453,7 +457,7 @@
              data-title="TEDx NCIT &mdash; TED Talks at College">
           <img src="assets/images/Gallery/SpecialEvent-TedxNCIT.webp"
                alt="TEDx NCIT &mdash; TED Talks at Nepal College of Information Technology"
-               loading="lazy" />
+               loading="lazy" decoding="async" />
           <div class="gallery-item-overlay">
             <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
           </div>
@@ -467,7 +471,7 @@
              data-title="WorldLink Visit &mdash; Industry Field Trip">
           <img src="assets/images/Gallery/SpecialEvent-WorldLinkVisit.webp"
                alt="WorldLink Communications Visit &mdash; Industry Field Trip from NCIT"
-               loading="lazy" />
+               loading="lazy" decoding="async" />
           <div class="gallery-item-overlay">
             <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
           </div>
@@ -482,7 +486,7 @@
              data-title="National AI Hackathon 2026 &mdash; Team">
           <img src="assets/images/Gallery/AIHackathonTeam.webp"
                alt="National AI Hackathon 2026 &mdash; Team Photo"
-               loading="lazy" />
+               loading="lazy" decoding="async" />
           <div class="gallery-item-overlay">
             <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
           </div>
@@ -496,7 +500,7 @@
              data-title="Best Friend &mdash; College Life">
           <img src="assets/images/Gallery/bestFriend10.webp"
                alt="Best Friend &mdash; College Life Memories at NCIT"
-               loading="lazy" />
+               loading="lazy" decoding="async" />
           <div class="gallery-item-overlay">
             <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
           </div>
@@ -510,7 +514,7 @@
              data-title="Childhood &mdash; Early Years">
           <img src="assets/images/Gallery/ChildHood.webp"
                alt="Childhood &mdash; Early Life Memories"
-               loading="lazy" />
+               loading="lazy" decoding="async" />
           <div class="gallery-item-overlay">
             <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
           </div>
@@ -524,7 +528,7 @@
              data-title="Class 10 &mdash; School Days">
           <img src="assets/images/Gallery/Class10.webp"
                alt="Class 10 &mdash; School Days"
-               loading="lazy" />
+               loading="lazy" decoding="async" />
           <div class="gallery-item-overlay">
             <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
           </div>
@@ -538,7 +542,7 @@
              data-title="Elocution Program &mdash; Public Speaking">
           <img src="assets/images/Gallery/ElocutionProgram.webp"
                alt="Elocution Program &mdash; Public Speaking Event"
-               loading="lazy" />
+               loading="lazy" decoding="async" />
           <div class="gallery-item-overlay">
             <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
           </div>
@@ -552,7 +556,7 @@
              data-title="Fewa Lake &mdash; Pokhara, Nepal">
           <img src="assets/images/Gallery/FewaLake.webp"
                alt="Fewa Lake &mdash; Pokhara, Nepal"
-               loading="lazy" />
+               loading="lazy" decoding="async" />
           <div class="gallery-item-overlay">
             <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
           </div>
@@ -566,7 +570,7 @@
              data-title="First Semester &mdash; University Life at NCIT">
           <img src="assets/images/Gallery/FirstSemester.webp"
                alt="First Semester &mdash; University Life at NCIT, Pokhara University"
-               loading="lazy" />
+               loading="lazy" decoding="async" />
           <div class="gallery-item-overlay">
             <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
           </div>
@@ -580,7 +584,7 @@
              data-title="Holi &mdash; Festival of Colors">
           <img src="assets/images/Gallery/Holi.webp"
                alt="Holi &mdash; Festival of Colors Celebration"
-               loading="lazy" />
+               loading="lazy" decoding="async" />
           <div class="gallery-item-overlay">
             <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
           </div>
@@ -594,7 +598,7 @@
              data-title="Hostel Life &mdash; NCIT Student Hostel">
           <img src="assets/images/Gallery/HostelLife.webp"
                alt="Hostel Life &mdash; NCIT Student Hostel"
-               loading="lazy" />
+               loading="lazy" decoding="async" />
           <div class="gallery-item-overlay">
             <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
           </div>
@@ -608,7 +612,7 @@
              data-title="Hostel Mate &mdash; College Friends">
           <img src="assets/images/Gallery/hostelMate.webp"
                alt="Hostel Mate &mdash; College Friends at NCIT"
-               loading="lazy" />
+               loading="lazy" decoding="async" />
           <div class="gallery-item-overlay">
             <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
           </div>
@@ -622,7 +626,7 @@
              data-title="IoT Project &mdash; Smart Home Hardware">
           <img src="assets/images/Gallery/IOTProject.webp"
                alt="IoT Project &mdash; Smart Home Hardware Setup with ESP32"
-               loading="lazy" />
+               loading="lazy" decoding="async" />
           <div class="gallery-item-overlay">
             <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
           </div>
@@ -636,7 +640,7 @@
              data-title="Engineering Lab &mdash; NCIT Practical Session">
           <img src="assets/images/Gallery/labUniform.webp"
                alt="Engineering Lab &mdash; NCIT Lab Uniform and Practical Session"
-               loading="lazy" />
+               loading="lazy" decoding="async" />
           <div class="gallery-item-overlay">
             <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
           </div>
@@ -650,7 +654,7 @@
              data-title="National AI Hackathon 2026">
           <img src="assets/images/Gallery/NationalAIHackathon26.webp"
                alt="National AI Hackathon 2026 &mdash; Nepal"
-               loading="lazy" />
+               loading="lazy" decoding="async" />
           <div class="gallery-item-overlay">
             <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
           </div>
@@ -664,7 +668,7 @@
              data-title="National AI Hackathon &mdash; Team Participation">
           <img src="assets/images/Gallery/NationalAIHackthon.webp"
                alt="National AI Hackathon &mdash; Team Participation Nepal"
-               loading="lazy" />
+               loading="lazy" decoding="async" />
           <div class="gallery-item-overlay">
             <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
           </div>
@@ -678,7 +682,7 @@
              data-title="Plus 2 Farewell &mdash; Graduation Photo">
           <img src="assets/images/Gallery/Plus2farePhoto.webp"
                alt="Plus 2 Farewell &mdash; Higher Secondary Graduation Photo"
-               loading="lazy" />
+               loading="lazy" decoding="async" />
           <div class="gallery-item-overlay">
             <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
           </div>
@@ -692,7 +696,7 @@
              data-title="Plus 2 Farewell Program">
           <img src="assets/images/Gallery/Plus2FareWell.webp"
                alt="Plus 2 Farewell Program &mdash; Higher Secondary Event"
-               loading="lazy" />
+               loading="lazy" decoding="async" />
           <div class="gallery-item-overlay">
             <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
           </div>
@@ -706,7 +710,7 @@
              data-title="Plus 2 Uniform &mdash; Higher Secondary School Days">
           <img src="assets/images/Gallery/Plus2Uniform.webp"
                alt="Plus 2 Uniform &mdash; Higher Secondary School Days"
-               loading="lazy" />
+               loading="lazy" decoding="async" />
           <div class="gallery-item-overlay">
             <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
           </div>
@@ -720,7 +724,7 @@
              data-title="Plus 2 Welcome Program &mdash; Orientation">
           <img src="assets/images/Gallery/plus2WelcomeProg.webp"
                alt="Plus 2 Welcome Program &mdash; New Student Orientation"
-               loading="lazy" />
+               loading="lazy" decoding="async" />
           <div class="gallery-item-overlay">
             <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
           </div>
@@ -734,7 +738,7 @@
              data-title="Primary School &mdash; Childhood Education">
           <img src="assets/images/Gallery/PrimarySchool.webp"
                alt="Primary School &mdash; Early Childhood Education Memories"
-               loading="lazy" />
+               loading="lazy" decoding="async" />
           <div class="gallery-item-overlay">
             <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
           </div>
@@ -748,7 +752,7 @@
              data-title="Samman Patra &mdash; Certificate of Honor">
           <img src="assets/images/Gallery/SammanPatra.webp"
                alt="Samman Patra &mdash; Certificate of Honor and Recognition"
-               loading="lazy" />
+               loading="lazy" decoding="async" />
           <div class="gallery-item-overlay">
             <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
           </div>
@@ -762,7 +766,7 @@
              data-title="Smart Home Automation &mdash; ESP32 IoT Project">
           <img src="assets/images/Gallery/SmartHomeAutomation.webp"
                alt="Smart Home Automation &mdash; ESP32 IoT Project Screenshot"
-               loading="lazy" />
+               loading="lazy" decoding="async" />
           <div class="gallery-item-overlay">
             <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
           </div>
@@ -776,7 +780,7 @@
              data-title="Sports Week &mdash; NCIT College Athletics">
           <img src="assets/images/Gallery/SportsWeek.webp"
                alt="Sports Week &mdash; NCIT College Athletics and Games Event"
-               loading="lazy" />
+               loading="lazy" decoding="async" />
           <div class="gallery-item-overlay">
             <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
           </div>
@@ -790,7 +794,7 @@
              data-title="Volleyball Competition Winner &mdash; Sports Achievement">
           <img src="assets/images/Gallery/VollyballCompetitionWinner.webp"
                alt="Volleyball Competition Winner &mdash; Sports Achievement at NCIT"
-               loading="lazy" />
+               loading="lazy" decoding="async" />
           <div class="gallery-item-overlay">
             <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
           </div>
@@ -804,7 +808,7 @@
              data-title="Token of Love &mdash; Special Moment">
           <img src="assets/images/Gallery/tokenofLove.webp"
                alt="Token of Love &mdash; A Special Personal Moment"
-               loading="lazy" />
+               loading="lazy" decoding="async" />
           <div class="gallery-item-overlay">
             <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
           </div>
@@ -818,7 +822,7 @@
              data-title="University Topper &mdash; Academic Achievement">
           <img src="assets/images/Gallery/UniversityTopper.webp"
                alt="University Topper &mdash; Academic Excellence Achievement at NCIT"
-               loading="lazy" />
+               loading="lazy" decoding="async" />
           <div class="gallery-item-overlay">
             <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
           </div>
@@ -832,7 +836,7 @@
              data-title="1st Position &mdash; 2nd Semester University Topper">
           <img src="assets/images/Gallery/2nd-sem-topper.webp"
                alt="1st Position &mdash; University Topper, 2nd Semester at NCIT, Pokhara University"
-               loading="lazy" />
+               loading="lazy" decoding="async" />
           <div class="gallery-item-overlay">
             <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
           </div>
@@ -846,7 +850,7 @@
              data-title="University Topper &mdash; 4th Semester Academic Excellence">
           <img src="assets/images/Gallery/4th-sem-topper.webp"
                alt="University Topper &mdash; 4th Semester Academic Excellence at NCIT, Pokhara University"
-               loading="lazy" />
+               loading="lazy" decoding="async" />
           <div class="gallery-item-overlay">
             <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
           </div>
@@ -860,7 +864,7 @@
              data-title="4.0 GPA Holders &mdash; Felicitation Ceremony at NCIT">
           <img src="assets/images/Gallery/4GPAholders.webp"
                alt="4.0 GPA Holders &mdash; Felicitation Ceremony at NCIT, Pokhara University"
-               loading="lazy" />
+               loading="lazy" decoding="async" />
           <div class="gallery-item-overlay">
             <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
           </div>
@@ -874,7 +878,7 @@
              data-title="1st Semester Topper &mdash; Academic Excellence">
           <img src="assets/images/Gallery/1st-sem-topper.webp"
                alt="1st Semester Topper &mdash; Academic Excellence at NCIT, Pokhara University"
-               loading="lazy" />
+               loading="lazy" decoding="async" />
           <div class="gallery-item-overlay">
             <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
           </div>
@@ -888,13 +892,13 @@
              data-title="Organizer &amp; Speaker &mdash; CITC Event">
           <img src="assets/images/Gallery/as-organizer-and-speaker-CITCevent.webp"
                alt="As Organizer and Speaker &mdash; CITC Event at NCIT"
-               loading="lazy" />
+               loading="lazy" decoding="async" />
           <div class="gallery-item-overlay">
             <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
           </div>
           <div class="gallery-caption">
             <span class="gallery-caption__tag"><i class="fa-solid fa-microphone fa-xs"></i> Event</span>
-            <span class="gallery-caption__title">Organizer &amp; Speaker ? CITC</span>
+            <span class="gallery-caption__title">Organizer &amp; Speaker — CITC</span>
           </div>
         </div>
 
@@ -902,7 +906,7 @@
              data-title="Begnas Lake Visit &mdash; Pokhara, Nepal">
           <img src="assets/images/Gallery/begnas-lake-visit.webp"
                alt="Begnas Lake Visit &mdash; Pokhara, Nepal"
-               loading="lazy" />
+               loading="lazy" decoding="async" />
           <div class="gallery-item-overlay">
             <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
           </div>
@@ -916,7 +920,7 @@
              data-title="CITC Event Organizer &mdash; College IT Club">
           <img src="assets/images/Gallery/CITC-event-organizer.webp"
                alt="CITC Event Organizer &mdash; College IT Club, NCIT"
-               loading="lazy" />
+               loading="lazy" decoding="async" />
           <div class="gallery-item-overlay">
             <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
           </div>
@@ -930,7 +934,7 @@
              data-title="Swayambhu Darshan &mdash; Kathmandu, Nepal">
           <img src="assets/images/Gallery/Swyambhu_Darsan.webp"
                alt="Swayambhu Darshan &mdash; Monkey Temple, Kathmandu, Nepal"
-               loading="lazy" />
+               loading="lazy" decoding="async" />
           <div class="gallery-item-overlay">
             <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
           </div>
@@ -945,7 +949,7 @@
              data-title="Hardware Workshop at Pulchowk &mdash; IOE Campus, Lalitpur">
           <img src="assets/images/Gallery/HardwareWorkshopPulchowk.webp"
                alt="Hardware Workshop at Pulchowk Engineering Campus &mdash; Hands-on electronics and embedded systems session at IOE, Lalitpur"
-               loading="lazy" />
+               loading="lazy" decoding="async" />
           <div class="gallery-item-overlay">
             <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
           </div>
@@ -959,13 +963,56 @@
              data-title="Hardware Fellowship Workshop &mdash; Embedded Systems &amp; Electronics">
           <img src="assets/images/Gallery/HardwareWorkshop.webp"
                alt="Hardware Fellowship Workshop &mdash; Embedded systems, circuit design, and electronics hands-on training at Pulchowk Engineering Campus"
-               loading="lazy" />
+               loading="lazy" decoding="async" />
           <div class="gallery-item-overlay">
             <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
           </div>
           <div class="gallery-caption">
             <span class="gallery-caption__tag">&#x1F527; Fellowship</span>
             <span class="gallery-caption__title">Hardware Fellowship Workshop</span>
+          </div>
+        </div>
+
+        <!-- INSSC 2026 -->
+        <div class="gallery-item" data-category="conference"
+             data-title="INSSC-2026 &mdash; Paper Presenter">
+          <img src="assets/images/Gallery/INSSC-2026-Paper-Presenter.webp"
+               alt="INSSC-2026 &mdash; Presenting research paper at Indo-Nepal Social Science Conference 2026"
+               loading="lazy" decoding="async" />
+          <div class="gallery-item-overlay">
+            <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
+          </div>
+          <div class="gallery-caption">
+            <span class="gallery-caption__tag">&#x1F4AC; Conference</span>
+            <span class="gallery-caption__title">INSSC-2026 Paper Presenter</span>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-category="conference"
+             data-title="INSSC-2026 &mdash; Team">
+          <img src="assets/images/Gallery/INSSC-2026-Team.webp"
+               alt="INSSC-2026 &mdash; Team at Indo-Nepal Social Science Conference 2026 at Assam University, India"
+               loading="lazy" decoding="async" />
+          <div class="gallery-item-overlay">
+            <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
+          </div>
+          <div class="gallery-caption">
+            <span class="gallery-caption__tag">&#x1F91D; Conference</span>
+            <span class="gallery-caption__title">INSSC-2026 Team</span>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-category="conference"
+             data-title="INSSC-2026 &mdash; Conference">
+          <img src="assets/images/Gallery/INSSC-2026.webp"
+               alt="INSSC-2026 &mdash; Indo-Nepal Social Science Conference 2026, Assam University, India"
+               loading="lazy" decoding="async" />
+          <div class="gallery-item-overlay">
+            <div class="gallery-item-icon"><i class="fa-solid fa-expand"></i></div>
+          </div>
+          <div class="gallery-caption">
+            <span class="gallery-caption__tag">&#x1F310; Conference</span>
+            <span class="gallery-caption__title">INSSC-2026</span>
           </div>
         </div>
 
@@ -978,12 +1025,12 @@
           A growing <span class="text-gradient">collection of memories</span>
         </h3>
         <p style="color:var(--text-muted);font-size:var(--fs-sm);margin-top:var(--space-3);max-width:50ch;margin-inline:auto;line-height:var(--lh-relaxed)">
-          These moments capture hackathons, college life, technical projects, and personal memories
+          These moments capture hackathons, conferences, college life, technical projects, and personal memories
           from my journey as a developer in Nepal.
         </p>
         <div style="display:flex;gap:var(--space-3);justify-content:center;margin-top:var(--space-6);flex-wrap:wrap">
           <span class="tag tag--primary">
-            &#x1F5BC;&#xFE0F; 35+ Memories
+            &#x1F5BC;&#xFE0F; 38+ Memories
           </span>
           <span class="tag tag--accent">
             <i class="fa-solid fa-microchip fa-xs"></i> Tech &amp; Events
@@ -1027,12 +1074,12 @@
       <div class="footer__brand">
         <a href="index.html" class="footer__logo" aria-label="Shyam home">
           <div class="footer__logo-mark">
-            <img src="assets/images/icons/favicon-img.webp" alt="Shyam" / loading="lazy" decoding="async">
+            <img src="assets/images/icons/favicon-img.webp" alt="Shyam" loading="lazy" decoding="async" />
             <div class="footer__logo-ring" aria-hidden="true"></div>
           </div>
           <div class="footer__logo-text-wrap">
             <span class="footer__logo-name">Shyam</span>
-            <span class="footer__logo-role">AI ? Full Stack</span>
+            <span class="footer__logo-role">AI — Full Stack</span>
           </div>
         </a>
         <p class="footer__brand-desc">Building intelligent systems and beautiful products from Nepal. Final year BE Computer Engineering at NCIT, Pokhara University.</p>
@@ -1043,11 +1090,11 @@
           <span class="footer__tech-pill"><i class="fa-solid fa-eye"></i> CV</span>
         </div>
         <div class="footer__social" aria-label="Social links">
-          <a href="https://github.com/SKS-650" target="_blank" rel="noopener" class="footer__social-btn" aria-label="GitHub"><i class="fa-brands fa-github"></i><span class="footer__social-tooltip">GitHub</span></a>
-          <a href="https://www.linkedin.com/in/shyamkishorsah789/" target="_blank" rel="noopener" class="footer__social-btn footer__social-btn--linkedin" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i><span class="footer__social-tooltip">LinkedIn</span></a>
-          <a href="https://www.youtube.com/@ShyamKishorSah789" target="_blank" rel="noopener" class="footer__social-btn footer__social-btn--youtube" aria-label="YouTube"><i class="fa-brands fa-youtube"></i><span class="footer__social-tooltip">YouTube</span></a>
-          <a href="https://www.instagram.com/shyamkishorsah789" target="_blank" rel="noopener" class="footer__social-btn footer__social-btn--instagram" aria-label="Instagram"><i class="fa-brands fa-instagram"></i><span class="footer__social-tooltip">Instagram</span></a>
-          <a href="https://www.facebook.com/ShyamKishorSah650" target="_blank" rel="noopener" class="footer__social-btn footer__social-btn--facebook" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i><span class="footer__social-tooltip">Facebook</span></a>
+          <a href="https://github.com/SKS-650" target="_blank" rel="noopener noreferrer" class="footer__social-btn" aria-label="GitHub"><i class="fa-brands fa-github"></i><span class="footer__social-tooltip">GitHub</span></a>
+          <a href="https://www.linkedin.com/in/shyamkishorsah789/" target="_blank" rel="noopener noreferrer" class="footer__social-btn footer__social-btn--linkedin" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i><span class="footer__social-tooltip">LinkedIn</span></a>
+          <a href="https://www.youtube.com/@ShyamKishorSah789" target="_blank" rel="noopener noreferrer" class="footer__social-btn footer__social-btn--youtube" aria-label="YouTube"><i class="fa-brands fa-youtube"></i><span class="footer__social-tooltip">YouTube</span></a>
+          <a href="https://www.instagram.com/shyamkishorsah789" target="_blank" rel="noopener noreferrer" class="footer__social-btn footer__social-btn--instagram" aria-label="Instagram"><i class="fa-brands fa-instagram"></i><span class="footer__social-tooltip">Instagram</span></a>
+          <a href="https://www.facebook.com/ShyamKishorSah650" target="_blank" rel="noopener noreferrer" class="footer__social-btn footer__social-btn--facebook" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i><span class="footer__social-tooltip">Facebook</span></a>
         </div>
       </div>
 
@@ -1058,12 +1105,12 @@
           Navigate
         </h3>
         <ul class="footer__links" role="list">
-          <li><a href="index.html"        class="footer__link"><span class="footer__link-arrow">?</span> Home</a></li>
-          <li><a href="index.html#about"  class="footer__link"><span class="footer__link-arrow">?</span> About</a></li>
-          <li><a href="index.html#skills" class="footer__link"><span class="footer__link-arrow">?</span> Skills</a></li>
-          <li><a href="projects.html"     class="footer__link"><span class="footer__link-arrow">?</span> Projects</a></li>
-          <li><a href="experience.html"   class="footer__link"><span class="footer__link-arrow">?</span> Experience</a></li>
-          <li><a href="gallery.html"      class="footer__link"><span class="footer__link-arrow">?</span> Gallery</a></li>
+          <li><a href="index.html"        class="footer__link"><span class="footer__link-arrow">→</span> Home</a></li>
+          <li><a href="index.html#about"  class="footer__link"><span class="footer__link-arrow">→</span> About</a></li>
+          <li><a href="index.html#skills" class="footer__link"><span class="footer__link-arrow">→</span> Skills</a></li>
+          <li><a href="projects.html"     class="footer__link"><span class="footer__link-arrow">→</span> Projects</a></li>
+          <li><a href="experience.html"   class="footer__link"><span class="footer__link-arrow">→</span> Experience</a></li>
+          <li><a href="gallery.html"      class="footer__link"><span class="footer__link-arrow">→</span> Gallery</a></li>
         </ul>
       </div>
 
@@ -1074,11 +1121,11 @@
           Explore
         </h3>
         <ul class="footer__links" role="list">
-          <li><a href="certificates.html"    class="footer__link"><span class="footer__link-arrow">?</span> Certificates</a></li>
-          <li><a href="contact.html"         class="footer__link"><span class="footer__link-arrow">?</span> Contact</a></li>
-          <li><a href="notes.html"           class="footer__link"><span class="footer__link-arrow">?</span> Notes</a></li>
-          <li><a href="index.html#research"  class="footer__link"><span class="footer__link-arrow">?</span> Research</a></li>
-          <li><a href="assets/resume/resume.png" target="_blank" rel="noopener" class="footer__link footer__link--highlight"><span class="footer__link-arrow">?</span> Resume <i class="fa-solid fa-arrow-up-right-from-square fa-2xs"></i></a></li>
+          <li><a href="certificates.html"    class="footer__link"><span class="footer__link-arrow">→</span> Certificates</a></li>
+          <li><a href="contact.html"         class="footer__link"><span class="footer__link-arrow">→</span> Contact</a></li>
+          <li><a href="notes.html"           class="footer__link"><span class="footer__link-arrow">→</span> Notes</a></li>
+          <li><a href="index.html#research"  class="footer__link"><span class="footer__link-arrow">→</span> Research</a></li>
+          <li><a href="assets/resume/resume.png" target="_blank" rel="noopener noreferrer" class="footer__link footer__link--highlight"><span class="footer__link-arrow">→</span> Resume <i class="fa-solid fa-arrow-up-right-from-square fa-2xs"></i></a></li>
         </ul>
       </div>
 
@@ -1127,7 +1174,7 @@
     <div class="footer__bottom">
       <div class="footer__bottom-left">
         <p class="footer__copy">
-          &copy; <span class="footer-year-js">2025</span> <strong>Shyam Kishor Sah</strong>. Crafted with <span class="footer__heart">?</span> in Nepal.
+          &copy; <span class="footer-year-js">2025</span> <strong>Shyam Kishor Sah</strong>. Crafted with <span class="footer__heart">❤</span> in Nepal.
         </p>
 
 
@@ -1475,7 +1522,7 @@
     <button class="lb-close" id="lb-close" aria-label="Close">
       <i class="fa-solid fa-xmark"></i>
     </button>
-    <img class="lb-img" id="lb-img" src="" alt="" />
+    <img class="lb-img" id="lb-img" src="" alt="" decoding="async" />
     <p class="lb-caption" id="lb-caption"></p>
   </div>
   <button class="lb-arrow lb-arrow--next" id="lb-next" aria-label="Next image">

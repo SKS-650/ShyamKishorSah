@@ -6,7 +6,7 @@
              graceful offline fallback.
    ============================================================ */
 
-const CACHE_NAME    = 'shyam-portfolio-v2';
+const CACHE_NAME    = 'shyam-portfolio-v3';
 const OFFLINE_PAGE  = '/index.html';
 
 /* ── Pre-cache manifest ──────────────────────────────────────
@@ -37,6 +37,8 @@ const PRECACHE_ASSETS = [
   '/assets/css/components.css',
   '/assets/css/animations.css',
   '/assets/css/responsive.css',
+  '/assets/css/ultra-animations.css',
+  '/assets/css/mobile-splash.css',
 
   /* ── JS ───────────────────────────────────────────────── */
   '/assets/js/main.js',
@@ -46,6 +48,8 @@ const PRECACHE_ASSETS = [
   '/assets/js/particles.js',
   '/assets/js/theme.js',
   '/assets/js/three-bg.js',
+  '/assets/js/pwa.js',
+  '/assets/js/ultra-animations.js',
 
   /* ── Icons ────────────────────────────────────────────── */
   '/assets/images/icons/icon-192.png',
@@ -54,15 +58,16 @@ const PRECACHE_ASSETS = [
   '/assets/images/icons/icon-512-maskable.png',
   '/assets/images/icons/favicon.svg',
   '/assets/images/icons/favicon-img.jpg',
+  '/assets/images/icons/favicon-img.webp',
   '/assets/images/icons/apple-touch-icon.svg',
 
-  /* ── Profile images ───────────────────────────────────── */
-  '/assets/images/profile/profile.png',
-  '/assets/images/profile/profile2.png',
-  '/assets/images/profile/profile3.png',
-  '/assets/images/profile/profile4.jpg',
-  '/assets/images/profile/profile5.png',
-  '/assets/images/profile/profile6.jpg',
+  /* ── Profile images (pages reference the .webp builds) ── */
+  '/assets/images/profile/profile.webp',
+  '/assets/images/profile/profile2.webp',
+  '/assets/images/profile/profile3.webp',
+  '/assets/images/profile/profile4.webp',
+  '/assets/images/profile/profile5.webp',
+  '/assets/images/profile/profile6.webp',
   '/assets/images/profile/og-image.svg',
   '/assets/images/profile/profile.svg',
 
@@ -78,6 +83,9 @@ const PRECACHE_ASSETS = [
   /* ── Resume ───────────────────────────────────────────── */
   '/assets/resume/resume.pdf',
   '/assets/resume/resume.png',
+
+  /* ── Background music (referenced by every page footer) ─ */
+  '/assets/BackgroundMusic/bg_music.mp3',
 ];
 
 /* ── CDN / external origins cached at runtime ───────────── */
@@ -98,7 +106,6 @@ const PASSTHROUGH_ORIGINS = [
   'https://drive.google.com',
   'https://docs.google.com',
   'https://forms.google.com',
-  'https://fonts.googleapis.com',  // handled below by SWR, not passthrough
 ];
 
 /* ═══════════════════════════════════════════════════════════

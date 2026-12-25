@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
@@ -50,7 +50,7 @@
 <body class="loading">
 <div class="page-transition" aria-hidden="true"></div>
 <div id="page-loader" aria-hidden="true">
-  <canvas id="loader-canvas"></canvas>
+  <canvas id="loader-canvas" style="display:none" aria-hidden="true"></canvas>
   <div class="ldr-m" aria-hidden="true">
     <div class="ldr-m__orb ldr-m__orb--1"></div>
     <div class="ldr-m__orb ldr-m__orb--2"></div>
@@ -78,7 +78,7 @@
       <div class="ldr-m__avatar-ring ldr-m__avatar-ring--2"></div>
       <div class="ldr-m__avatar-ring ldr-m__avatar-ring--3"></div>
       <div class="ldr-m__avatar-core">
-        <img src="assets/images/icons/favicon-img.webp" alt="" class="ldr-m__avatar-img" / loading="lazy" decoding="async">
+        <img src="assets/images/icons/favicon-img.webp" alt="" class="ldr-m__avatar-img" loading="lazy" decoding="async" />
         <div class="ldr-m__avatar-shine"></div>
       </div>
       <div class="ldr-m__orbit-track">
@@ -142,8 +142,8 @@
 <!-- NAVBAR -->
 <header class="navbar" role="banner">
   <div class="navbar__inner">
-    <a href="index.html" class="navbar__logo" aria-label="Shyam ? Home">
-      <div class="navbar__logo-mark"><img src="assets/images/icons/favicon-img.webp" alt="Shyam" / loading="lazy" decoding="async"></div>
+    <a href="index.html" class="navbar__logo" aria-label="Shyam — Home">
+      <div class="navbar__logo-mark"><img src="assets/images/icons/favicon-img.webp" alt="Shyam" loading="lazy" decoding="async" /></div>
       <span class="navbar__logo-text">Shyam</span>
     </a>
     <nav class="navbar__nav" role="navigation" aria-label="Primary navigation">
@@ -183,7 +183,7 @@
     <a href="gallery.html" class="navbar__link">&#x1F5BC;&#xFE0F; Gallery</a>
     <a href="notes.html" class="navbar__link">&#x1F4D3; Notes</a>
     <a href="contact.html" class="navbar__link active">&#x1F4E7; Contact</a>
-    <a href="assets/resume/resume.png" target="_blank" rel="noopener" class="btn btn--primary btn--sm" style="margin-top:8px">
+    <a href="assets/resume/resume.png" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm" style="margin-top:8px">
       <i class="fa-solid fa-download"></i> Download Resume
     </a>
   </nav>
@@ -227,7 +227,7 @@
             Get in <span class="text-gradient">Touch</span>
           </h2>
           <p style="color:var(--text-muted);line-height:var(--lh-relaxed);margin-bottom:var(--space-8);font-size:var(--fs-sm)">
-            Whether you have a project idea, a job opportunity, want to collaborate on AI research, or just want to say hello ? my inbox is always open. I love connecting with like-minded developers and researchers.
+            Whether you have a project idea, a job opportunity, want to collaborate on AI research, or just want to say hello — my inbox is always open. I love connecting with like-minded developers and researchers.
           </p>
 
           <!-- Contact Detail Cards -->
@@ -244,7 +244,7 @@
               <i class="fa-solid fa-arrow-right contact__detail-arrow" aria-hidden="true"></i>
             </a>
 
-            <a href="https://www.linkedin.com/in/shyamkishorsah789/" target="_blank" rel="noopener" class="contact__detail-card card card--glass hover-lift" aria-label="LinkedIn profile">
+            <a href="https://www.linkedin.com/in/shyamkishorsah789/" target="_blank" rel="noopener noreferrer" class="contact__detail-card card card--glass hover-lift" aria-label="LinkedIn profile">
               <div class="contact__detail-icon" style="background:rgba(10,102,194,0.15);color:#0A66C2">
                 <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
               </div>
@@ -255,7 +255,7 @@
               <i class="fa-solid fa-arrow-right contact__detail-arrow" aria-hidden="true"></i>
             </a>
 
-            <a href="https://github.com/SKS-650" target="_blank" rel="noopener" class="contact__detail-card card card--glass hover-lift" aria-label="GitHub profile">
+            <a href="https://github.com/SKS-650" target="_blank" rel="noopener noreferrer" class="contact__detail-card card card--glass hover-lift" aria-label="GitHub profile">
               <div class="contact__detail-icon" style="background:rgba(255,255,255,0.06);color:var(--text-primary)">
                 <i class="fa-brands fa-github" aria-hidden="true"></i>
               </div>
@@ -266,7 +266,7 @@
               <i class="fa-solid fa-arrow-right contact__detail-arrow" aria-hidden="true"></i>
             </a>
 
-            <a href="https://www.youtube.com/@ShyamKishorSah789" target="_blank" rel="noopener" class="contact__detail-card card card--glass hover-lift" aria-label="YouTube channel">
+            <a href="https://www.youtube.com/@ShyamKishorSah789" target="_blank" rel="noopener noreferrer" class="contact__detail-card card card--glass hover-lift" aria-label="YouTube channel">
               <div class="contact__detail-icon" style="background:rgba(255,0,0,0.12);color:#FF0000">
                 <i class="fa-brands fa-youtube" aria-hidden="true"></i>
               </div>
@@ -277,7 +277,7 @@
               <i class="fa-solid fa-arrow-right contact__detail-arrow" aria-hidden="true"></i>
             </a>
 
-            <a href="https://www.instagram.com/shyamkishorsah789" target="_blank" rel="noopener" class="contact__detail-card card card--glass hover-lift" aria-label="Instagram profile">
+            <a href="https://www.instagram.com/shyamkishorsah789" target="_blank" rel="noopener noreferrer" class="contact__detail-card card card--glass hover-lift" aria-label="Instagram profile">
               <div class="contact__detail-icon" style="background:rgba(225,48,108,0.12);color:#E1306C">
                 <i class="fa-brands fa-instagram" aria-hidden="true"></i>
               </div>
@@ -288,7 +288,7 @@
               <i class="fa-solid fa-arrow-right contact__detail-arrow" aria-hidden="true"></i>
             </a>
 
-            <a href="https://www.facebook.com/ShyamKishorSah650" target="_blank" rel="noopener" class="contact__detail-card card card--glass hover-lift" aria-label="Facebook profile">
+            <a href="https://www.facebook.com/ShyamKishorSah650" target="_blank" rel="noopener noreferrer" class="contact__detail-card card card--glass hover-lift" aria-label="Facebook profile">
               <div class="contact__detail-icon" style="background:rgba(24,119,242,0.12);color:#1877F2">
                 <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
               </div>
@@ -329,7 +329,7 @@
           </div>
 
           <!-- Resume download -->
-          <a href="assets/resume/resume.png" target="_blank" rel="noopener"
+          <a href="assets/resume/resume.png" target="_blank" rel="noopener noreferrer"
              class="btn btn--gradient btn--lg magnetic" style="margin-top:var(--space-6);width:100%;justify-content:center">
             <i class="fa-solid fa-file-arrow-down"></i> Download Resume
           </a>
@@ -343,7 +343,7 @@
               <p style="font-size:var(--fs-sm);font-weight:var(--fw-semibold);color:var(--text-primary)">Balkumari, Lalitpur</p>
               <p style="font-size:var(--fs-xs);color:var(--text-faint)">Kathmandu Valley, Nepal</p>
               <div style="display:flex;gap:var(--space-3);margin-top:var(--space-3)">
-                <span class="tag tag--primary"><i class="fa-solid fa-university fa-xs"></i> NCIT ? 5 min away</span>
+                <span class="tag tag--primary"><i class="fa-solid fa-university fa-xs"></i> NCIT — 5 min away</span>
                 <span class="tag tag--accent">&#x1F310; UTC +5:45</span>
               </div>
               <p style="font-size:var(--fs-2xs);color:var(--text-faint);margin-top:var(--space-3)">
@@ -416,8 +416,8 @@
                 <select class="form-input form-select" id="contact-budget" name="budget">
                   <option value="">Select budget range (if applicable)...</option>
                   <option value="small">Under $500</option>
-                  <option value="medium">$500 ? $2,000</option>
-                  <option value="large">$2,000 ? $10,000</option>
+                  <option value="medium">$500 — $2,000</option>
+                  <option value="large">$2,000 — $10,000</option>
                   <option value="enterprise">$10,000+</option>
                   <option value="discuss">Let's discuss</option>
                 </select>
@@ -505,7 +505,7 @@
 
       <div class="social-showcase__grid">
 
-        <a href="https://github.com/SKS-650" target="_blank" rel="noopener" class="social-showcase-card card card--glass" data-aos="fade-up" data-aos-delay="0" data-tilt aria-label="GitHub">
+        <a href="https://github.com/SKS-650" target="_blank" rel="noopener noreferrer" class="social-showcase-card card card--glass" data-aos="fade-up" data-aos-delay="0" data-tilt aria-label="GitHub">
           <div class="social-showcase-card__icon" style="background:rgba(255,255,255,0.06)">
             <i class="fa-brands fa-github"></i>
           </div>
@@ -517,7 +517,7 @@
           <div class="social-showcase-card__cta"><span>Follow</span><i class="fa-solid fa-arrow-right"></i></div>
         </a>
 
-        <a href="https://www.linkedin.com/in/shyamkishorsah789/" target="_blank" rel="noopener" class="social-showcase-card card card--glass" data-aos="fade-up" data-aos-delay="60" data-tilt aria-label="LinkedIn">
+        <a href="https://www.linkedin.com/in/shyamkishorsah789/" target="_blank" rel="noopener noreferrer" class="social-showcase-card card card--glass" data-aos="fade-up" data-aos-delay="60" data-tilt aria-label="LinkedIn">
           <div class="social-showcase-card__icon" style="background:rgba(10,102,194,0.15)">
             <i class="fa-brands fa-linkedin-in" style="color:#0A66C2"></i>
           </div>
@@ -529,7 +529,7 @@
           <div class="social-showcase-card__cta"><span>Connect</span><i class="fa-solid fa-arrow-right"></i></div>
         </a>
 
-        <a href="https://www.youtube.com/@ShyamKishorSah789" target="_blank" rel="noopener" class="social-showcase-card card card--glass" data-aos="fade-up" data-aos-delay="120" data-tilt aria-label="YouTube">
+        <a href="https://www.youtube.com/@ShyamKishorSah789" target="_blank" rel="noopener noreferrer" class="social-showcase-card card card--glass" data-aos="fade-up" data-aos-delay="120" data-tilt aria-label="YouTube">
           <div class="social-showcase-card__icon" style="background:rgba(255,0,0,0.1)">
             <i class="fa-brands fa-youtube" style="color:#FF0000"></i>
           </div>
@@ -541,7 +541,7 @@
           <div class="social-showcase-card__cta"><span>Subscribe</span><i class="fa-solid fa-arrow-right"></i></div>
         </a>
 
-        <a href="https://www.instagram.com/shyamkishorsah789" target="_blank" rel="noopener" class="social-showcase-card card card--glass" data-aos="fade-up" data-aos-delay="0" data-tilt aria-label="Instagram">
+        <a href="https://www.instagram.com/shyamkishorsah789" target="_blank" rel="noopener noreferrer" class="social-showcase-card card card--glass" data-aos="fade-up" data-aos-delay="0" data-tilt aria-label="Instagram">
           <div class="social-showcase-card__icon" style="background:rgba(225,48,108,0.1)">
             <i class="fa-brands fa-instagram" style="color:#E1306C"></i>
           </div>
@@ -553,7 +553,7 @@
           <div class="social-showcase-card__cta"><span>Follow</span><i class="fa-solid fa-arrow-right"></i></div>
         </a>
 
-        <a href="https://www.facebook.com/ShyamKishorSah650" target="_blank" rel="noopener" class="social-showcase-card card card--glass" data-aos="fade-up" data-aos-delay="60" data-tilt aria-label="Facebook">
+        <a href="https://www.facebook.com/ShyamKishorSah650" target="_blank" rel="noopener noreferrer" class="social-showcase-card card card--glass" data-aos="fade-up" data-aos-delay="60" data-tilt aria-label="Facebook">
           <div class="social-showcase-card__icon" style="background:rgba(24,119,242,0.1)">
             <i class="fa-brands fa-facebook-f" style="color:#1877F2"></i>
           </div>
@@ -591,7 +591,7 @@
           Ready to <span class="text-gradient">Build Something</span> Amazing?
         </h2>
         <p style="color:var(--text-muted);font-size:var(--fs-base);margin-top:var(--space-4);max-width:50ch;margin-inline:auto;line-height:var(--lh-relaxed)">
-          I'm Shyam ? a final-year BE Computer Engineering student from Nepal with a passion for AI and building impactful products. Let's collaborate and create something the world needs.
+          I'm Shyam — a final-year BE Computer Engineering student from Nepal with a passion for AI and building impactful products. Let's collaborate and create something the world needs.
         </p>
         <div style="display:flex;gap:var(--space-4);justify-content:center;flex-wrap:wrap;margin-top:var(--space-8)">
           <a href="mailto:shyamkishorsah950@gmail.com" class="btn btn--gradient btn--lg magnetic">
@@ -600,7 +600,7 @@
           <a href="projects.html" class="btn btn--outline btn--lg" data-transition>
             <i class="fa-solid fa-rocket"></i> View My Work
           </a>
-          <a href="assets/resume/resume.png" target="_blank" rel="noopener" class="btn btn--outline btn--lg">
+          <a href="assets/resume/resume.png" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--lg">
             <i class="fa-solid fa-file-arrow-down"></i> Download Resume
           </a>
         </div>
@@ -638,12 +638,12 @@
       <div class="footer__brand">
         <a href="index.html" class="footer__logo" aria-label="Shyam home">
           <div class="footer__logo-mark">
-            <img src="assets/images/icons/favicon-img.webp" alt="Shyam" / loading="lazy" decoding="async">
+            <img src="assets/images/icons/favicon-img.webp" alt="Shyam" loading="lazy" decoding="async" />
             <div class="footer__logo-ring" aria-hidden="true"></div>
           </div>
           <div class="footer__logo-text-wrap">
             <span class="footer__logo-name">Shyam</span>
-            <span class="footer__logo-role">AI ? Full Stack</span>
+            <span class="footer__logo-role">AI — Full Stack</span>
           </div>
         </a>
         <p class="footer__brand-desc">Building intelligent systems and beautiful products from Nepal. Final year BE Computer Engineering at NCIT, Pokhara University.</p>
@@ -654,11 +654,11 @@
           <span class="footer__tech-pill"><i class="fa-solid fa-eye"></i> CV</span>
         </div>
         <div class="footer__social" aria-label="Social links">
-          <a href="https://github.com/SKS-650" target="_blank" rel="noopener" class="footer__social-btn" aria-label="GitHub"><i class="fa-brands fa-github"></i><span class="footer__social-tooltip">GitHub</span></a>
-          <a href="https://www.linkedin.com/in/shyamkishorsah789/" target="_blank" rel="noopener" class="footer__social-btn footer__social-btn--linkedin" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i><span class="footer__social-tooltip">LinkedIn</span></a>
-          <a href="https://www.youtube.com/@ShyamKishorSah789" target="_blank" rel="noopener" class="footer__social-btn footer__social-btn--youtube" aria-label="YouTube"><i class="fa-brands fa-youtube"></i><span class="footer__social-tooltip">YouTube</span></a>
-          <a href="https://www.instagram.com/shyamkishorsah789" target="_blank" rel="noopener" class="footer__social-btn footer__social-btn--instagram" aria-label="Instagram"><i class="fa-brands fa-instagram"></i><span class="footer__social-tooltip">Instagram</span></a>
-          <a href="https://www.facebook.com/ShyamKishorSah650" target="_blank" rel="noopener" class="footer__social-btn footer__social-btn--facebook" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i><span class="footer__social-tooltip">Facebook</span></a>
+          <a href="https://github.com/SKS-650" target="_blank" rel="noopener noreferrer" class="footer__social-btn" aria-label="GitHub"><i class="fa-brands fa-github"></i><span class="footer__social-tooltip">GitHub</span></a>
+          <a href="https://www.linkedin.com/in/shyamkishorsah789/" target="_blank" rel="noopener noreferrer" class="footer__social-btn footer__social-btn--linkedin" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i><span class="footer__social-tooltip">LinkedIn</span></a>
+          <a href="https://www.youtube.com/@ShyamKishorSah789" target="_blank" rel="noopener noreferrer" class="footer__social-btn footer__social-btn--youtube" aria-label="YouTube"><i class="fa-brands fa-youtube"></i><span class="footer__social-tooltip">YouTube</span></a>
+          <a href="https://www.instagram.com/shyamkishorsah789" target="_blank" rel="noopener noreferrer" class="footer__social-btn footer__social-btn--instagram" aria-label="Instagram"><i class="fa-brands fa-instagram"></i><span class="footer__social-tooltip">Instagram</span></a>
+          <a href="https://www.facebook.com/ShyamKishorSah650" target="_blank" rel="noopener noreferrer" class="footer__social-btn footer__social-btn--facebook" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i><span class="footer__social-tooltip">Facebook</span></a>
         </div>
       </div>
 
@@ -669,12 +669,12 @@
           Navigate
         </h3>
         <ul class="footer__links" role="list">
-          <li><a href="index.html"        class="footer__link"><span class="footer__link-arrow">?</span> Home</a></li>
-          <li><a href="index.html#about"  class="footer__link"><span class="footer__link-arrow">?</span> About</a></li>
-          <li><a href="index.html#skills" class="footer__link"><span class="footer__link-arrow">?</span> Skills</a></li>
-          <li><a href="projects.html"     class="footer__link"><span class="footer__link-arrow">?</span> Projects</a></li>
-          <li><a href="experience.html"   class="footer__link"><span class="footer__link-arrow">?</span> Experience</a></li>
-          <li><a href="gallery.html"      class="footer__link"><span class="footer__link-arrow">?</span> Gallery</a></li>
+          <li><a href="index.html"        class="footer__link"><span class="footer__link-arrow">→</span> Home</a></li>
+          <li><a href="index.html#about"  class="footer__link"><span class="footer__link-arrow">→</span> About</a></li>
+          <li><a href="index.html#skills" class="footer__link"><span class="footer__link-arrow">→</span> Skills</a></li>
+          <li><a href="projects.html"     class="footer__link"><span class="footer__link-arrow">→</span> Projects</a></li>
+          <li><a href="experience.html"   class="footer__link"><span class="footer__link-arrow">→</span> Experience</a></li>
+          <li><a href="gallery.html"      class="footer__link"><span class="footer__link-arrow">→</span> Gallery</a></li>
         </ul>
       </div>
 
@@ -685,11 +685,11 @@
           Explore
         </h3>
         <ul class="footer__links" role="list">
-          <li><a href="certificates.html"    class="footer__link"><span class="footer__link-arrow">?</span> Certificates</a></li>
-          <li><a href="contact.html"         class="footer__link"><span class="footer__link-arrow">?</span> Contact</a></li>
-          <li><a href="notes.html"           class="footer__link"><span class="footer__link-arrow">?</span> Notes</a></li>
-          <li><a href="index.html#research"  class="footer__link"><span class="footer__link-arrow">?</span> Research</a></li>
-          <li><a href="assets/resume/resume.png" target="_blank" rel="noopener" class="footer__link footer__link--highlight"><span class="footer__link-arrow">?</span> Resume <i class="fa-solid fa-arrow-up-right-from-square fa-2xs"></i></a></li>
+          <li><a href="certificates.html"    class="footer__link"><span class="footer__link-arrow">→</span> Certificates</a></li>
+          <li><a href="contact.html"         class="footer__link"><span class="footer__link-arrow">→</span> Contact</a></li>
+          <li><a href="notes.html"           class="footer__link"><span class="footer__link-arrow">→</span> Notes</a></li>
+          <li><a href="index.html#research"  class="footer__link"><span class="footer__link-arrow">→</span> Research</a></li>
+          <li><a href="assets/resume/resume.png" target="_blank" rel="noopener noreferrer" class="footer__link footer__link--highlight"><span class="footer__link-arrow">→</span> Resume <i class="fa-solid fa-arrow-up-right-from-square fa-2xs"></i></a></li>
         </ul>
       </div>
 
@@ -738,7 +738,7 @@
     <div class="footer__bottom">
       <div class="footer__bottom-left">
         <p class="footer__copy">
-          &copy; <span class="footer-year-js">2025</span> <strong>Shyam Kishor Sah</strong>. Crafted with <span class="footer__heart">?</span> in Nepal.
+          &copy; <span class="footer-year-js">2025</span> <strong>Shyam Kishor Sah</strong>. Crafted with <span class="footer__heart">❤</span> in Nepal.
         </p>
 
 

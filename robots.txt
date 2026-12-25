@@ -1,12 +1,9 @@
-# robots.txt — Shyam Kishor Sah Portfolio
+# robots.txt - Shyam Kishor Sah Portfolio
 # https://shyamkishorsah.com.np
-
 User-agent: *
 Allow: /
-
 # Block asset internals from indexing
 Disallow: /assets/resume/
 Disallow: /assets/fonts/
-
 # Sitemap location
 Sitemap: https://shyamkishorsah.com.np/sitemap.xml

@@ -1,4 +1,4 @@
-/* ============================================================
+﻿/* ============================================================
    SERVICE WORKER — sw.js
    Portfolio | Shyam Kishor Sah
    Strategy: Cache-First for static assets,
@@ -6,7 +6,7 @@
              graceful offline fallback.
    ============================================================ */
 
-const CACHE_NAME    = 'shyam-portfolio-v3';
+const CACHE_NAME    = 'shyam-portfolio-v4';
 const OFFLINE_PAGE  = '/index.html';
 
 /* ── Pre-cache manifest ──────────────────────────────────────
@@ -68,7 +68,7 @@ const PRECACHE_ASSETS = [
   '/assets/images/profile/profile4.webp',
   '/assets/images/profile/profile5.webp',
   '/assets/images/profile/profile6.webp',
-  '/assets/images/profile/og-image.svg',
+  '/assets/images/profile/og-image.png',
   '/assets/images/profile/profile.svg',
 
   /* ── Project SVGs ─────────────────────────────────────── */

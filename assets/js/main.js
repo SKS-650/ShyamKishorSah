@@ -97,12 +97,12 @@ function initLenis() {
   }
 
   const lenis = new Lenis({
-    duration:        1.2,
+    duration:        0.9,  // was 1.2 — shorter = snappier response
     easing:          (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
     smoothWheel:     true,
     smoothTouch:     false,
     touchMultiplier: 2,
-    wheelMultiplier: 1.0,
+    wheelMultiplier: 1.2,  // was 1.0 — more distance per wheel tick
     infinite:        false,
     // Skip Lenis processing when the event originates inside a Swiper
     prevent: (node) => node.closest('.swiper') !== null,
@@ -128,7 +128,7 @@ function initLenis() {
       const target = document.querySelector(anchor.getAttribute('href'));
       if (target) {
         e.preventDefault();
-        lenis.scrollTo(target, { offset: -80, duration: 1.4 });
+        lenis.scrollTo(target, { offset: -80, duration: 1.0 });
       }
     });
   });
@@ -145,7 +145,7 @@ function initBackToTop() {
   btn.addEventListener('click', (e) => {
     e.preventDefault();
     if (window.lenis) {
-      window.lenis.scrollTo(0, { duration: 1.6 });
+      window.lenis.scrollTo(0, { duration: 1.1 });
     } else {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }

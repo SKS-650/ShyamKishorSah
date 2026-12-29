@@ -38,10 +38,11 @@
   ],
   "screenshots": [
     {
-      "src": "assets/images/profile/og-image.svg",
+      "src": "assets/images/profile/og-image.png",
       "sizes": "1200x630",
-      "type": "image/svg+xml",
-      "label": "Shyam Kishor Sah Portfolio Homepage"
+      "type": "image/png",
+      "label": "Shyam Kishor Sah Portfolio Homepage",
+      "form_factor": "wide"
     }
   ],
   "shortcuts": [
@@ -57,6 +58,13 @@
       "short_name": "Contact",
       "description": "Get in touch",
       "url": "/contact.html",
+      "icons": [{ "src": "assets/images/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Certificates",
+      "short_name": "Certs",
+      "description": "View certifications",
+      "url": "/certificates.html",
       "icons": [{ "src": "assets/images/icons/icon-192.png", "sizes": "192x192" }]
     }
   ]

@@ -9,12 +9,9 @@ class CustomCursor {
     this.follower   = null;
     this.mouseX     = 0;
     this.mouseY     = 0;
-    this.followerX  = 0;
-    this.followerY  = 0;
     this.isVisible  = false;
-    this.isHovering = false;
     this.rafId      = null;
-    this.speed      = 0.12; // follower lag (0–1, lower = laggier)
+    this.dirty      = false;
 
     // Only activate on non-touch devices
     if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
@@ -24,7 +21,6 @@ class CustomCursor {
 
   /* ── Build DOM ─────────────────────────────────────────── */
   createElements() {
-    // Reuse existing elements if already in HTML, otherwise create them
     this.cursor = document.getElementById('cursor');
     if (!this.cursor) {
       this.cursor = document.createElement('div');
@@ -34,7 +30,6 @@ class CustomCursor {
     this.cursor.setAttribute('aria-hidden', 'true');
     this.cursor.innerHTML = `<div class="cursor__dot"></div>`;
 
-    // Larger trailing ring
     this.follower = document.getElementById('cursor-follower');
     if (!this.follower) {
       this.follower = document.createElement('div');
@@ -50,93 +45,102 @@ class CustomCursor {
   /* ── Inject Cursor CSS ─────────────────────────────────── */
   injectStyles() {
     const style = document.createElement('style');
+    style.id = 'cursor-styles';
     style.textContent = `
+      /* Both elements sit at the top-left origin.
+         JS writes transform: translate(x, y) every RAF — no lerp. */
       #cursor,
       #cursor-follower {
         position: fixed;
-        top: 0; left: 0;
+        top: 0;
+        left: 0;
         pointer-events: none;
         z-index: var(--z-cursor, 10000);
         will-change: transform;
-        transition: opacity 0.3s ease;
+        /* opacity fade only — no transform transition on the wrapper */
+        transition: opacity 0.25s ease;
       }
 
+      /* ── Dot: snaps to mouse with no delay ── */
       .cursor__dot {
         width: 8px;
         height: 8px;
         border-radius: 50%;
         background: #fff;
         transform: translate(-50%, -50%);
-        transition: width 0.2s ease, height 0.2s ease, background 0.2s ease;
         mix-blend-mode: difference;
+        /* Only size/color animate, never position */
+        transition: width 0.15s ease, height 0.15s ease, background 0.15s ease,
+                    border-radius 0.15s ease;
       }
 
+      /* ── Ring: short CSS transition gives a tight, snappy follow feel
+             without any JS lerp lag. 80ms is fast enough to feel instant
+             but still visually distinct from the dot. ── */
       .cursor__ring {
-        width: 36px;
-        height: 36px;
+        width: 32px;
+        height: 32px;
         border-radius: 50%;
-        border: 1.5px solid rgba(37, 99, 235, 0.7);
+        border: 1.5px solid rgba(99, 179, 237, 0.75);
         transform: translate(-50%, -50%);
-        transition: width 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
-                    height 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
-                    border-color 0.2s ease,
-                    opacity 0.2s ease,
-                    background 0.2s ease;
+        /* Position follows via wrapper transform — only size/color animated here */
+        transition: width  0.18s cubic-bezier(0.25, 1, 0.5, 1),
+                    height 0.18s cubic-bezier(0.25, 1, 0.5, 1),
+                    border-color 0.15s ease,
+                    background  0.15s ease,
+                    opacity     0.15s ease;
       }
 
-      /* Hover state — dot grows, ring expands */
+      /* ── Hover ── */
       #cursor.is-hovering .cursor__dot {
-        width: 12px;
-        height: 12px;
+        width: 10px;
+        height: 10px;
         background: var(--color-primary, #2563EB);
         mix-blend-mode: normal;
       }
-
       #cursor-follower.is-hovering .cursor__ring {
-        width: 54px;
-        height: 54px;
-        border-color: rgba(37, 99, 235, 0.5);
-        background: rgba(37, 99, 235, 0.06);
+        width: 48px;
+        height: 48px;
+        border-color: rgba(37, 99, 235, 0.55);
+        background: rgba(37, 99, 235, 0.07);
       }
 
-      /* Click state */
+      /* ── Click ── */
       #cursor.is-clicking .cursor__dot {
-        width: 6px;
-        height: 6px;
+        width: 5px;
+        height: 5px;
         background: var(--color-accent, #06B6D4);
       }
-
       #cursor-follower.is-clicking .cursor__ring {
-        width: 28px;
-        height: 28px;
-        border-color: rgba(6, 182, 212, 0.8);
+        width: 24px;
+        height: 24px;
+        border-color: rgba(6, 182, 212, 0.9);
       }
 
-      /* Text cursor state */
+      /* ── Text input ── */
       #cursor.is-text .cursor__dot {
-        width: 3px;
-        height: 22px;
+        width: 2px;
+        height: 20px;
         border-radius: 2px;
         background: #fff;
         mix-blend-mode: difference;
       }
-
       #cursor-follower.is-text .cursor__ring {
         opacity: 0;
       }
 
-      /* Hidden state */
+      /* ── Hidden ── */
       #cursor.is-hidden,
       #cursor-follower.is-hidden {
         opacity: 0;
       }
 
-      /* Magnetic target indicator */
+      /* ── Magnetic ── */
       #cursor-follower.is-magnetic .cursor__ring {
-        width: 64px;
-        height: 64px;
-        border-color: rgba(124, 58, 237, 0.6);
-        background: rgba(124, 58, 237, 0.05);
+        width: 56px;
+        height: 56px;
+        border-color: rgba(124, 58, 237, 0.65);
+        background: rgba(124, 58, 237, 0.06);
         border-width: 2px;
       }
     `;
@@ -148,26 +152,22 @@ class CustomCursor {
     document.addEventListener('mousemove', (e) => {
       this.mouseX = e.clientX;
       this.mouseY = e.clientY;
+      this.dirty  = true;
+      if (!this.isVisible) this.show();
+    }, { passive: true });
 
-      if (!this.isVisible) {
-        this.show();
-      }
-    });
-
-    document.addEventListener('mouseenter', () => this.show());
     document.addEventListener('mouseleave', () => this.hide());
+    document.addEventListener('mouseenter', () => this.show());
 
     document.addEventListener('mousedown', () => {
       this.cursor.classList.add('is-clicking');
       this.follower.classList.add('is-clicking');
     });
-
     document.addEventListener('mouseup', () => {
       this.cursor.classList.remove('is-clicking');
       this.follower.classList.remove('is-clicking');
     });
 
-    // Interactive element detection
     this.observeHoverTargets();
   }
 
@@ -178,38 +178,29 @@ class CustomCursor {
       '.card', '.navbar__logo', '.footer__back-top',
       'input[type="submit"]', 'label', 'select',
       '.skill-chip', '.tag', '.badge',
-      /* Lightbox & modal interactive elements */
       '.lb-close', '.lb-arrow', '.lightbox-close',
       '.lightbox-nav', '.lightbox-prev', '.lightbox-next',
-      '.modal__close', '[data-modal-close]', '[data-modal-open]'
+      '.modal__close', '[data-modal-close]', '[data-modal-open]',
     ].join(', ');
 
-    const textSelectors = 'input[type="text"], input[type="email"], textarea';
+    const textSelectors    = 'input[type="text"], input[type="email"], textarea';
     const magneticSelectors = '.btn--primary, .btn--gradient, .btn--glow, .magnetic';
 
     document.addEventListener('mouseover', (e) => {
-      const hoverEl  = e.target.closest(hoverSelectors);
       const textEl   = e.target.closest(textSelectors);
       const magnetEl = e.target.closest(magneticSelectors);
+      const hoverEl  = e.target.closest(hoverSelectors);
 
-      if (textEl) {
-        this.setMode('text');
-      } else if (magnetEl) {
-        this.setMode('magnetic');
-      } else if (hoverEl) {
-        this.setMode('hover');
-      } else {
-        this.setMode('default');
-      }
+      if (textEl)        this.setMode('text');
+      else if (magnetEl) this.setMode('magnetic');
+      else if (hoverEl)  this.setMode('hover');
+      else               this.setMode('default');
     });
   }
 
   setMode(mode) {
-    const modes = ['is-hovering', 'is-text', 'is-magnetic'];
-    modes.forEach(m => {
-      this.cursor.classList.remove(m);
-      this.follower.classList.remove(m);
-    });
+    this.cursor.classList.remove('is-hovering', 'is-text', 'is-magnetic');
+    this.follower.classList.remove('is-hovering', 'is-text', 'is-magnetic');
 
     if (mode === 'hover') {
       this.cursor.classList.add('is-hovering');
@@ -237,33 +228,21 @@ class CustomCursor {
 
   /* ── RAF Animation Loop ────────────────────────────────── */
   animate() {
-    // Cursor snaps instantly
-    this.cursor.style.transform = `translate(${this.mouseX}px, ${this.mouseY}px)`;
-
-    // Follower lerps toward cursor
-    this.followerX += (this.mouseX - this.followerX) * this.speed;
-    this.followerY += (this.mouseY - this.followerY) * this.speed;
-    this.follower.style.transform = `translate(${this.followerX}px, ${this.followerY}px)`;
-
+    // Only write to the DOM when coordinates actually changed
+    if (this.dirty) {
+      const t = `translate(${this.mouseX}px,${this.mouseY}px)`;
+      this.cursor.style.transform   = t;
+      this.follower.style.transform = t;
+      this.dirty = false;
+    }
     this.rafId = requestAnimationFrame(() => this.animate());
   }
 
-  /* ── Magnetic Pull Effect ──────────────────────────────── */
-  initMagnetic() {
-    // Disabled: physically translating elements causes the button to move
-    // away from the cursor, firing mouseleave and creating a flicker loop.
-    // All hover feedback is handled purely by CSS (shadow, filter, background).
-  }
   /* ── Init ──────────────────────────────────────────────── */
   init() {
     this.createElements();
     this.bindEvents();
     this.animate();
-
-    // Delay magnetic until DOM is populated
-    document.addEventListener('DOMContentLoaded', () => this.initMagnetic());
-    // Re-run after any dynamic content loads
-    window.addEventListener('load', () => this.initMagnetic());
   }
 
   /* ── Destroy ───────────────────────────────────────────── */
@@ -277,9 +256,11 @@ class CustomCursor {
 /* ── Mouse Glow Follower ──────────────────────────────────── */
 class MouseGlow {
   constructor() {
-    this.el = null;
-    this.x  = 0;
-    this.y  = 0;
+    this.el    = null;
+    this.x     = 0;
+    this.y     = 0;
+    this.dirty = false;
+    this.rafId = null;
     this.init();
   }
 
@@ -290,10 +271,19 @@ class MouseGlow {
     document.body.appendChild(this.el);
 
     document.addEventListener('mousemove', (e) => {
-      this.x = e.clientX;
-      this.y = e.clientY;
-      this.el.style.transform = `translate(${this.x}px, ${this.y}px) translate(-50%, -50%)`;
-    });
+      this.x     = e.clientX;
+      this.y     = e.clientY;
+      this.dirty = true;
+    }, { passive: true });
+
+    const loop = () => {
+      if (this.dirty) {
+        this.el.style.transform = `translate(${this.x}px,${this.y}px) translate(-50%,-50%)`;
+        this.dirty = false;
+      }
+      this.rafId = requestAnimationFrame(loop);
+    };
+    this.rafId = requestAnimationFrame(loop);
   }
 }
 

@@ -1,13 +1,13 @@
-﻿/* ============================================================
+/* ============================================================
    ULTRA ANIMATIONS.JS  v3.0
    Extreme 3D Cinematic Animation Engine
    Portfolio | Shyam Kishor Sah
    ============================================================ */
 'use strict';
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* ══════════════════════════════════════════════════════════
    GLOBAL STATE & FLAGS
-   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+   ══════════════════════════════════════════════════════════ */
 const UA = {
   reduced:  window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   mobile:   () => window.matchMedia('(max-width: 768px)').matches,
@@ -28,9 +28,9 @@ function onReady(fn) {
   else document.addEventListener('DOMContentLoaded', fn);
 }
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* ══════════════════════════════════════════════════════════
    1. STRUCTURAL INJECTIONS
-   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+   ══════════════════════════════════════════════════════════ */
 function injectAmbientLights() {
   if (document.querySelector('.ambient-lights')) return;
   const el = document.createElement('div');
@@ -125,15 +125,15 @@ function injectSectionGeometry() {
     h2.className = 'ua-geo-hex ua-geo-hex--2';
     h2.setAttribute('aria-hidden', 'true');
     sec.style.position = sec.style.position || 'relative';
-    /* DO NOT set overflow:hidden here â€” it kills 3D card tilt */
+    /* DO NOT set overflow:hidden here — it kills 3D card tilt */
     sec.appendChild(h1);
     sec.appendChild(h2);
   });
 }
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-   2. SCROLL PROGRESS BAR (single system â€” main.js removed)
-   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+/* ══════════════════════════════════════════════════════════
+   2. SCROLL PROGRESS BAR (single system — main.js removed)
+   ══════════════════════════════════════════════════════════ */
 function upgradeScrollProgress() {
   const bar = document.getElementById('scroll-progress');
   if (!bar || bar._uaInit) return;
@@ -146,9 +146,9 @@ function upgradeScrollProgress() {
   update();
 }
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-   3. CORE IO REVEAL ENGINE â€” bidirectional 3D
-   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+/* ══════════════════════════════════════════════════════════
+   3. CORE IO REVEAL ENGINE — bidirectional 3D
+   ══════════════════════════════════════════════════════════ */
 const animMap = new Map();
 
 function registerElement(el, animClass, delay = 0) {
@@ -222,12 +222,12 @@ function buildObserver() {
   }, 6000);
 }
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* ══════════════════════════════════════════════════════════
    4. ELEMENT REGISTRATION
-   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+   ══════════════════════════════════════════════════════════ */
 function registerAll() {
 
-  /* â”€â”€ CARDS â€” 3D directional entrances â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ── CARDS — 3D directional entrances ───────────────── */
   document.querySelectorAll('.card:not([data-ua-done])').forEach((card, i) => {
     if (shouldSkip(card)) return;
     const siblings = card.parentElement
@@ -241,37 +241,37 @@ function registerAll() {
       else if (col === 1) anim = 'ua-card-3d';
       else anim = 'ua-tilt-right';
     }
-    registerElement(card, anim, Math.min(idx * 95, 600));
+    registerElement(card, anim, Math.min(idx * 55, 300));
   });
 
-  /* â”€â”€ TECH CHIPS â€” pop stagger â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ── TECH CHIPS — pop stagger ───────────────────────── */
   document.querySelectorAll('.techstack__chips').forEach(container => {
     container.querySelectorAll('.techstack__chip:not([data-ua-done])').forEach((chip, i) => {
       if (!shouldSkip(chip)) registerElement(chip, 'ua-pop', i * 45);
     });
   });
 
-  /* â”€â”€ TIMELINE ITEMS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ── TIMELINE ITEMS ──────────────────────────────────── */
   document.querySelectorAll('.timeline__item:not([data-ua-done])').forEach((item, i) => {
     if (shouldSkip(item)) return;
-    registerElement(item, i % 2 === 0 ? 'ua-tilt-left' : 'ua-tilt-right', i * 110);
+    registerElement(item, i % 2 === 0 ? 'ua-tilt-left' : 'ua-tilt-right', i * 70);
   });
   document.querySelectorAll('.timeline__line:not([data-ua-done])').forEach(l => {
     if (!shouldSkip(l)) registerElement(l, 'ua-line-grow', 0);
   });
   document.querySelectorAll('.timeline__dot:not([data-ua-done])').forEach((d, i) => {
-    if (!shouldSkip(d)) registerElement(d, 'ua-pop', i * 90);
+    if (!shouldSkip(d)) registerElement(d, 'ua-pop', i * 55);
   });
 
-  /* â”€â”€ EXP PREVIEW â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ── EXP PREVIEW ─────────────────────────────────────── */
   document.querySelectorAll('.exp-preview__item:not([data-ua-done])').forEach((item, i) => {
-    if (!shouldSkip(item)) registerElement(item, 'ua-from-left', i * 120);
+    if (!shouldSkip(item)) registerElement(item, 'ua-from-left', i * 70);
   });
   document.querySelectorAll('.exp-preview__line:not([data-ua-done])').forEach(l => {
     if (!shouldSkip(l)) registerElement(l, 'ua-line-grow', 0);
   });
 
-  /* â”€â”€ ABOUT BIO â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ── ABOUT BIO ───────────────────────────────────────── */
   document.querySelectorAll('.about__bio > p:not([data-ua-done])').forEach((p, i) => {
     if (!shouldSkip(p)) registerElement(p, 'ua-from-left', i * 80);
   });
@@ -279,20 +279,20 @@ function registerAll() {
     if (!shouldSkip(item)) registerElement(item, 'ua-from-left', i * 65);
   });
   document.querySelectorAll('.about__journey-item:not([data-ua-done])').forEach((item, i) => {
-    if (!shouldSkip(item)) registerElement(item, 'ua-from-right', i * 90);
+    if (!shouldSkip(item)) registerElement(item, 'ua-from-right', i * 55);
   });
 
-  /* â”€â”€ STAT CARDS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ── STAT CARDS ──────────────────────────────────────── */
   document.querySelectorAll('.card--stat:not([data-ua-done]),.cert-stat-pill:not([data-ua-done])').forEach((el, i) => {
     if (!shouldSkip(el)) registerElement(el, 'ua-pop', i * 80);
   });
 
-  /* â”€â”€ PROJECT CARDS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ── PROJECT CARDS ───────────────────────────────────── */
   document.querySelectorAll('.proj-card:not([data-ua-done]),.card--project:not([data-ua-done])').forEach((card, i) => {
-    if (!shouldSkip(card)) registerElement(card, 'ua-card-3d', i * 120);
+    if (!shouldSkip(card)) registerElement(card, 'ua-card-3d', i * 70);
   });
 
-  /* â”€â”€ RESEARCH CARDS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ── RESEARCH CARDS ──────────────────────────────────── */
   document.querySelectorAll('.research__card:not([data-ua-done])').forEach((card, i) => {
     if (!shouldSkip(card)) {
       const a = ['ua-tilt-left','ua-card-3d','ua-tilt-right'];
@@ -300,12 +300,12 @@ function registerAll() {
     }
   });
 
-  /* â”€â”€ ACHIEVE CARDS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ── ACHIEVE CARDS ───────────────────────────────────── */
   document.querySelectorAll('.achieve-card:not([data-ua-done])').forEach((card, i) => {
-    if (!shouldSkip(card)) registerElement(card, 'ua-card-3d', i * 90);
+    if (!shouldSkip(card)) registerElement(card, 'ua-card-3d', i * 55);
   });
 
-  /* â”€â”€ SERVICE CARDS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ── SERVICE CARDS ───────────────────────────────────── */
   document.querySelectorAll('.service-card:not([data-ua-done])').forEach((card, i) => {
     if (!shouldSkip(card)) {
       const a = ['ua-tilt-left','ua-card-3d','ua-tilt-right'];
@@ -313,12 +313,12 @@ function registerAll() {
     }
   });
 
-  /* â”€â”€ CODING PROFILE CARDS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ── CODING PROFILE CARDS ────────────────────────────── */
   document.querySelectorAll('.coding-profile-card:not([data-ua-done])').forEach((card, i) => {
-    if (!shouldSkip(card)) registerElement(card, 'ua-card-3d', i * 90);
+    if (!shouldSkip(card)) registerElement(card, 'ua-card-3d', i * 55);
   });
 
-  /* â”€â”€ GITHUB CARDS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ── GITHUB CARDS ────────────────────────────────────── */
   document.querySelectorAll('.github__repo-card:not([data-ua-done])').forEach((card, i) => {
     if (!shouldSkip(card)) registerElement(card, 'ua-from-right', i * 80);
   });
@@ -326,7 +326,7 @@ function registerAll() {
     if (!shouldSkip(c)) registerElement(c, 'ua-tilt-left', 0);
   });
 
-  /* â”€â”€ CERT PREVIEW â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ── CERT PREVIEW ────────────────────────────────────── */
   document.querySelectorAll('.cert-preview-card:not([data-ua-done])').forEach((card, i) => {
     if (!shouldSkip(card)) {
       const a = ['ua-tilt-left','ua-card-3d','ua-tilt-right','ua-flip','ua-pop','ua-tilt-left'];
@@ -334,22 +334,22 @@ function registerAll() {
     }
   });
 
-  /* â”€â”€ FAQ ITEMS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ── FAQ ITEMS ───────────────────────────────────────── */
   document.querySelectorAll('.faq__item:not([data-ua-done])').forEach((item, i) => {
     if (!shouldSkip(item)) registerElement(item, 'ua-from-left', i * 70);
   });
 
-  /* â”€â”€ CTA â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ── CTA ─────────────────────────────────────────────── */
   document.querySelectorAll('.cta-card:not([data-ua-done])').forEach(el => {
     if (!shouldSkip(el)) registerElement(el, 'ua-zoom-in', 0);
   });
 
-  /* â”€â”€ FOOTER â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ── FOOTER ──────────────────────────────────────────── */
   document.querySelectorAll('.footer__col:not([data-ua-done])').forEach((col, i) => {
     if (!shouldSkip(col)) registerElement(col, 'ua-from-bottom', i * 100);
   });
 
-  /* â”€â”€ CONTACT â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ── CONTACT ─────────────────────────────────────────── */
   document.querySelectorAll('.contact__detail-card:not([data-ua-done])').forEach((card, i) => {
     if (!shouldSkip(card)) registerElement(card, 'ua-from-left', i * 100);
   });
@@ -357,7 +357,7 @@ function registerAll() {
     if (!shouldSkip(g)) registerElement(g, 'ua-from-right', i * 80);
   });
 
-  /* â”€â”€ GALLERY â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ── GALLERY ─────────────────────────────────────────── */
   document.querySelectorAll('.gallery-masonry .gallery-item:not([data-ua-done])').forEach((item, i) => {
     if (!shouldSkip(item)) {
       const a = ['ua-tilt-left','ua-card-3d','ua-tilt-right','ua-flip','ua-pop','ua-blur'];
@@ -365,55 +365,55 @@ function registerAll() {
     }
   });
 
-  /* â”€â”€ NOTES â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ── NOTES ───────────────────────────────────────────── */
   document.querySelectorAll('.n-card:not([data-ua-done])').forEach((card, i) => {
     if (!shouldSkip(card)) registerElement(card, 'ua-card-3d', Math.min(i * 80, 500));
   });
 
-  /* â”€â”€ CERT SLIDES â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ── CERT SLIDES ─────────────────────────────────────── */
   document.querySelectorAll('.cert-slide:not([data-ua-done])').forEach((slide, i) => {
     if (!shouldSkip(slide)) registerElement(slide, 'ua-card-3d', i * 80);
   });
 
-  /* â”€â”€ HEADINGS (standalone) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ── HEADINGS (standalone) ───────────────────────────── */
   document.querySelectorAll('h2:not([data-ua-done]),h3:not([data-ua-done])').forEach(h => {
     if (!shouldSkip(h)) registerElement(h, 'ua-from-bottom', 0);
   });
 
-  /* â”€â”€ SECTION SUBTITLES â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ── SECTION SUBTITLES ───────────────────────────────── */
   document.querySelectorAll('.section__subtitle:not([data-ua-done])').forEach(p => {
     if (!shouldSkip(p)) registerElement(p, 'ua-from-bottom', 60);
   });
 
-  /* â”€â”€ EYEBROWS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ── EYEBROWS ────────────────────────────────────────── */
   document.querySelectorAll('.eyebrow:not([data-ua-done])').forEach(el => {
     if (!shouldSkip(el)) registerElement(el, 'ua-from-top', 0);
   });
 
-  /* â”€â”€ DIVIDERS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ── DIVIDERS ────────────────────────────────────────── */
   document.querySelectorAll('.divider:not([data-ua-done])').forEach(el => {
     if (!shouldSkip(el)) registerElement(el, 'ua-scale-x', 100);
   });
 
-  /* â”€â”€ HERO BADGES â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ── HERO BADGES ─────────────────────────────────────── */
   document.querySelectorAll('.hero__badge:not([data-ua-done])').forEach((badge, i) => {
     if (!shouldSkip(badge)) registerElement(badge, 'ua-rotate-in', 900 + i * 130);
   });
 
-  /* â”€â”€ HERO STAT DIVIDERS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ── HERO STAT DIVIDERS ──────────────────────────────── */
   document.querySelectorAll('.hero__stat-divider:not([data-ua-done])').forEach(el => {
     if (!shouldSkip(el)) registerElement(el, 'ua-fade', 440);
   });
 
-  /* â”€â”€ QUICK FACTS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ── QUICK FACTS ─────────────────────────────────────── */
   document.querySelectorAll('.quick-facts li:not([data-ua-done])').forEach((li, i) => {
     if (!shouldSkip(li)) registerElement(li, 'ua-from-left', i * 55);
   });
 }
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-   5. GSAP 3D SCROLL ANIMATIONS â€” the main show
-   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+/* ══════════════════════════════════════════════════════════
+   5. GSAP 3D SCROLL ANIMATIONS — the main show
+   ══════════════════════════════════════════════════════════ */
 function initGSAP() {
   const gsap = window.gsap;
   const ST   = window.ScrollTrigger;
@@ -422,9 +422,9 @@ function initGSAP() {
 
   gsap.registerPlugin(ST);
 
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  /* ─────────────────────────────────────────────────────────
      A. SECTION TITLE UNDERLINE SWEEP
-     â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+     ───────────────────────────────────────────────────────── */
   document.querySelectorAll('.section__title').forEach(title => {
     if (title.querySelector('.ua-title-underline')) return;
     const underline = document.createElement('span');
@@ -437,9 +437,9 @@ function initGSAP() {
     });
   });
 
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-     B. SECTION HEADERS â€” cinematic sequential reveal
-     â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ─────────────────────────────────────────────────────────
+     B. SECTION HEADERS — cinematic sequential reveal
+     ───────────────────────────────────────────────────────── */
   document.querySelectorAll('.section__header:not([data-gsap-hdr])').forEach(hdr => {
     hdr.setAttribute('data-gsap-hdr', '1');
     const eyebrow = hdr.querySelector('.eyebrow');
@@ -451,22 +451,22 @@ function initGSAP() {
       scrollTrigger: { trigger: hdr, start: 'top 87%', toggleActions: 'play none none reverse', invalidateOnRefresh: true }
     });
     if (eyebrow) tl.fromTo(eyebrow,
-      { opacity:0, y:-30, filter:'blur(5px)', rotateX:20 },
-      { opacity:1, y:0, filter:'blur(0)', rotateX:0, duration:0.60, ease:'back.out(1.4)' }, 0);
+      { opacity:0, y:-20, rotateX:10 },
+      { opacity:1, y:0, rotateX:0, duration:0.50, ease:'back.out(1.4)' }, 0);
     if (title)   tl.fromTo(title,
-      { opacity:0, y:50, filter:'blur(6px)', rotateX:15, transformOrigin:'top center' },
-      { opacity:1, y:0, filter:'blur(0)', rotateX:0, duration:0.80, ease:'power3.out' }, 0.10);
+      { opacity:0, y:35, rotateX:10, transformOrigin:'top center' },
+      { opacity:1, y:0, rotateX:0, duration:0.65, ease:'power3.out' }, 0.10);
     if (sub)     tl.fromTo(sub,
-      { opacity:0, y:35, filter:'blur(4px)' },
-      { opacity:1, y:0, filter:'blur(0)', duration:0.65, ease:'power2.out' }, 0.25);
+      { opacity:0, y:25 },
+      { opacity:1, y:0, duration:0.55, ease:'power2.out' }, 0.22);
     if (divider) tl.fromTo(divider,
       { scaleX:0, opacity:0, transformOrigin:'left' },
-      { scaleX:1, opacity:1, duration:0.80, ease:'power3.out' }, 0.40);
+      { scaleX:1, opacity:1, duration:0.65, ease:'power3.out' }, 0.35);
   });
 
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  /* ─────────────────────────────────────────────────────────
      C. COUNTER ROLL-UP with bounce
-     â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+     ───────────────────────────────────────────────────────── */
   document.querySelectorAll('[data-counter]:not([data-gsap-counter])').forEach(el => {
     el.setAttribute('data-gsap-counter', '1');
     const target   = parseFloat(el.dataset.counter);
@@ -483,9 +483,9 @@ function initGSAP() {
     });
   });
 
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-     D. PROGRESS BARS â€” gradient fill from 0
-     â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ─────────────────────────────────────────────────────────
+     D. PROGRESS BARS — gradient fill from 0
+     ───────────────────────────────────────────────────────── */
   document.querySelectorAll('.progress-bar__fill:not([data-gsap-bar])').forEach(bar => {
     bar.setAttribute('data-gsap-bar', '1');
     const target = bar.dataset.width || '70%';
@@ -498,39 +498,39 @@ function initGSAP() {
     );
   });
 
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  /* ─────────────────────────────────────────────────────────
      E. TIMELINE LINE DRAW (scrub-linked)
-     â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+     ───────────────────────────────────────────────────────── */
   document.querySelectorAll('.timeline__line').forEach(line => {
     gsap.fromTo(line,
       { scaleY: 0, transformOrigin: 'top center' },
       { scaleY: 1, duration: 2.0, ease: 'power2.inOut',
         scrollTrigger: {
           trigger: line.closest('.timeline') || line,
-          start: 'top 80%', end: 'bottom 20%', scrub: 0.8
+          start: 'top 80%', end: 'bottom 20%', scrub: 0.3
         }
       }
     );
   });
 
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  /* ─────────────────────────────────────────────────────────
      F. EXP PREVIEW TIMELINE LINE DRAW
-     â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+     ───────────────────────────────────────────────────────── */
   document.querySelectorAll('.exp-preview__line').forEach(line => {
     gsap.fromTo(line,
       { scaleY: 0, transformOrigin: 'top center' },
       { scaleY: 1, duration: 2.5, ease: 'power2.inOut',
         scrollTrigger: {
           trigger: line.closest('.exp-preview__timeline') || line,
-          start: 'top 82%', end: 'bottom 30%', scrub: 0.6
+          start: 'top 82%', end: 'bottom 30%', scrub: 0.3
         }
       }
     );
   });
 
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-     G. TIMELINE ITEMS â€” alternating 3D entrances
-     â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ─────────────────────────────────────────────────────────
+     G. TIMELINE ITEMS — alternating 3D entrances
+     ───────────────────────────────────────────────────────── */
   document.querySelectorAll('.timeline').forEach(tl_cont => {
     tl_cont.querySelectorAll('.timeline__item').forEach((item, i) => {
       const fromX   = i % 2 === 0 ? -80 : 80;
@@ -546,9 +546,9 @@ function initGSAP() {
     });
   });
 
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  /* ─────────────────────────────────────────────────────────
      H. EXP PREVIEW ITEMS
-     â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+     ───────────────────────────────────────────────────────── */
   document.querySelectorAll('.exp-preview__item').forEach((item, i) => {
     gsap.fromTo(item,
       { opacity:0, x:-70, rotateY:-15, filter:'blur(5px)' },
@@ -559,9 +559,9 @@ function initGSAP() {
     );
   });
 
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-     I. ABOUT BIO â€” paragraph line-by-line
-     â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ─────────────────────────────────────────────────────────
+     I. ABOUT BIO — paragraph line-by-line
+     ───────────────────────────────────────────────────────── */
   document.querySelectorAll('.about__bio > p').forEach((p, i) => {
     gsap.fromTo(p,
       { opacity:0, x:-50, rotateY:-10, filter:'blur(4px)' },
@@ -572,9 +572,9 @@ function initGSAP() {
     );
   });
 
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  /* ─────────────────────────────────────────────────────────
      J. ABOUT INFO LIST
-     â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+     ───────────────────────────────────────────────────────── */
   document.querySelectorAll('.about__info-list').forEach(list => {
     gsap.fromTo(list.querySelectorAll('.about__info-item'),
       { opacity:0, x:-35 },
@@ -584,9 +584,9 @@ function initGSAP() {
     );
   });
 
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  /* ─────────────────────────────────────────────────────────
      K. ABOUT JOURNEY
-     â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+     ───────────────────────────────────────────────────────── */
   document.querySelectorAll('.about__journey').forEach(j => {
     gsap.fromTo(j.querySelectorAll('.about__journey-item'),
       { opacity:0, x:40, rotateY:10 },
@@ -596,9 +596,9 @@ function initGSAP() {
     );
   });
 
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-     L. STATS GRIDS â€” 3D pop-in
-     â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ─────────────────────────────────────────────────────────
+     L. STATS GRIDS — 3D pop-in
+     ───────────────────────────────────────────────────────── */
   document.querySelectorAll('.about__stats,.exp-hero-stats,.proj-hero__stats').forEach(grid => {
     gsap.fromTo(grid.querySelectorAll('.card--stat,.exp-hero__stat,.proj-hero__stat'),
       { opacity:0, y:40, rotateX:20, scale:0.78 },
@@ -609,9 +609,9 @@ function initGSAP() {
     );
   });
 
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-     M. TECHSTACK CHIPS â€” 3D pop stagger
-     â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ─────────────────────────────────────────────────────────
+     M. TECHSTACK CHIPS — 3D pop stagger
+     ───────────────────────────────────────────────────────── */
   document.querySelectorAll('.techstack__chips:not([data-gsap-chips])').forEach(container => {
     container.setAttribute('data-gsap-chips', '1');
     gsap.fromTo(container.querySelectorAll('.techstack__chip'),
@@ -623,9 +623,9 @@ function initGSAP() {
     );
   });
 
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-     N. TECHSTACK CATEGORY CARDS â€” 3D entrance
-     â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ─────────────────────────────────────────────────────────
+     N. TECHSTACK CATEGORY CARDS — 3D entrance
+     ───────────────────────────────────────────────────────── */
   document.querySelectorAll('.techstack__grid').forEach(grid => {
     gsap.fromTo(grid.querySelectorAll('.techstack__cat'),
       { opacity:0, y:70, rotateX:20, scale:0.90, filter:'blur(5px)' },
@@ -636,9 +636,9 @@ function initGSAP() {
     );
   });
 
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-     O. SKILL CARDS â€” staggered 3D
-     â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ─────────────────────────────────────────────────────────
+     O. SKILL CARDS — staggered 3D
+     ───────────────────────────────────────────────────────── */
   document.querySelectorAll('.skills__grid').forEach(grid => {
     gsap.fromTo(grid.querySelectorAll('.skill-card'),
       { opacity:0, y:65, rotateX:22, scale:0.88, filter:'blur(6px)' },
@@ -649,9 +649,9 @@ function initGSAP() {
     );
   });
 
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-     P. PROJECT CARDS â€” cinematic 3D stagger
-     â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ─────────────────────────────────────────────────────────
+     P. PROJECT CARDS — cinematic 3D stagger
+     ───────────────────────────────────────────────────────── */
   document.querySelectorAll('.projects-preview__grid,.projects__grid,#projects-grid').forEach(grid => {
     const cards = grid.querySelectorAll('.card,.proj-card');
     cards.forEach((card, i) => {
@@ -670,9 +670,9 @@ function initGSAP() {
     });
   });
 
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-     Q. RESEARCH CARDS â€” cascading 3D
-     â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ─────────────────────────────────────────────────────────
+     Q. RESEARCH CARDS — cascading 3D
+     ───────────────────────────────────────────────────────── */
   document.querySelectorAll('.research__grid').forEach(grid => {
     gsap.fromTo(grid.querySelectorAll('.research__card'),
       { opacity:0, y:70, rotateX:20, scale:0.88 },
@@ -683,9 +683,9 @@ function initGSAP() {
     );
   });
 
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  /* ─────────────────────────────────────────────────────────
      R. ACHIEVEMENTS GRID
-     â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+     ───────────────────────────────────────────────────────── */
   document.querySelectorAll('.achievements__grid').forEach(grid => {
     gsap.fromTo(grid.querySelectorAll('.achieve-card'),
       { opacity:0, y:65, rotateX:18, scale:0.88 },
@@ -696,9 +696,9 @@ function initGSAP() {
     );
   });
 
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  /* ─────────────────────────────────────────────────────────
      S. SERVICE CARDS
-     â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+     ───────────────────────────────────────────────────────── */
   document.querySelectorAll('.services__grid,.grid-3').forEach(grid => {
     const cards = grid.querySelectorAll('.service-card');
     if (!cards.length) return;
@@ -715,9 +715,9 @@ function initGSAP() {
     });
   });
 
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  /* ─────────────────────────────────────────────────────────
      T. CODING PROFILES
-     â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+     ───────────────────────────────────────────────────────── */
   document.querySelectorAll('.coding-profiles__grid').forEach(grid => {
     gsap.fromTo(grid.querySelectorAll('.coding-profile-card'),
       { opacity:0, y:55, rotateX:18, scale:0.88 },
@@ -728,9 +728,9 @@ function initGSAP() {
     );
   });
 
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  /* ─────────────────────────────────────────────────────────
      U. GITHUB CARDS
-     â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+     ───────────────────────────────────────────────────────── */
   const repoCards = document.querySelectorAll('.github__repo-card');
   if (repoCards.length) {
     gsap.fromTo(repoCards,
@@ -742,9 +742,9 @@ function initGSAP() {
     );
   }
 
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-     V. CERT PREVIEW GRID â€” 3D rotateX entrance
-     â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ─────────────────────────────────────────────────────────
+     V. CERT PREVIEW GRID — 3D rotateX entrance
+     ───────────────────────────────────────────────────────── */
   document.querySelectorAll('.cert-preview__grid').forEach(grid => {
     gsap.fromTo(grid.querySelectorAll('.cert-preview-card'),
       { opacity:0, y:55, rotateX:25, filter:'blur(5px)', scale:0.88 },
@@ -755,9 +755,9 @@ function initGSAP() {
     );
   });
 
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-     W. FAQ â€” staggered slide-in
-     â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ─────────────────────────────────────────────────────────
+     W. FAQ — staggered slide-in
+     ───────────────────────────────────────────────────────── */
   const faqItems = document.querySelectorAll('.faq__item');
   if (faqItems.length) {
     gsap.fromTo(faqItems,
@@ -769,9 +769,9 @@ function initGSAP() {
     );
   }
 
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-     X. CTA CARD â€” dramatic entrance
-     â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ─────────────────────────────────────────────────────────
+     X. CTA CARD — dramatic entrance
+     ───────────────────────────────────────────────────────── */
   const ctaCard = document.querySelector('.cta-card');
   if (ctaCard) {
     const tl_cta = gsap.timeline({
@@ -790,9 +790,9 @@ function initGSAP() {
     }
   }
 
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  /* ─────────────────────────────────────────────────────────
      Y. CONTACT DETAIL CARDS
-     â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+     ───────────────────────────────────────────────────────── */
   const contactCards = document.querySelectorAll('.contact__detail-card');
   if (contactCards.length) {
     gsap.fromTo(contactCards,
@@ -804,9 +804,9 @@ function initGSAP() {
     );
   }
 
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-     Z. FORM GROUPS â€” right-side entrance
-     â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ─────────────────────────────────────────────────────────
+     Z. FORM GROUPS — right-side entrance
+     ───────────────────────────────────────────────────────── */
   document.querySelectorAll('.contact__form .form__group,.contact__form .form-group').forEach((g, i) => {
     gsap.fromTo(g,
       { opacity:0, x:30, y:18, rotateY:8 },
@@ -816,9 +816,9 @@ function initGSAP() {
     );
   });
 
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  /* ─────────────────────────────────────────────────────────
      AA. FOOTER COLUMNS
-     â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+     ───────────────────────────────────────────────────────── */
   const footerCols = document.querySelectorAll('.footer__col');
   if (footerCols.length) {
     gsap.fromTo(footerCols,
@@ -829,9 +829,9 @@ function initGSAP() {
     );
   }
 
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  /* ─────────────────────────────────────────────────────────
      BB. CERT STAT PILLS
-     â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+     ───────────────────────────────────────────────────────── */
   const certPills = document.querySelectorAll('.cert-hero__stats .cert-stat-pill');
   if (certPills.length) {
     gsap.fromTo(certPills,
@@ -843,9 +843,9 @@ function initGSAP() {
     );
   }
 
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  /* ─────────────────────────────────────────────────────────
      CC. NOTES CARDS
-     â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+     ───────────────────────────────────────────────────────── */
   document.querySelectorAll('.n-cards-wrap').forEach(wrap => {
     gsap.fromTo(wrap.querySelectorAll('.n-card,.card'),
       { opacity:0, y:50, rotateX:18, scale:0.90 },
@@ -856,9 +856,9 @@ function initGSAP() {
     );
   });
 
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  /* ─────────────────────────────────────────────────────────
      DD. GALLERY MASONRY
-     â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+     ───────────────────────────────────────────────────────── */
   const gallItems = document.querySelectorAll('.gallery-masonry .gallery-item');
   if (gallItems.length) {
     gsap.fromTo(gallItems,
@@ -870,9 +870,9 @@ function initGSAP() {
     );
   }
 
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  /* ─────────────────────────────────────────────────────────
      EE. FILTER BUTTONS
-     â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+     ───────────────────────────────────────────────────────── */
   const filterBtns = document.querySelectorAll('.projects__filters .btn,.exp-tabs .btn,.n-tabs .btn');
   if (filterBtns.length) {
     gsap.fromTo(filterBtns,
@@ -884,9 +884,9 @@ function initGSAP() {
     );
   }
 
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  /* ─────────────────────────────────────────────────────────
      FF. SECTION EYEBROWS
-     â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+     ───────────────────────────────────────────────────────── */
   document.querySelectorAll('.section .eyebrow:not([data-gsap-ey])').forEach(el => {
     el.setAttribute('data-gsap-ey', '1');
     gsap.fromTo(el,
@@ -898,9 +898,9 @@ function initGSAP() {
     );
   });
 
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  /* ─────────────────────────────────────────────────────────
      GG. ABOUT BIO HEADER
-     â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+     ───────────────────────────────────────────────────────── */
   const bioHeader = document.querySelector('.about__bio-header');
   if (bioHeader && !bioHeader.hasAttribute('data-gsap-bio')) {
     bioHeader.setAttribute('data-gsap-bio', '1');
@@ -913,9 +913,9 @@ function initGSAP() {
     );
   }
 
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  /* ─────────────────────────────────────────────────────────
      HH. PARALLAX AMBIENT ORBS
-     â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+     ───────────────────────────────────────────────────────── */
   if (!UA.mobile()) {
     const orbs   = document.querySelectorAll('.ambient-light');
     const speeds = [0.030, -0.022, 0.038, -0.026, 0.025, -0.018, 0.015];
@@ -927,9 +927,9 @@ function initGSAP() {
     }, { passive: true });
   }
 
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  /* ─────────────────────────────────────────────────────────
      II. SECTION PARALLAX DEPTH LAYERS
-     â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+     ───────────────────────────────────────────────────────── */
   if (!UA.mobile()) {
     document.querySelectorAll('section').forEach(sec => {
       const particles = sec.querySelector('.float-particles');
@@ -941,11 +941,11 @@ function initGSAP() {
     });
   }
 
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  /* ─────────────────────────────────────────────────────────
      JJ. HERO HEADING LINES (not handled by animations.js from())
          animations.js uses gsap.from(heading) as one block.
          We ADD perspective skew on top after legacy anim completes.
-     â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+     ───────────────────────────────────────────────────────── */
   if (!UA.mobile() && !UA.legacyPresent) {
     const h1Lines = document.querySelectorAll('.hero__heading-line');
     h1Lines.forEach((line, i) => {
@@ -959,9 +959,9 @@ function initGSAP() {
     });
   }
 
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-     KK. HERO STAT ITEMS â€” pop after hero entrance
-     â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ─────────────────────────────────────────────────────────
+     KK. HERO STAT ITEMS — pop after hero entrance
+     ───────────────────────────────────────────────────────── */
   if (!UA.legacyPresent) {
     const heroStats = document.querySelectorAll('.hero__stat');
     if (heroStats.length) {
@@ -976,9 +976,9 @@ function initGSAP() {
     }
   }
 
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  /* ─────────────────────────────────────────────────────────
      LL. N-CTA BANNER
-     â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+     ───────────────────────────────────────────────────────── */
   document.querySelectorAll('.n-cta-banner:not(.cta-card)').forEach(cta => {
     gsap.fromTo(cta,
       { opacity:0, scale:0.90, filter:'blur(6px)', rotateX:12 },
@@ -989,9 +989,9 @@ function initGSAP() {
     );
   });
 
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  /* ─────────────────────────────────────────────────────────
      MM. GITHUB CONTRIB CARD
-     â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+     ───────────────────────────────────────────────────────── */
   const ghContrib = document.querySelector('.github__contrib-card');
   if (ghContrib && !ghContrib.hasAttribute('data-gsap-gh')) {
     ghContrib.setAttribute('data-gsap-gh', '1');
@@ -1016,10 +1016,10 @@ function initGSAP() {
   }
 }
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* ══════════════════════════════════════════════════════════
    6. ADVANCED 3D CURSOR-REACTIVE CARD TILT
-   VanillaTilt is loaded by main.js â€” we enhance it
-   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+   VanillaTilt is loaded by main.js — we enhance it
+   ══════════════════════════════════════════════════════════ */
 function initAdvanced3DTilt() {
   if (UA.tiltsInit || UA.touch()) return;
   UA.tiltsInit = true;
@@ -1055,9 +1055,9 @@ function initAdvanced3DTilt() {
   }
 }
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* ══════════════════════════════════════════════════════════
    7. CUSTOM 3D TILT (fallback when VanillaTilt not loaded)
-   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+   ══════════════════════════════════════════════════════════ */
 function initCustom3DTilt() {
   if (UA.touch() || typeof VanillaTilt !== 'undefined') return;
 
@@ -1084,9 +1084,9 @@ function initCustom3DTilt() {
   });
 }
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* ══════════════════════════════════════════════════════════
    8. SPOTLIGHT CURSOR ON CARDS
-   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+   ══════════════════════════════════════════════════════════ */
 function initSpotlight() {
   if (UA.spotlightInit || UA.touch()) return;
   UA.spotlightInit = true;
@@ -1114,9 +1114,9 @@ function initSpotlight() {
   });
 }
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-   9. MAGNETIC BUTTONS â€” cursor-reactive translate
-   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+/* ══════════════════════════════════════════════════════════
+   9. MAGNETIC BUTTONS — cursor-reactive translate
+   ══════════════════════════════════════════════════════════ */
 function initMagnetic() {
   if (UA.magneticInit || UA.touch()) return;
   UA.magneticInit = true;
@@ -1140,9 +1140,9 @@ function initMagnetic() {
   });
 }
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* ══════════════════════════════════════════════════════════
    10. CARD ACCENT ROTATION
-   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+   ══════════════════════════════════════════════════════════ */
 function upgradeCardAccents() {
   const accents = [
     'card--accent-blue','card--accent-violet','card--accent-cyan',
@@ -1153,16 +1153,16 @@ function upgradeCardAccents() {
   });
 }
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* ══════════════════════════════════════════════════════════
    11. DIVIDER UPGRADE
-   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+   ══════════════════════════════════════════════════════════ */
 function upgradeDividers() {
   document.querySelectorAll('.divider').forEach(el => el.classList.add('divider-beam'));
 }
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* ══════════════════════════════════════════════════════════
    12. NAVBAR ENHANCEMENTS
-   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+   ══════════════════════════════════════════════════════════ */
 function initNavbar() {
   const navbar = document.querySelector('.navbar');
   if (!navbar) return;
@@ -1187,9 +1187,9 @@ function initNavbar() {
   }
 }
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* ══════════════════════════════════════════════════════════
    13. PAGE ENTER TRANSITION
-   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+   ══════════════════════════════════════════════════════════ */
 function initPageEnter() {
   const wrapper = document.getElementById('page-wrapper');
   if (!wrapper || UA.reduced) return;
@@ -1203,9 +1203,9 @@ function initPageEnter() {
   }, 160);
 }
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* ══════════════════════════════════════════════════════════
    14. LAZY IMAGE FADE-IN WITH SCALE
-   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+   ══════════════════════════════════════════════════════════ */
 function initLazyImageFade() {
   if (!('IntersectionObserver' in window)) return;
   const obs = new IntersectionObserver((entries) => {
@@ -1228,9 +1228,9 @@ function initLazyImageFade() {
   });
 }
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* ══════════════════════════════════════════════════════════
    15. FAQ ENHANCED ACCORDION
-   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+   ══════════════════════════════════════════════════════════ */
 function initFAQ() {
   document.querySelectorAll('.faq__item:not([data-faq-done])').forEach(item => {
     item.setAttribute('data-faq-done', '1');
@@ -1247,9 +1247,9 @@ function initFAQ() {
   });
 }
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* ══════════════════════════════════════════════════════════
    16. FORM INPUT FOCUS LIGHTING
-   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+   ══════════════════════════════════════════════════════════ */
 function initFormLighting() {
   document.querySelectorAll('input, textarea, select').forEach(input => {
     if (input.hasAttribute('data-form-light')) return;
@@ -1267,9 +1267,9 @@ function initFormLighting() {
   });
 }
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* ══════════════════════════════════════════════════════════
    17. SECTION ACTIVE HIGHLIGHT (IO-based nav sync)
-   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+   ══════════════════════════════════════════════════════════ */
 function initActiveNavHighlight() {
   const links    = document.querySelectorAll('.navbar__nav .navbar__link, .navbar__mobile .navbar__link');
   const sections = Array.from(document.querySelectorAll('section[id]'));
@@ -1293,12 +1293,12 @@ function initActiveNavHighlight() {
   sections.forEach(sec => obs.observe(sec));
 }
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* ══════════════════════════════════════════════════════════
    18. AOS NEUTRALIZER
    AOS simple fade-up runs on the same cards our GSAP gives
-   full 3D treatment â€” neutralize AOS on those elements so
+   full 3D treatment — neutralize AOS on those elements so
    only our system fires.
-   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+   ══════════════════════════════════════════════════════════ */
 function neutralizeAOSOnCards() {
   const gsapTargets = [
     '.card', '.proj-card', '.card--project', '.techstack__cat',
@@ -1321,11 +1321,11 @@ function neutralizeAOSOnCards() {
   if (window.AOS) setTimeout(() => window.AOS.refresh(), 50);
 }
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* ══════════════════════════════════════════════════════════
    18b. SCROLLTRIGGER REFRESH SCHEDULE
-   Lenis changes scroll source â€” ST needs multiple refreshes
+   Lenis changes scroll source — ST needs multiple refreshes
    to calculate trigger positions after Lenis initialises.
-   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+   ══════════════════════════════════════════════════════════ */
 function scheduleScrollTriggerRefresh() {
   const ST = window.ScrollTrigger;
   if (!ST) return;
@@ -1335,9 +1335,9 @@ function scheduleScrollTriggerRefresh() {
   setTimeout(() => ST.refresh(), 1800);
 }
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* ══════════════════════════════════════════════════════════
    19. MOUSE-PARALLAX HERO (cursor moves depth layers)
-   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+   ══════════════════════════════════════════════════════════ */
 function initHeroParallax() {
   if (UA.reduced || UA.touch()) return;
   const hero = document.querySelector('.hero');
@@ -1373,9 +1373,9 @@ function initHeroParallax() {
   });
 }
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* ══════════════════════════════════════════════════════════
    MAIN ENTRY POINT
-   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+   ══════════════════════════════════════════════════════════ */
 onReady(() => {
   /* Phase 1: Structural injections */
   injectAmbientLights();

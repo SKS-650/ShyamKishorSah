@@ -1,4 +1,4 @@
-/* ============================================================
+﻿/* ============================================================
    ANIMATIONS — Keyframes, Transitions, Motion System
    Portfolio | AI Engineer & Full Stack Developer
    ============================================================ */
@@ -428,4 +428,79 @@
 .ldr-m__orb,
 .ldr-m__ring {
   will-change: transform;
+}
+
+
+/* ============================================================
+   ENHANCED PREFERS-REDUCED-MOTION SUPPORT
+   Comprehensive accessibility for motion-sensitive users
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  /* Stop all CSS animations and transitions globally */
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Specifically target hero elements */
+  .hpc,
+  .hpc__border-ring,
+  .hpc__orbit,
+  .hpc__orbit--1,
+  .hpc__orbit--2,
+  .hpc__orbit--3,
+  .hpc__scanlines,
+  .hpc__holo,
+  .hpc__glow--a,
+  .hpc__glow--b,
+  .hpc__glow--c {
+    animation: none !important;
+  }
+
+  /* Stop background canvas animations via JS handled via three-bg.js */
+  /* Background blobs */
+  .bg-blob,
+  .bg-blob--1,
+  .bg-blob--2,
+  .bg-blob--3 {
+    animation: none !important;
+  }
+
+  /* Floating badges */
+  .hero__badge {
+    animation: none !important;
+  }
+
+  /* Scroll indicator */
+  .hero__scroll-line {
+    animation: none !important;
+  }
+
+  /* Loader */
+  .ldr-m__orb,
+  .ldr-m__ring,
+  .ldr-m__orbit-track,
+  .ldr-m__orbit-dot,
+  .ldr-m__stream,
+  .ldr-m__scan,
+  .ldr-m__tag {
+    animation: none !important;
+  }
+
+  /* Cards and hover effects - still allow opacity/color transitions */
+  .card,
+  .skill-card,
+  .coding-profile-card,
+  .research__card {
+    transition: opacity 0.2s ease, border-color 0.2s ease !important;
+  }
+
+  /* Keep focus indicators visible */
+  :focus-visible {
+    transition: none !important;
+  }
 }
